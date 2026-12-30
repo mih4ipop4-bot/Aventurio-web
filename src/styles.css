@@ -310,3 +310,10 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .curriculum-result p{max-width:520px;color:#81778e;font-size:13px;line-height:1.7}
 @media(max-width:620px){.curriculum-levels{grid-template-columns:1fr}.curriculum-heading{gap:8px}.curriculum-score{min-width:60px}.curriculum-options{grid-template-columns:1fr}.curriculum-options button{min-height:48px}.curriculum-level{padding:11px}.curriculum-topline{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.curriculum-progress span{transition:none}}
+
+/* Multi-format curriculum challenges */
+.curriculum-instruction{margin:12px 0 7px;color:#81758d;font-size:12px;font-weight:800}
+.curriculum-sequence .selected{border-color:#b9a2df;background:#f2ecff;color:#5d4c79}
+.curriculum-sequence .selected span{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:50%;background:#8066a8;color:white;font-size:11px}
+.curriculum-sequence-progress{margin:8px 0;color:#9a91a1;font-size:11px;font-weight:800}
+.curriculum-true-false button{min-width:110px}
