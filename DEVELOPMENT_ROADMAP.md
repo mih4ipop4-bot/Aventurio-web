@@ -62,7 +62,7 @@
 - [x] Stage 28 — extend practical problem-solving across the remaining 28 levels, with age-appropriate real-life arithmetic and reasoning tasks.
 - [x] Stage 29 — add age-adapted ordered-process challenges throughout the remaining levels to deepen sequencing and procedural reasoning.
 - [x] Stage 30 — add interactive pair-matching challenges across the remaining levels, completing matching coverage in all 32 levels.
-- [ ] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
+- [x] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
 
 
 ## Stage 22 work log
@@ -327,4 +327,7 @@
 - Added an English-language navigation smoke test.
 - Added a PWA service-worker test that reloads the app after installation while offline and verifies the cached home shell remains available.
 - Added Playwright browser installation and E2E execution to GitHub Actions after the production build and PWA checks.
-- CI verification is pending.
+- GitHub Actions run `52775830559` passed dependency audits, TypeScript, unit tests, production build, PWA verification and all Playwright browser tests.
+
+## Stage 30–31 verification
+- GitHub Actions run `52775830559` passed all checks, including dependency audits, TypeScript typecheck, unit tests, production build, PWA manifest/service-worker verification, Chromium installation and all Playwright E2E tests.
