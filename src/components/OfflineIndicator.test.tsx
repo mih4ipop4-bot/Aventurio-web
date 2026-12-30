@@ -5,6 +5,7 @@ import { OfflineIndicator } from './OfflineIndicator'
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 describe('offline indicator', () => {
