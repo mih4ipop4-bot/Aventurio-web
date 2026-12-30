@@ -55,7 +55,18 @@
 - [x] Stage 21 — integrate approved release candidate into `main` and verify the stable branch.\n- [x] Stage 22 — AVENTURIO 2.0 curriculum engine: four age tracks, multi-question challenges, real scoring, sequential unlocks and per-child offline progress.
 
 
-## Stage 22 work log\n- Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three scored questions per level.\n- Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.\n- Successful levels are saved per child profile in the existing IndexedDB progress repository; without a profile, the current session can still be explored.\n- Added tests for curriculum completeness, age tracks, passing/failing scores and level unlocking.\n- GitHub Actions run `52765069886` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.\n\n## Public release update\n- GitHub Pages was configured and the user confirmed the public site is available at https://mih4ipop4-bot.github.io/Aventurio-web/.\n\n## Stage 21 work log
+## Stage 22 work log
+- Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three scored questions per level.
+- Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
+- Successful levels are saved per child profile in the existing IndexedDB progress repository; without a profile, the current session can still be explored.
+- Added optional spoken prompts and sound feedback.
+- GitHub Actions run `52765380940` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 23 work log
+- Added distinct true/false reasoning challenges and ordered-step tasks to each age track.
+- Ordered-step tasks require the learner to select all items in the correct sequence; scoring is awarded only for the complete correct order.
+- Added automated coverage for the presence and structure of both activity formats.
+\n## Public release update\n- GitHub Pages was configured and the user confirmed the public site is available at https://mih4ipop4-bot.github.io/Aventurio-web/.\n\n## Stage 21 work log
 - Merged pull request #1 into `main` using a merge commit; merge SHA `46d91e017f4bbda7e30bf69c647b36a1dfbf9907`.
 - Stable-branch CI run #314 passed dependency installation, dependency audits, TypeScript typecheck, unit tests, production build and PWA manifest/service-worker verification.
 - The first automatic Pages attempt exposed a missing npm lockfile/cache assumption. Updated the Pages workflow to avoid lockfile-based npm caching and made public deployment manual-only.
