@@ -293,3 +293,21 @@ addPractical(3,'proportions',numeric('Trei caiete costă 18 lei. Cât costă 5 c
 addPractical(3,'language',numeric('O carte are 240 de pagini. Citești 30 de pagini pe zi. În câte zile o termini?','A book has 240 pages. You read 30 pages a day. How many days will it take to finish?',8,'240 ÷ 30 = 8 zile.','240 ÷ 30 = 8 days.'))
 addPractical(3,'physics',numeric('Un biciclist parcurge 120 km în 2 ore. Care este viteza medie în km/h?','A cyclist travels 120 km in 2 hours. What is the average speed in km/h?',60,'Viteza medie este 120 ÷ 2 = 60 km/h.','Average speed is 120 ÷ 2 = 60 km/h.'))
 addPractical(3,'digital-reasoning',numeric('Numărul binar 101 reprezintă ce număr în baza 10?','What decimal number does the binary number 101 represent?',5,'101 în baza 2 înseamnă 4 + 0 + 1 = 5.','101 in base 2 means 4 + 0 + 1 = 5.'))
+
+
+// Stage 28 completion: cover the three remaining starter levels in each track too.
+addPractical(0,'shapes',numeric('Un triunghi are 3 laturi. Câte laturi au două triunghiuri?','A triangle has 3 sides. How many sides do two triangles have?',6,'3 + 3 = 6 laturi.','3 + 3 = 6 sides.'))
+addPractical(0,'numbers',numeric('Ai 3 cuburi și mai primești 2. Câte cuburi ai?','You have 3 blocks and receive 2 more. How many blocks do you have?',5,'3 + 2 = 5 cuburi.','3 + 2 = 5 blocks.'))
+addPractical(0,'nature',numeric('Vezi 4 fluturi și o albină. Câte insecte vezi?','You see 4 butterflies and one bee. How many insects do you see?',5,'4 + 1 = 5 insecte.','4 + 1 = 5 insects.'))
+
+addPractical(1,'syllables',numeric('Câte silabe are cuvântul „ba-na-nă”?','How many syllables are in the word “ba-na-nă”?',3,'Ba-na-nă are trei silabe.','“Ba-na-nă” has three syllables.'))
+addPractical(1,'add',numeric('Cât fac 6 + 3?','What is 6 + 3?',9,'6 + 3 = 9.','6 + 3 = 9.'))
+addPractical(1,'world',numeric('Câte anotimpuri are un an?','How many seasons are there in a year?',4,'Un an are patru anotimpuri.','There are four seasons in a year.'))
+
+addPractical(2,'math',numeric('Cât este 125 + 75?','What is 125 + 75?',200,'125 + 75 = 200.','125 + 75 = 200.'))
+addPractical(2,'science',numeric('Ai 3 pahare cu câte 250 ml de apă. Câți mililitri ai în total?','You have 3 glasses with 250 ml of water each. How many millilitres do you have altogether?',750,'3 × 250 = 750 ml.','3 × 250 = 750 ml.'))
+addPractical(2,'geography',numeric('România are graniță cu câte țări?','How many countries share a land border with Romania?',5,'România are graniță terestră cu cinci țări.','Romania shares land borders with five countries.'))
+
+addPractical(3,'logic',numeric('Continuă șirul: 2, 6, 12, 20, __. Ce număr urmează?','Continue the sequence: 2, 6, 12, 20, __. What number comes next?',30,'Diferențele sunt +4, +6, +8, apoi +10. Rezultatul este 30.','The differences are +4, +6, +8, then +10. The answer is 30.'))
+addPractical(3,'science',numeric('Un vehicul parcurge 30 km în 2 ore. Care este viteza medie în km/h?','A vehicle travels 30 km in 2 hours. What is its average speed in km/h?',15,'Viteza medie este 30 ÷ 2 = 15 km/h.','Average speed is 30 ÷ 2 = 15 km/h.'))
+addPractical(3,'digital',numeric('Numărul binar 1101 reprezintă ce număr în baza 10?','What decimal number does the binary number 1101 represent?',13,'1101 în baza 2 înseamnă 8 + 4 + 0 + 1 = 13.','1101 in base 2 means 8 + 4 + 0 + 1 = 13.'))
