@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+const base = process.env.GITHUB_ACTIONS === 'true' ? '/Aventurio-web/' : '/'\n\nexport default defineConfig({\n  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -15,20 +15,20 @@ export default defineConfig({
         description: 'O lume educațională și sigură pentru copii.',
         orientation: 'any',
         lang: 'ro',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         background_color: '#fff8ed',
         theme_color: '#fff8ed',
         icons: [
-          { src: '/aventurio-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: `${base}aventurio-icon.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
           { src: '/aventurio-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
         ]
       },
       includeAssets: ['favicon.svg'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true
       }
     })
