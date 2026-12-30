@@ -51,7 +51,7 @@ describe('AVENTURIO progressive curriculum', () => {
 
   it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
     expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
-    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(116)
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(144)
     for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.kind === 'word' || question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
@@ -123,6 +123,17 @@ describe('AVENTURIO progressive curriculum', () => {
       expect(challenge?.promptRo.length).toBeGreaterThan(10)
       expect(challenge?.promptEn.length).toBeGreaterThan(10)
     })
+  })
+
+
+  it('provides at least one practical numeric problem in every one of the 32 levels', () => {
+    for (const track of curriculumTracks) {
+      expect(track.levels).toHaveLength(8)
+      for (const level of track.levels) {
+        const numeric = level.questions.find(question => question.kind === 'numeric')
+        expect(numeric?.numericAnswer).toBeGreaterThan(0)
+      }
+    }
   })
 
   it('does not score an incorrect numeric answer and allows a corrected retry', async () => {
