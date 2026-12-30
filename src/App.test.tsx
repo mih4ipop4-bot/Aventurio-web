@@ -20,7 +20,7 @@ describe('Aventurio application foundation', () => {
   it('opens interactive learning activities on the learning route', async () => {
     render(<MemoryRouter initialEntries={['/invatare']}><App /></MemoryRouter>)
     expect(await screen.findByRole('heading', { name: /urmărește litera l/i })).toBeInTheDocument()
-    expect(await screen.findByRole('heading', { name: /câte steluțe vezi/i })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /câte obiecte vezi/i })).toBeInTheDocument()
   })
 
   it('opens the adventure, creative, story and faith modules', async () => {
