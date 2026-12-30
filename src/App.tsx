@@ -29,7 +29,6 @@ function HomePage() {
     { path: '/credinta', icon: '🌟', titleKey: 'world.faithTitle', detailKey: 'world.faithDetail', tone: 'gold' }
   ]
   return <main className="app-shell">
-  return <main className="app-shell">
     <section className="hero">
       <div className="hero-copy">
         <span className="eyebrow"><span className="sparkle">✦</span> {t('homePage.eyebrow')}</span>
@@ -62,6 +61,7 @@ function AppLayout() {
   const { t, i18n } = useTranslation()
   const language = useAppStore((state) => state.language)
   const setLanguage = useAppStore((state) => state.setLanguage)
+  useEffect(() => { void i18n.changeLanguage(language) }, [i18n, language])
   const changeLanguage = (next: 'ro' | 'en') => {
     setLanguage(next)
     void i18n.changeLanguage(next)
