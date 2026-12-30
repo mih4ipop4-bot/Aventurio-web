@@ -67,3 +67,18 @@ test('keeps the application shell available after the PWA is installed and the b
   await expect(page.locator('.brand')).toBeVisible()
   await expect(page.locator('.hero')).toBeVisible()
 })
+
+
+test('keeps the learning path usable on narrow phone and tablet viewports', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport)
+    await page.goto('./')
+    await page.getByRole('link', { name: /Învățare/i }).click()
+
+    const curriculum = page.locator('.curriculum-path').first()
+    await expect(curriculum.getByRole('heading', { name: 'Misiuni și niveluri' })).toBeVisible()
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    await curriculum.getByRole('button', { name: 'Începe' }).click()
+    await expect(curriculum.getByRole('heading', { name: 'Detectivii culorilor' })).toBeVisible()
+  }
+})
