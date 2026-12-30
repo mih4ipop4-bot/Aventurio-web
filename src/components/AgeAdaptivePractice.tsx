@@ -132,7 +132,7 @@ export function AgeAdaptivePractice({ ageGroup }: { ageGroup: AgeGroup }) {
     </div>
     <div className="adaptive-subjects" role="group" aria-label={english ? 'Choose practice subject' : 'Alege tipul exercițiului'}>
       <button type="button" className={subject === 'reading' ? 'selected' : ''} aria-pressed={subject === 'reading'} onClick={() => changeSubject('reading')}>{english ? 'Reading' : 'Lectură'}</button>
-      <button type="button" className={subject === 'math' ? 'selected' : ''} aria-pressed={subject === 'math'} onClick={() => changeSubject('math')}>{english ? 'Math' : 'Matematică'}</button>
+      <button type="button" className={subject === 'math' ? 'selected' : ''} aria-pressed={subject === 'math'} onClick={() => changeSubject('math')}>{english ? 'Mathematics' : 'Matematică'}</button>
     </div>
     <p className="adaptive-progress">{english ? 'Question' : 'Exercițiul'} {index + 1} / {questions.length} · {english ? 'Score' : 'Scor'}: {score}</p>
     {passage && <blockquote className="adaptive-passage">{passage}</blockquote>}
