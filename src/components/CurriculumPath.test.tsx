@@ -8,8 +8,8 @@ import { useAppStore } from '../state/useAppStore'
 
 function completeEarlyWord() {
   fireEvent.click(screen.getByRole('button', { name: 'M' }))
-  fireEvent.click(screen.getByRole('button', { name: 'A' }))
   fireEvent.click(screen.getByRole('button', { name: 'I' }))
+  fireEvent.click(screen.getByRole('button', { name: 'A' }))
   fireEvent.click(screen.getByRole('button', { name: 'U' }))
   fireEvent.click(screen.getByRole('button', { name: /Verifică/ }))
 }
