@@ -25,7 +25,7 @@ export default defineConfig({
         theme_color: '#fff8ed',
         icons: [
           { src: `${base}aventurio-icon.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-          { src: '/aventurio-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
+          { src: `${base}aventurio-icon.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
         ]
       },
       includeAssets: ['favicon.svg'],
