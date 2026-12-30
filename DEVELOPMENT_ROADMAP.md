@@ -83,7 +83,8 @@
 - [x] Stage 49 — synchronize daily screen-time usage across open tabs and immediately enforce the limit in every tab.
 - [x] Stage 50 — elect a single active tab to account for screen time, preventing duplicate counting across simultaneous tabs.
 - [x] Stage 51 — recover screen-time state after tab suspension, page restoration and local-day rollover.
-- [ ] Stage 52 — release screen-time leadership when a tab becomes inactive or closes, allowing immediate takeover.
+- [x] Stage 52 — release screen-time leadership when a tab becomes inactive or closes, allowing immediate takeover.
+- [ ] Stage 53 — expand the games library with a bilingual word-and-category detective challenge.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -533,4 +534,12 @@
 - Releases the current tab's leadership lease when the document becomes hidden or the page is being unloaded.
 - Releases only a lease owned by the current tab, preserving another tab's leadership.
 - Adds cleanup on component unmount and automated coverage proving the lease is removed on visibility loss.
+- PR #22 passed both CI checks and was squash-merged as 8e11ec2b26cfbdf29acf40b214c32fa7360ed422. Main CI run #52826647308 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 53 work log — bilingual Word Detective game
+- Adds six category-discovery rounds with Romanian and English prompts and answer choices.
+- Gives immediate feedback, allows retry after an incorrect answer, tracks score and supports replay.
+- Records a completed activity for the active child profile after all six challenges are solved.
+- Adds automated coverage for game navigation, incorrect-answer retry and correct-answer feedback.
 - CI and merge verification pending; public deployment remains deferred.
