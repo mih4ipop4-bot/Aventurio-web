@@ -66,6 +66,14 @@ describe('daily screen-time guard',()=>{
   expect(usage).toBeGreaterThan(0)
   expect(usage).toBeLessThanOrEqual(7)
  })
+ it('releases its leadership lease when the tab becomes hidden',async()=>{
+  render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={20}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
+  const leaseKey=`${todayKey()}-leader`
+  await waitFor(()=>expect(localStorage.getItem(leaseKey)).not.toBeNull())
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'})
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(localStorage.getItem(leaseKey)).toBeNull()
+ })
  it('focuses the parent link and keeps keyboard focus inside the screen-time alert',async()=>{
   localStorage.setItem(todayKey(),'1')
   render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={60_000}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
