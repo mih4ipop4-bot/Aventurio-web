@@ -1,7 +1,9 @@
-export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string }
+export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string; kind?: 'choice'|'true-false'|'sequence'; sequenceAnswer?: number[] }
 export type CurriculumLevel = { id: string; titleRo: string; titleEn: string; subjectRo: string; subjectEn: string; icon: string; questions: CurriculumQuestion[] }
 export type CurriculumTrack = { id: 'early'|'preschool'|'primary'|'older'; ageRo: string; ageEn: string; minAge: number; maxAge: number; levels: CurriculumLevel[] }
-const q=(promptRo:string,promptEn:string,optionsRo:string[],optionsEn:string[],answer:number,explanationRo:string,explanationEn:string):CurriculumQuestion=>({promptRo,promptEn,optionsRo,optionsEn,answer,explanationRo,explanationEn})
+const q=(promptRo:string,promptEn:string,optionsRo:string[],optionsEn:string[],answer:number,explanationRo:string,explanationEn:string,kind:CurriculumQuestion['kind']='choice',sequenceAnswer?:number[]):CurriculumQuestion=>({promptRo,promptEn,optionsRo,optionsEn,answer,explanationRo,explanationEn,kind,sequenceAnswer})
+const tf=(ro:string,en:string,correct:boolean,explRo:string,explEn:string):CurriculumQuestion=>q(ro,en,['Adevărat','Fals'],['True','False'],correct?0:1,explRo,explEn,'true-false')
+const seq=(ro:string,en:string,optionsRo:string[],optionsEn:string[],order:number[],explRo:string,explEn:string):CurriculumQuestion=>q(ro,en,optionsRo,optionsEn,order[0],explRo,explEn,'sequence',order)
 export const curriculumTracks:CurriculumTrack[]=[
 {id:'early',ageRo:'3–4 ani',ageEn:'Ages 3–4',minAge:3,maxAge:4,levels:[
 {id:'colors',titleRo:'Detectivii culorilor',titleEn:'Color Detectives',subjectRo:'Culori și observație',subjectEn:'Colors and observation',icon:'🎨',questions:[
@@ -72,3 +74,22 @@ q('Ce este un algoritm?','What is an algorithm?',['O succesiune clară de pași'
 q('În programare, ce face o condiție „dacă”?','In programming, what does an “if” condition do?',['Repetă mereu','Alege o acțiune în funcție de o condiție','Oprește calculatorul'],['Always repeats','Chooses an action based on a condition','Turns off the computer'],1,'Instrucțiunea if verifică o condiție și decide ce ramură rulează.','An if statement checks a condition and chooses a branch.'),
 q('Care este un exemplu de parolă mai sigură?','Which is an example of a stronger password?',['123456','parola','Luna!Verde_82'],['123456','password','Luna!Verde_82'],2,'O parolă lungă, unică și greu de ghicit este mai sigură.','A long, unique, hard-to-guess password is safer.')]}]}
 ]
+
+
+// AVENTURIO 2.0: interactive formats beyond single-answer quizzes.
+curriculumTracks[0].levels[0].questions.push(
+  tf('O pisică este un pește?','Is a cat a fish?',false,'Nu. Pisica este un mamifer.','No. A cat is a mammal.'),
+  seq('Așază pașii pentru spălatul mâinilor.','Put the handwashing steps in order.',['Umezim mâinile','Punem săpun','Clătim mâinile'],['Wet our hands','Add soap','Rinse our hands'],[0,1,2],'Mai întâi umezim mâinile, apoi folosim săpun și la final clătim.','First wet your hands, then use soap, and finally rinse.')
+)
+curriculumTracks[1].levels[0].questions.push(
+  tf('Cuvântul „măr” începe cu litera M?','Does the word “măr” begin with the letter M?',true,'Da. Primul sunet și prima literă sunt M.','Yes. Its first sound and first letter are M.'),
+  seq('Așază literele pentru a forma „MAR”.','Put the letters in order to spell “MAR”.',['R','M','A'],['R','M','A'],[1,2,0],'Ordinea corectă este M-A-R.','The correct order is M-A-R.')
+)
+curriculumTracks[2].levels[0].questions.push(
+  tf('Un triunghi are patru laturi?','Does a triangle have four sides?',false,'Nu. Un triunghi are trei laturi.','No. A triangle has three sides.'),
+  seq('Așază pașii pentru a calcula 3 × (4 + 2).','Put the steps for calculating 3 × (4 + 2) in order.',['Adună 4 + 2','Înmulțește rezultatul cu 3','Obții 18'],['Add 4 + 2','Multiply the result by 3','Get 18'],[0,1,2],'Respectăm paranteza: 4 + 2 = 6, apoi 3 × 6 = 18.','Do the brackets first: 4 + 2 = 6, then 3 × 6 = 18.')
+)
+curriculumTracks[3].levels[0].questions.push(
+  tf('Un număr prim are exact doi divizori pozitivi?','Does a prime number have exactly two positive divisors?',true,'Da. Un număr prim se divide exact doar la 1 și la el însuși.','Yes. A prime number is divisible only by 1 and itself.'),
+  seq('Așază pașii pentru rezolvarea ecuației 2x + 4 = 10.','Put the steps for solving 2x + 4 = 10 in order.',['Scade 4 din ambele părți','Împarte ambele părți la 2','Obții x = 3'],['Subtract 4 from both sides','Divide both sides by 2','Get x = 3'],[0,1,2],'Mai întâi obținem 2x = 6, apoi x = 3.','First we get 2x = 6, then x = 3.')
+)
