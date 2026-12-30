@@ -1,7 +1,6 @@
 import { NavLink, Route, Routes, Link } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SectionPage } from './pages/SectionPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { useAppStore } from './state/useAppStore'
 import { characters } from './domain/characters'
