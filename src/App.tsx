@@ -13,6 +13,10 @@ import { OfflineIndicator } from './components/OfflineIndicator'
 const MemoryMatchGame = lazy(() => import('./components/MemoryMatchGame').then((module) => ({ default: module.MemoryMatchGame })))
 const LearningHub = lazy(() => import('./components/LearningHub').then((module) => ({ default: module.LearningHub })))
 const ParentDashboard = lazy(() => import('./components/ParentDashboard').then((module) => ({ default: module.ParentDashboard })))
+const AdventureWorld = lazy(() => import('./components/AdventureWorld').then((module) => ({ default: module.AdventureWorld })))
+const DrawingStudio = lazy(() => import('./components/DrawingStudio').then((module) => ({ default: module.DrawingStudio })))
+const InteractiveStory = lazy(() => import('./components/InteractiveStory').then((module) => ({ default: module.InteractiveStory })))
+const FaithCorner = lazy(() => import('./components/FaithCorner').then((module) => ({ default: module.FaithCorner })))
 
 const worlds = [
   { path: '/aventuri', icon: '🌈', title: 'Lumea Aventurilor', detail: 'Explorează tărâmuri noi', tone: 'peach' },
@@ -79,12 +83,12 @@ function AppLayout() {
     <Suspense fallback={<div className="route-loading" role="status">Se pregătește aventura…</div>}>
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/aventuri" element={<SectionPage icon="🗺️" title="Lumea Aventurilor" description="Un tărâm de explorat, cu misiuni și surprize pentru fiecare mic explorator." />} />
+      <Route path="/aventuri" element={<AdventureWorld />} />
       <Route path="/jocuri" element={<main className="app-shell game-page"><MemoryMatchGame /></main>} />
       <Route path="/invatare" element={<LearningHub />} />
-      <Route path="/atelier" element={<SectionPage icon="🎨" title="Atelier creativ" description="Un spațiu pentru desen, culoare și imaginație." />} />
-      <Route path="/povesti" element={<SectionPage icon="✨" title="Povești" description="Povești interactive în care copiii descoperă și aleg ce se întâmplă mai departe." />} />
-      <Route path="/credinta" element={<SectionPage icon="🌟" title="Colțul credinței" description="Povești, rugăciuni și valori prezentate cu blândețe pentru cei mici." />} />
+      <Route path="/atelier" element={<DrawingStudio />} />
+      <Route path="/povesti" element={<InteractiveStory />} />
+      <Route path="/credinta" element={<FaithCorner />} />
       <Route path="/parinti" element={<ParentDashboard />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
