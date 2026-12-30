@@ -94,7 +94,7 @@
 - [x] Stage 60 — validate and bound locally saved creative projects, including malformed browser storage.
 - [x] Stage 61 — verify creative-project persistence after offline PWA reload on a mobile viewport.
 - [x] Stage 62 — run a cross-module accessibility and responsive acceptance sweep before release.
-- [ ] Stage 63 — prepare and publish the AVENTURIO 2.0 final release after all release checks pass.
+- [x] Stage 63 — prepare and publish the AVENTURIO 2.0 final release after all release checks pass.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -631,5 +631,6 @@
 - Refreshes the README to describe the delivered learning tracks, games, adventures, interactive stories, creative studio, parent dashboard and offline-first model.
 - Updates package version to 2.0.0 and adds a release checklist.
 - Restricts automatic GitHub Pages deployment to the explicit final release commit message `AVENTURIO RELEASE 2.0`; ordinary main pushes do not publish.
-- The release workflow repeats dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright before deployment.
-- Final release CI, Pages deployment and public URL verification pending.
+- The release workflow repeated dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright before deployment; all steps passed.
+- PR #33 was squash-merged into main with release commit 64f735b2fb68ef45d9bc2b235101bf1f7a739a59. Main CI run #52837474321 passed. Release workflow #52837474453 passed its build and deployed GitHub Pages successfully; the environment URL was https://mih4ipop4-bot.github.io/Aventurio-web/.
+- Development branch synchronized to the final main commit. Automated Chromium offline-reload acceptance passed; physical Android/desktop installation was not independently exercised in the cloud environment.
