@@ -32,6 +32,8 @@ jobs:
         run: npm test -- --run
       - name: Build PWA for GitHub Pages
         run: npm run build
+      - name: Verify PWA manifest and deployment paths
+        run: npm run verify:pwa
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
