@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes, Link } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SectionPage } from './pages/SectionPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -7,9 +8,11 @@ import { characters } from './domain/characters'
 import { CharacterCard } from './components/CharacterCard'
 import { WorldCard } from './components/WorldCard'
 import { SectionHeading } from './components/SectionHeading'
-import { MemoryMatchGame } from './components/MemoryMatchGame'
-import { LearningHub } from './components/LearningHub'
-import { ParentDashboard } from './components/ParentDashboard'
+import { OfflineIndicator } from './components/OfflineIndicator'
+
+const MemoryMatchGame = lazy(() => import('./components/MemoryMatchGame').then((module) => ({ default: module.MemoryMatchGame })))
+const LearningHub = lazy(() => import('./components/LearningHub').then((module) => ({ default: module.LearningHub })))
+const ParentDashboard = lazy(() => import('./components/ParentDashboard').then((module) => ({ default: module.ParentDashboard })))
 
 const worlds = [
   { path: '/aventuri', icon: '🌈', title: 'Lumea Aventurilor', detail: 'Explorează tărâmuri noi', tone: 'peach' },
@@ -59,10 +62,12 @@ function AppLayout() {
     void i18n.changeLanguage(next)
   }
   return <div className="site-frame">
+    <a className="skip-link" href="#main-content">Sari la conținut</a>
     <header className="topbar app-shell">
       <Link className="brand" to="/" aria-label="Aventurio – Acasă"><span className="brand-mark">✦</span><span>aventurio</span></Link>
       <span className="topbar-note">{t('tagline')}</span>
       <div className="header-actions">
+        <OfflineIndicator />
         <div className="language-switch" aria-label="Selectează limba">
           <button type="button" className={language === 'ro' ? 'selected' : ''} onClick={() => changeLanguage('ro')}>RO</button>
           <button type="button" className={language === 'en' ? 'selected' : ''} onClick={() => changeLanguage('en')}>EN</button>
@@ -70,6 +75,8 @@ function AppLayout() {
         <NavLink className="parent-button" to="/parinti">{t('parents')}</NavLink>
       </div>
     </header>
+    <div id="main-content" tabIndex={-1}>
+    <Suspense fallback={<div className="route-loading" role="status">Se pregătește aventura…</div>}>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/aventuri" element={<SectionPage icon="🗺️" title="Lumea Aventurilor" description="Un tărâm de explorat, cu misiuni și surprize pentru fiecare mic explorator." />} />
@@ -81,6 +88,8 @@ function AppLayout() {
       <Route path="/parinti" element={<ParentDashboard />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </Suspense>
+    </div>
     <footer className="footer app-shell"><span>Făcut cu grijă pentru curiozitatea celor mici</span><span>AVENTURIO <span aria-hidden="true">✦</span></span></footer>
   </div>
 }
