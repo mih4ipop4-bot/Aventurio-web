@@ -17,7 +17,7 @@
 - Zod for data validation
 - i18next / react-i18next for localization
 - vite-plugin-pwa
-- Vitest + Testing Library; Playwright planned for end-to-end coverage
+- Vitest + Testing Library + Playwright
 - GitHub Actions with Node.js 22
 
 ## Product areas
@@ -61,7 +61,8 @@
 - [x] Stage 27 — add practical numeric-response challenges with age-adapted arithmetic, input validation and retryable feedback.
 - [x] Stage 28 — extend practical problem-solving across the remaining 28 levels, with age-appropriate real-life arithmetic and reasoning tasks.
 - [x] Stage 29 — add age-adapted ordered-process challenges throughout the remaining levels to deepen sequencing and procedural reasoning.
-- [ ] Stage 30 — add browser-level end-to-end smoke tests for navigation, curriculum interactions, child progress and offline reload.
+- [x] Stage 30 — add interactive pair-matching challenges across the remaining levels, completing matching coverage in all 32 levels.
+- [ ] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
 
 
 ## Stage 22 work log
@@ -317,10 +318,10 @@
 - Every level now includes a matching challenge with three semantic pairs, shuffled right-column order, retryable wrong choices and scoring only after all pairs are correctly matched.
 - Topics include shapes, counting, habitats, letter cases, emotions, routines, syllables, punctuation, arithmetic, states of matter, geography, fractions, organs, scientific reasoning, online safety, physics and source checking.
 - Added automated coverage for all 32 levels, both languages, complete pair data and valid shuffled order. Total curriculum records: 201.
-- CI verification is pending.
+- GitHub Actions run `52774689023` identified and helped correct the missing level mapping and unit-test discovery overlap; final verification is pending.
 
 
-## Stage 30 work log
+## Stage 31 work log
 - Added Playwright with a Chromium browser project and a production-preview web server configured for the GitHub Pages base path.
 - Added browser-level coverage for completing a full early-age mission across choice, true/false, ordered steps, matching, word building and numeric response.
 - Added an English-language navigation smoke test.
