@@ -39,7 +39,7 @@
 - [x] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [x] Stage 6 — child profiles, progress, rewards and parent area.
 - [x] Stage 7 — offline hardening, accessibility, performance and device testing.
-- [x] Stage 8 — release preparation and final verification (release candidate built; production publishing awaits a hosting target).
+- [x] Stage 8 — initial release-candidate documentation and CI baseline; public deployment awaits hosting configuration.\n- [ ] Stage 9 — expanded age-aware learning library and tracing lessons (CI verification pending).\n- [ ] Stage 10 — parent PIN gate, local settings and profile security wording (CI verification pending).\n- [ ] Stage 11 — full Romanian/English localization across child and parent modules (CI verification pending).\n- [ ] Stage 12 — expanded games library and configurable offline sound feedback (CI verification pending).\n- [ ] Stage 13 — persistent adventure/story progress per child profile (CI verification pending).\n- [ ] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks (CI verification pending).
 
 ## Stage 9 work log
 - Expanded the learning hub with age-group filters for 3–4, 5–6, 7–10 and 11–12 years.
@@ -50,14 +50,14 @@
 - Added automated tests for age-group lesson availability, vocabulary content and learning route interactions.
 - CI verification for Stage 9 is pending.
 
-## Stage 8 work log
+## Stage 14 work log\n- Added a parent-configurable daily usage limit (15–120 minutes or unlimited).\n- Added a local usage tracker that counts only while the child-facing app is visible and pauses while parents manage settings.\n- Added a blocking time-limit notice with a route back to the PIN-protected parent area.\n- Added automated tests for reaching the limit and preserving parent access.\n- CI verification is pending.\n\n## Stage 13 work log\n- Adventure mission completion is now persisted per child profile in IndexedDB and can be undone.\n- Completing the interactive seed story is recorded in the selected child’s local progress.\n- Added repository support and tests for removing an activity completion.\n- CI verification is pending.\n\n## Stage 12 work log\n- Added a second playable game: pattern recognition, with a five-question completion reward.\n- Added a game library selector for memory matching and pattern recognition.\n- Shuffled memory cards on each new game.\n- Added short optional offline sound feedback for correct answers and activity completion; parent preference controls it.\n- CI verification is pending.\n\n## Stage 11 work log\n- Expanded Romanian and English translations across the home page, navigation, characters, learning, games, adventure, drawing, stories, faith corner and parent dashboard.\n- Language selection is restored from local preferences on app startup.\n- CI verification is pending.\n\n## Stage 10 work log\n- Added a first-use PIN setup and PIN verification for the parent area using PBKDF2 with a random salt.\n- Added local parent-area lock/reset controls and persisted reduced-motion and sound preferences.\n- Documented that the PIN is a casual-access barrier, not encryption of profile/progress data or device-level security.\n- CI verification is pending.\n\n## Stage 9 work log
 - Added interactive exploration missions with completion tracking.
 - Added a touch-friendly drawing studio with color/brush controls, undo, clear and SVG export.
 - Added a branching interactive story with choices and replay.
 - Added a child-friendly faith and values area with an original short prayer and practical values.
 - Replaced the remaining placeholder routes with functional modules and expanded route tests.
 - Added privacy and security documentation plus crawler guidance.
-- Added a production dependency audit step to GitHub Actions; final release verification is pending.
+- Added a production dependency audit step to GitHub Actions; initial release candidate passed the high-severity audit and production-only audit.
 
 ## Stage 7 work log
 - Added dedicated SVG app and favicon assets and connected them to the PWA manifest.
@@ -126,11 +126,11 @@
 - Letter tracing must validate path progress; arbitrary swipes must not complete an exercise.
 
 ## Follow-up work before broad public launch
-- Complete English translations across every child-facing activity; current bilingual coverage is strongest in shared navigation.
-- Expand the learning library beyond the initial guided L tracing and counting activities, with age-specific difficulty for the 3–4, 5–6, 7–10 and 11–12 groups.
-- Add more games and story branches, plus additional creative/faith content.
+- Complete the full Romanian alphabet and broaden advanced reading, vocabulary and mathematics content beyond the current starter library.
+- Add more story branches, games, creative prompts and faith content.
+- Verify daily screen-time behavior, parent PIN setup/recovery and local profile persistence on real devices.
 - Validate PWA installation, offline reload and IndexedDB persistence on real Android and desktop devices.
-- Configure a production hosting target/domain before public publication.
+- Configure a production hosting target/domain before public publication; choose whether to use the GitHub Pages project URL or a custom domain.
 
 ## Change control
 - The user authorized continued staged development through completion on 2026-12-30; continue one stage at a time on `aventurio-development`.
