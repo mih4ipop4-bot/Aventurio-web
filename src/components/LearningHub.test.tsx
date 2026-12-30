@@ -15,6 +15,12 @@ describe('learning hub',()=>{
   fireEvent.click(screen.getAllByRole('button',{name:'1'})[0])
   expect(screen.getByRole('heading',{name:/urmărește cifra 1/i})).toBeInTheDocument()
  })
+ it('shows all four age-specific curriculum paths when all ages are selected',async()=>{
+  render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
+  for (const age of [/3–4 ani/, /5–6 ani/, /7–10 ani/, /11–12 ani/]) {
+   expect(screen.getAllByText(age).some(element=>element.classList.contains('eyebrow'))).toBe(true)
+  }
+ })
  it('filters tracing content by the selected age group',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
   await screen.findByRole('heading',{name:/urmărește litera l/i})

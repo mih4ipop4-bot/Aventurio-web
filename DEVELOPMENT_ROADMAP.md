@@ -17,7 +17,7 @@
 - Zod for data validation
 - i18next / react-i18next for localization
 - vite-plugin-pwa
-- Vitest + Testing Library; Playwright planned for end-to-end coverage
+- Vitest + Testing Library + Playwright
 - GitHub Actions with Node.js 22
 
 ## Product areas
@@ -47,13 +47,41 @@
 - [x] Stage 13 — persistent adventure/story progress per child profile.
 - [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks.
 - [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9.
-- [ ] Stage 16 — activate GitHub Pages and perform the explicitly approved public release (awaits repository Pages setting and manual workflow dispatch).
+- [x] Stage 16 — activate GitHub Pages and publish the approved initial public release.
 - [x] Stage 17 — optional device voice narration and parent voice preference.
 - [x] Stage 18 — arithmetic and reading comprehension expansion.
 - [x] Stage 19 — PWA deployment-path hardening, service-worker manifest verification and vendor bundle splitting.
 - [x] Stage 20 — GitHub Actions runtime maintenance and CI re-verification.
 - [x] Stage 21 — integrate approved release candidate into `main` and verify the stable branch.
+- [x] Stage 22 — AVENTURIO 2.0 curriculum engine: four age tracks, scored challenges, sequential unlocks and per-child offline progress.
+- [x] Stage 23 — multi-format curriculum activities: multiple choice, true/false reasoning and ordered-step tasks; display all age paths when no age filter is selected.
+- [x] Stage 24 — expand the curriculum to eight levels per age group, with additional age-appropriate language, mathematics, science, geography, reasoning and life-skills challenges.
+- [x] Stage 25 — add interactive pair-matching challenges with shuffled options, retry on incorrect pairs and score only after all pairs are correctly matched.
+- [x] Stage 26 — add bilingual word-building challenges with shuffled letter tiles, editable attempts and exact-answer scoring.
+- [x] Stage 27 — add practical numeric-response challenges with age-adapted arithmetic, input validation and retryable feedback.
+- [x] Stage 28 — extend practical problem-solving across the remaining 28 levels, with age-appropriate real-life arithmetic and reasoning tasks.
+- [x] Stage 29 — add age-adapted ordered-process challenges throughout the remaining levels to deepen sequencing and procedural reasoning.
+- [x] Stage 30 — add interactive pair-matching challenges across the remaining levels, completing matching coverage in all 32 levels.
+- [x] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
+- [x] Stage 32 — verify curriculum layout and interaction at phone and tablet viewport sizes.
 
+
+## Stage 22 work log
+- Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
+- Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
+- Successful levels are saved per child profile in the existing IndexedDB progress repository; without a profile, the current session can still be explored.
+- Added optional spoken prompts and sound feedback.
+- GitHub Actions run `52765380940` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 23 work log
+- Added distinct true/false reasoning challenges and ordered-step tasks to each age track.
+- Ordered-step tasks require the learner to select all items in the correct sequence; scoring is awarded only for the complete correct order.
+- Added automated coverage for the presence and structure of both activity formats, sequence scoring, and visibility of all four age-specific paths when the age filter is set to all.
+- Made the passing threshold proportional to challenge length (at least two-thirds correct) and show the exact number of correct answers required.
+- GitHub Actions run `52768326741` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Public release update
+- GitHub Pages was configured and the user confirmed the public site is available at https://mih4ipop4-bot.github.io/Aventurio-web/.
 
 ## Stage 21 work log
 - Merged pull request #1 into `main` using a merge commit; merge SHA `46d91e017f4bbda7e30bf69c647b36a1dfbf9907`.
@@ -222,3 +250,94 @@
 ## Change control
 - The user authorized continued staged development through completion on 2026-12-30; continue one stage at a time on `aventurio-development`.
 - Update this roadmap after each approved stage and record test/CI evidence.
+
+
+## Stage 24 work log
+- Added four new themed levels to each age track, expanding the curriculum from 16 to 32 levels.
+- Added 48 additional bilingual questions, bringing the total to 104 challenges including the interactive tasks in the first level of each age group.
+- New content covers emotions, routines, habitats, phonics, time, grammar, fractions, the water cycle, maps, proportions, physics and digital safety.
+- Automated tests verify all 32 levels and all 104 bilingual challenge records.
+- GitHub Actions run `52769122224` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+
+## Stage 25 work log
+- Added one pair-matching activity to the first level of each age track, with three pairs per activity and shuffled right-hand choices.
+- Wrong pair selections do not increase the score; the child can retry until every pair is matched correctly.
+- Added touch-friendly two-column layout and responsive styling.
+- Added automated tests for all four matching datasets, shuffled pair order, retry behavior and full-completion scoring.
+- GitHub Actions run `52770052691` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+
+## Stage 26 work log
+- Added one word-building challenge to the first level of each age track, with shuffled letter tiles and distinct Romanian and English target words.
+- Children select letter tiles in sequence, can clear and retry incorrect arrangements, and earn the point only after the exact word is formed.
+- Added responsive, touch-friendly letter-tile and answer-slot styling.
+- Added automated checks for all four bilingual word datasets, letter completeness, incorrect-order retry and successful scoring.
+- Corrected the Romanian science term to GRAVITAȚIE.
+- GitHub Actions run `52772080135` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification; final terminology and roadmap verification passed in run `52772274650`.
+
+
+## Stage 27 work log
+- Added one practical numeric-response task to the first level of each age track: simple addition, addition of quantities, multiplication and percentage discount.
+- Added a number-entry field with keyboard Enter support, answer validation, retry feedback and score only after a correct response.
+- Added responsive styling and automated coverage for all four answer datasets, incorrect-answer retry and correct scoring.
+- GitHub Actions run `52772675893` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 27 verification
+- GitHub Actions run `52772675893` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
+
+
+## Stage 28 work log
+- Extended practical arithmetic and reasoning to every one of the 32 curriculum levels, adding 28 age-appropriate numeric-response challenges.
+- Early learners practise counting, simple addition, patterns and everyday quantities.
+- Preschool learners practise syllables, addition, subtraction, time and basic science.
+- Primary learners practise fractions, multiplication, measurement, map scale and everyday calculations.
+- Older learners practise proportions, percentages, average speed, number patterns and binary conversion.
+- Added automated coverage requiring at least one numeric problem in every level and updated the total challenge count to 144.
+- GitHub Actions run `52773120406` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 28 verification
+- GitHub Actions run `52773120406` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
+
+
+## Stage 29 work log
+- Added 28 additional ordered-process activities so every one of the 32 levels now includes both a practical numeric problem and a procedural reasoning challenge.
+- Activities cover everyday routines, emotion regulation, plant and animal life cycles, number patterns, reading strategies, arithmetic methods, the water cycle, map use, grammar, experiments, binary conversion, proportions, argument construction, average speed and online information checking.
+- Each sequence uses a complete set of selectable steps and awards credit only for the full correct order.
+- Added automated coverage for sequence completeness and answer-index validity in every level; updated the curriculum total to 173 challenge records.
+- GitHub Actions run `52774059941` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 29 verification
+- GitHub Actions run `52774059941` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
+
+
+## Stage 29 verification
+- GitHub Actions run `52774059941` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
+
+## Stage 30 work log
+- Added 28 additional bilingual pair-matching activities, one to each level that did not already have one.
+- Every level now includes a matching challenge with three semantic pairs, shuffled right-column order, retryable wrong choices and scoring only after all pairs are correctly matched.
+- Topics include shapes, counting, habitats, letter cases, emotions, routines, syllables, punctuation, arithmetic, states of matter, geography, fractions, organs, scientific reasoning, online safety, physics and source checking.
+- Added automated coverage for all 32 levels, both languages, complete pair data and valid shuffled order. Total curriculum records: 201.
+- GitHub Actions run `52774689023` identified and helped correct the missing level mapping and unit-test discovery overlap; final verification is pending.
+
+
+## Stage 31 work log
+- Added Playwright with a Chromium browser project and a production-preview web server configured for the GitHub Pages base path.
+- Added browser-level coverage for completing a full early-age mission across choice, true/false, ordered steps, matching, word building and numeric response.
+- Added an English-language navigation smoke test.
+- Added a PWA service-worker test that reloads the app after installation while offline and verifies the cached home shell remains available.
+- Added Playwright browser installation and E2E execution to GitHub Actions after the production build and PWA checks.
+- GitHub Actions run `52775830559` passed dependency audits, TypeScript, unit tests, production build, PWA verification and all Playwright browser tests.
+
+## Stage 30–31 verification
+- GitHub Actions run `52775830559` passed all checks, including dependency audits, TypeScript typecheck, unit tests, production build, PWA manifest/service-worker verification, Chromium installation and all Playwright E2E tests.
+
+
+## Stage 32 work log
+- Added Playwright coverage at a 390×844 phone viewport and a 768×1024 tablet viewport.
+- The test verifies the curriculum heading and start action remain visible and checks that the document does not overflow horizontally.
+- GitHub Actions run `52776239164` passed dependency audits, TypeScript, unit tests, production build, PWA verification, Chromium installation and all Playwright tests.
+
+## Stage 32 verification
+- GitHub Actions run `52776239164` passed all CI and browser-level checks, including the phone and tablet viewport tests.

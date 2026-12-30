@@ -267,3 +267,83 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .screen-time-block section{width:min(100%,520px);padding:30px;border-radius:28px;background:#fff;text-align:center;box-shadow:0 12px 40px #51435a18}
 .screen-time-block h1{color:#665878;font-size:clamp(26px,5vw,36px)}
 .screen-time-block p{color:#766d7b;line-height:1.6}
+
+/* AVENTURIO 2.0 — progressive curriculum */
+.curriculum-path{max-width:980px;margin:0 auto 24px;padding:clamp(17px,3vw,25px);border:1px solid #eee8e2;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#fffaf5 100%);box-shadow:0 10px 28px #56466b08}
+.curriculum-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.curriculum-heading h2,.curriculum-path>h2{margin:6px 0;color:#514861;font-size:clamp(20px,3vw,26px)}
+.curriculum-heading p,.curriculum-subject{margin:7px 0 0;color:#92899b;font-size:12px;line-height:1.7}
+.curriculum-score{display:grid;min-width:72px;place-items:center;padding:10px;border-radius:15px;background:#fff0e6;color:#c77d5e}
+.curriculum-score strong{font-size:20px}.curriculum-score span{font-size:10px;font-weight:800}
+.curriculum-profile-note{margin:0 0 14px;padding:11px 13px;border-radius:12px;background:#f5f1ff;color:#75668d;font-size:11px;line-height:1.6}
+.curriculum-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.curriculum-level{display:flex;align-items:center;gap:11px;min-width:0;padding:13px;border:1px solid #eee8e2;border-radius:16px;background:#fff}
+.curriculum-level-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#fff4e8;font-size:22px}
+.curriculum-level-copy{display:grid;gap:4px;flex:1;min-width:0}
+.curriculum-level-copy>span{color:#b18c78;font-size:9px;font-weight:900;letter-spacing:.5px}
+.curriculum-level-copy h3{margin:0;color:#514861;font-size:13px;line-height:1.35}
+.curriculum-level-copy small{color:#9a91a1;font-size:10px}
+.curriculum-level-action{display:grid;place-items:center}
+.curriculum-level-action button{padding:8px 11px;border:0;border-radius:11px;background:#e98f70;color:#fff;font-size:10px;font-weight:900}
+.curriculum-level-action button:disabled{background:#eeeaf0;color:#a49aaa}
+.curriculum-level.is-complete{border-color:#d9ebd9;background:#fbfff9}
+.curriculum-level.is-complete .curriculum-level-icon{background:#eaf7e9}
+.curriculum-star{font-size:23px}
+.curriculum-level.is-locked{opacity:.68}
+.curriculum-unlocked{margin:14px 0 0;color:#92899b;font-size:10px;font-weight:800;text-align:right}
+.curriculum-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.curriculum-back{padding:8px 11px;border:1px solid #eee8e2;border-radius:10px;background:#fff;color:#81778e;font-size:10px;font-weight:850}
+.curriculum-progress{height:7px;margin:14px 0 20px;overflow:hidden;border-radius:9px;background:#f1ece7}
+.curriculum-progress span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#e9a17c,#a99bdd);transition:width .2s ease}
+.curriculum-question{margin:18px 0;color:#514861;font-size:clamp(17px,3vw,22px);line-height:1.5}
+.curriculum-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.curriculum-options button{min-height:54px;padding:12px;border:1px solid #eee8e2;border-radius:14px;background:#fff;color:#655a73;font-size:13px;font-weight:850}
+.curriculum-options button:disabled{cursor:default}
+.curriculum-options button.correct{border-color:#9bc99b;background:#eff9ed;color:#447b48}
+.curriculum-options button.incorrect{border-color:#e8aaa0;background:#fff0ed;color:#b65d52}
+.curriculum-feedback{display:grid;gap:8px;margin-top:15px;padding:14px;border-radius:14px;background:#f6f2ff;color:#655a73;font-size:12px;line-height:1.6}
+.curriculum-feedback strong{color:#514861;font-size:14px}
+.curriculum-feedback .learning-action,.curriculum-result .learning-action{justify-self:start;margin-top:4px}
+.curriculum-result{display:grid;justify-items:center;gap:10px;padding:20px 10px;text-align:center}
+.curriculum-result-icon{font-size:54px}
+.curriculum-result h3{margin:0;color:#514861;font-size:23px}
+.curriculum-result p{max-width:520px;color:#81778e;font-size:13px;line-height:1.7}
+@media(max-width:620px){.curriculum-levels{grid-template-columns:1fr}.curriculum-heading{gap:8px}.curriculum-score{min-width:60px}.curriculum-options{grid-template-columns:1fr}.curriculum-options button{min-height:48px}.curriculum-level{padding:11px}.curriculum-topline{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.curriculum-progress span{transition:none}}
+
+/* Multi-format curriculum challenges */
+.curriculum-instruction{margin:12px 0 7px;color:#81758d;font-size:12px;font-weight:800}
+.curriculum-sequence .selected{border-color:#b9a2df;background:#f2ecff;color:#5d4c79}
+.curriculum-sequence .selected span{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:50%;background:#8066a8;color:white;font-size:11px}
+.curriculum-sequence-progress{margin:8px 0;color:#9a91a1;font-size:11px;font-weight:800}
+.curriculum-true-false button{min-width:110px}
+
+/* Interactive matching activity */
+.curriculum-matching{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.curriculum-match-column{display:grid;align-content:start;gap:8px;min-width:0}
+.curriculum-match-column>span{color:#a18cae;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.curriculum-match-column button{min-height:44px;padding:10px 12px;border:1px solid #e8dfef;border-radius:12px;background:#fff;color:#5d536b;font-size:12px;font-weight:800;text-align:center}
+.curriculum-match-column button.selected{border-color:#9c80c5;background:#f3edff;color:#604b82}
+.curriculum-match-column button.matched{border-color:#cfe4cc;background:#eff8ed;color:#54764d}
+.curriculum-match-column button:disabled{opacity:1}
+.curriculum-match-error{margin:8px 0;color:#b76a59;font-size:12px;font-weight:800}
+@media(max-width:520px){.curriculum-matching{gap:8px}.curriculum-match-column button{padding:9px 7px;font-size:11px}}
+
+
+/* Stage 26: tactile letter-tile word builder */
+.curriculum-word-answer{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;min-height:54px;margin:16px 0;padding:10px;border:1px dashed #cbb9dc;border-radius:14px;background:#faf7fd}
+.curriculum-word-answer span{display:grid;place-items:center;min-width:34px;height:38px;padding:0 6px;border-radius:9px;background:#eee5f8;color:#5e4778;font-size:18px;font-weight:900}
+.curriculum-word-answer span.empty{background:#fff;border:1px dashed #d8ccdf;color:#b9a9c5}
+.curriculum-word-tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:14px 0}
+.curriculum-word-tiles button{display:grid;place-items:center;min-width:44px;min-height:48px;padding:8px 12px;border:1px solid #e3d8ed;border-radius:12px;background:#fff;color:#5b4b69;font-size:17px;font-weight:900;box-shadow:0 2px 0 #e9e0ef}
+.curriculum-word-tiles button:disabled{opacity:.42;box-shadow:none}
+.curriculum-word-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.curriculum-word-reset{padding:10px 14px;border:1px solid #e3d8ed;border-radius:999px;background:#fff;color:#685875;font-size:12px;font-weight:800}
+@media(max-width:520px){.curriculum-word-tiles{gap:7px}.curriculum-word-tiles button{min-width:40px;min-height:44px;padding:7px 10px}}
+
+
+/* Stage 27: accessible numeric-response field */
+.curriculum-numeric-label{display:block;max-width:320px;margin:18px auto 7px;color:#786783;font-size:12px;font-weight:850;text-align:left}
+.curriculum-numeric-input{display:block;width:min(100%,320px);min-height:54px;margin:0 auto;padding:12px 16px;border:2px solid #d9c9e8;border-radius:14px;background:#fff;color:#51415f;font-size:24px;font-weight:900;text-align:center;outline-offset:3px}
+.curriculum-numeric-input:focus{border-color:#9c80c5;outline:2px solid #e8def2}
+.curriculum-numeric-input:disabled{background:#f4f0f7;color:#665a70}
