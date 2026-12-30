@@ -17,6 +17,12 @@ describe('Aventurio application foundation', () => {
     expect(screen.getByText('Gabriel')).toBeInTheDocument()
   })
 
+  it('opens interactive learning activities on the learning route', () => {
+    render(<MemoryRouter initialEntries={['/invatare']}><App /></MemoryRouter>)
+    expect(screen.getByRole('heading', { name: /urmărește litera l/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /câte steluțe vezi/i })).toBeInTheDocument()
+  })
+
   it('renders the parent area on its own route', () => {
     render(<MemoryRouter initialEntries={['/parinti']}><App /></MemoryRouter>)
     expect(screen.getByRole('heading', { name: /zona părinților/i })).toBeInTheDocument()
