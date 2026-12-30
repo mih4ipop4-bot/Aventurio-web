@@ -93,3 +93,94 @@ curriculumTracks[3].levels[0].questions.push(
   tf('Un număr prim are exact doi divizori pozitivi?','Does a prime number have exactly two positive divisors?',true,'Da. Un număr prim se divide exact doar la 1 și la el însuși.','Yes. A prime number is divisible only by 1 and itself.'),
   seq('Așază pașii pentru rezolvarea ecuației 2x + 4 = 10.','Put the steps for solving 2x + 4 = 10 in order.',['Scade 4 din ambele părți','Împarte ambele părți la 2','Obții x = 3'],['Subtract 4 from both sides','Divide both sides by 2','Get x = 3'],[0,1,2],'Mai întâi obținem 2x = 6, apoi x = 3.','First we get 2x = 6, then x = 3.')
 )
+
+
+// Stage 24: four additional, progressively harder missions for every age group.
+curriculumTracks[0].levels.push(
+  {id:'feelings',titleRo:'Detectivii emoțiilor',titleEn:'Emotion Detectives',subjectRo:'Emoții și relații',subjectEn:'Emotions and relationships',icon:'😊',questions:[
+    q('Cum se simte un copil care zâmbește și se joacă vesel?','How might a child feel when smiling and playing happily?',['Bucuros','Speriat','Supărat'],['Happy','Afraid','Angry'],0,'Zâmbetul și joaca veselă pot arăta bucurie.','A smile and happy play can show joy.'),
+    q('Ce putem face când un prieten este trist?','What can we do when a friend is sad?',['Îl ascultăm și îl încurajăm','Râdem de el','Îl ignorăm'],['Listen and encourage them','Laugh at them','Ignore them'],0,'Un prieten bun ascultă și oferă sprijin.','A good friend listens and offers support.'),
+    q('Care expresie arată mirare?','Which expression shows surprise?',['Ochii mari și gura deschisă','Un zâmbet liniștit','Sprâncene încruntate'],['Wide eyes and an open mouth','A calm smile','Frowning eyebrows'],0,'Ochii mari și gura deschisă pot arăta mirare.','Wide eyes and an open mouth can show surprise.')
+  ]},
+  {id:'routines',titleRo:'Rutine de campion',titleEn:'Champion Routines',subjectRo:'Igienă și autonomie',subjectEn:'Hygiene and independence',icon:'🧼',questions:[
+    q('Ce facem înainte să mâncăm?','What should we do before eating?',['Ne spălăm pe mâini','Ne încălțăm','Stingem lumina'],['Wash our hands','Put on shoes','Turn off the light'],0,'Spălatul mâinilor ajută la îndepărtarea microbilor.','Washing hands helps remove germs.'),
+    q('Ce folosim pentru a ne spăla pe dinți?','What do we use to brush our teeth?',['Periuță și pastă','Pieptene','Lingură'],['Toothbrush and toothpaste','Comb','Spoon'],0,'Periuța și pasta ajută la curățarea dinților.','A toothbrush and toothpaste help clean teeth.'),
+    q('Când este bine să ne odihnim?','When is it good to rest?',['După o zi plină și la ora de somn','Niciodată','Doar când ne jucăm'],['After a busy day and at bedtime','Never','Only while playing'],0,'Somnul și odihna ajută corpul să crească și să se refacă.','Sleep and rest help the body grow and recover.')
+  ]},
+  {id:'habitats',titleRo:'Casele animalelor',titleEn:'Animal Homes',subjectRo:'Animale și habitate',subjectEn:'Animals and habitats',icon:'🐾',questions:[
+    q('Unde își construiește pasărea cuibul?','Where does a bird build its nest?',['Într-un copac sau într-un loc sigur','Sub apă','În frigider'],['In a tree or a safe place','Underwater','In a refrigerator'],0,'Multe păsări își fac cuibul în copaci sau în locuri ferite.','Many birds nest in trees or sheltered places.'),
+    q('Ce animal trăiește în apă?','Which animal lives in water?',['Peștele','Calul','Iepurele'],['Fish','Horse','Rabbit'],0,'Peștii sunt adaptați vieții în apă.','Fish are adapted to life in water.'),
+    q('De ce are nevoie un arici iarna pentru a se adăposti?','What does a hedgehog need for shelter in winter?',['Un loc ferit și călduros','O umbrelă','O barcă'],['A sheltered, warm place','An umbrella','A boat'],0,'Un adăpost protejează animalul de frig.','Shelter protects the animal from the cold.')
+  ]},
+  {id:'patterns',titleRo:'Tipare și numere',titleEn:'Patterns and Numbers',subjectRo:'Logică și numărare',subjectEn:'Logic and counting',icon:'🔵',questions:[
+    q('Continuă modelul: cerc, pătrat, cerc, pătrat…','Continue the pattern: circle, square, circle, square…',['Cerc','Triunghi','Stea'],['Circle','Triangle','Star'],0,'Formele se repetă alternativ: cerc, pătrat.','The shapes alternate: circle, square.'),
+    q('Ce număr lipsește: 1, 2, 3, __, 5?','Which number is missing: 1, 2, 3, __, 5?',['4','6','2'],['4','6','2'],0,'După 3 urmează 4.','4 comes after 3.'),
+    q('Ai 4 cuburi și mai primești 2. Câte ai acum?','You have 4 blocks and get 2 more. How many now?',['5','6','7'],['5','6','7'],1,'4 + 2 = 6 cuburi.','4 + 2 = 6 blocks.')
+  ]}
+);
+curriculumTracks[1].levels.push(
+  {id:'sounds',titleRo:'Atelierul sunetelor',titleEn:'Sound Workshop',subjectRo:'Litere și fonetică',subjectEn:'Letters and phonics',icon:'🔠',questions:[
+    q('Care cuvânt începe cu același sunet ca „soare”?','Which word begins with the same sound as “soare”?',['Sanie','Masă','Carte'],['Sanie','Masă','Carte'],0,'Soare și sanie încep cu sunetul S.','“Soare” and “sanie” begin with the S sound.'),
+    q('Care este ultima literă din cuvântul „nor”?','What is the last letter in the word “nor”?',['N','O','R'],['N','O','R'],2,'Cuvântul nor se termină cu litera R.','The word “nor” ends with the letter R.'),
+    q('Care pereche de cuvinte rimează?','Which pair of words rhymes?',['Floare – soare','Carte – nor','Masă – pom'],['Floare – soare','Carte – nor','Masă – pom'],0,'Floare și soare au terminații sonore asemănătoare.','“Floare” and “soare” rhyme.')
+  ]},
+  {id:'subtraction',titleRo:'Scăderi istețe',titleEn:'Smart Subtraction',subjectRo:'Matematică',subjectEn:'Math',icon:'➖',questions:[
+    q('Cât este 9 − 4?','What is 9 − 4?',['4','5','6'],['4','5','6'],1,'9 − 4 = 5.','9 − 4 = 5.'),
+    q('Într-un coș sunt 12 mere. Se iau 5. Câte rămân?','There are 12 apples in a basket. 5 are taken. How many remain?',['6','7','8'],['6','7','8'],1,'12 − 5 = 7 mere.','12 − 5 = 7 apples.'),
+    q('Care număr este mai mare: 38 sau 43?','Which number is greater: 38 or 43?',['38','43','Sunt egale'],['38','43','They are equal'],1,'43 are patru zeci, iar 38 are doar trei zeci.','43 has four tens, while 38 has three tens.')
+  ]},
+  {id:'time',titleRo:'Ceasul și calendarul',titleEn:'Clock and Calendar',subjectRo:'Timp',subjectEn:'Time',icon:'🕒',questions:[
+    q('Câte zile are o săptămână?','How many days are in a week?',['5','7','10'],['5','7','10'],1,'O săptămână are șapte zile.','A week has seven days.'),
+    q('Ce moment al zilei vine după dimineață?','Which part of the day comes after morning?',['După-amiaza','Noaptea','Ieri'],['Afternoon','Night','Yesterday'],0,'După dimineață vine după-amiaza.','Afternoon follows morning.'),
+    q('Dacă astăzi este marți, ce zi va fi peste două zile?','If today is Tuesday, what day will it be in two days?',['Miercuri','Joi','Vineri'],['Wednesday','Thursday','Friday'],1,'Miercuri este peste o zi, joi peste două.','Wednesday is one day later; Thursday is two days later.')
+  ]},
+  {id:'plants',titleRo:'Misterele plantelor',titleEn:'Plant Mysteries',subjectRo:'Biologie',subjectEn:'Biology',icon:'🌿',questions:[
+    q('Ce parte a plantei absoarbe apa din pământ?','Which part of a plant absorbs water from the soil?',['Rădăcina','Floarea','Fructul'],['Root','Flower','Fruit'],0,'Rădăcina absoarbe apa și substanțele minerale.','The root absorbs water and minerals.'),
+    q('Din ce poate crește o plantă nouă?','What can a new plant grow from?',['O sămânță','O piatră','O lingură'],['A seed','A stone','A spoon'],0,'Multe plante noi cresc din semințe.','Many new plants grow from seeds.'),
+    q('De ce au nevoie plantele pentru fotosinteză?','What do plants need for photosynthesis?',['Lumină, apă și dioxid de carbon','Doar nisip','Doar întuneric'],['Light, water and carbon dioxide','Only sand','Only darkness'],0,'Fotosinteza folosește lumina, apa și dioxidul de carbon.','Photosynthesis uses light, water and carbon dioxide.')
+  ]}
+);
+curriculumTracks[2].levels.push(
+  {id:'grammar',titleRo:'Detectivii gramaticii',titleEn:'Grammar Detectives',subjectRo:'Limba română',subjectEn:'Language',icon:'✍️',questions:[
+    q('Care cuvânt este un verb în propoziția „Mara citește o carte”?','Which word is a verb in “Mara reads a book”?',['Mara','citește','carte'],['Mara','reads','book'],1,'„Citește” arată acțiunea.','“Reads” names the action.'),
+    q('Care cuvânt descrie substantivul în „floare roșie”?','Which word describes the noun in “red flower”?',['floare','roșie','și'],['flower','red','and'],1,'„Roșie” este adjectiv și descrie floarea.','“Red” is an adjective describing the flower.'),
+    q('Ce semn punem la finalul unei întrebări?','Which punctuation mark ends a question?',['.','?','!'],['.','?','!'],1,'Întrebările se încheie cu semnul întrebării.','Questions end with a question mark.')
+  ]},
+  {id:'fractions',titleRo:'Fracții în viața reală',titleEn:'Fractions in Real Life',subjectRo:'Matematică',subjectEn:'Math',icon:'🍕',questions:[
+    q('Cât este jumătate din 18?','What is half of 18?',['8','9','10'],['8','9','10'],1,'18 împărțit la 2 este 9.','18 divided by 2 is 9.'),
+    q('Care fracție este mai mare: 1/2 sau 1/4?','Which fraction is larger: 1/2 or 1/4?',['1/2','1/4','Sunt egale'],['1/2','1/4','They are equal'],0,'O jumătate este mai mare decât un sfert.','One half is larger than one quarter.'),
+    q('O panglică de 12 cm este tăiată în 3 părți egale. Cât măsoară fiecare?','A 12 cm ribbon is cut into 3 equal parts. How long is each part?',['3 cm','4 cm','6 cm'],['3 cm','4 cm','6 cm'],1,'12 împărțit la 3 este 4 cm.','12 divided by 3 is 4 cm.')
+  ]},
+  {id:'water-cycle',titleRo:'Călătoria unei picături',titleEn:'A Drop’s Journey',subjectRo:'Științe',subjectEn:'Science',icon:'💧',questions:[
+    q('Cum se numește transformarea apei în vapori?','What is the change of water into vapor called?',['Evaporare','Înghețare','Topire'],['Evaporation','Freezing','Melting'],0,'Căldura poate transforma apa lichidă în vapori.','Heat can turn liquid water into vapor.'),
+    q('Cum se numește apa care cade din nori?','What is water falling from clouds called?',['Precipitație','Umbbră','Reflexie'],['Precipitation','Shadow','Reflection'],0,'Ploaia și ninsoarea sunt forme de precipitații.','Rain and snow are forms of precipitation.'),
+    q('Ce rol au norii în circuitul apei?','What role do clouds play in the water cycle?',['Adună picături de apă','Produc pietre','Opreșc gravitația'],['Collect tiny water droplets','Make stones','Stop gravity'],0,'Norii se formează când vaporii se răcesc și se condensează.','Clouds form when vapor cools and condenses.')
+  ]},
+  {id:'maps',titleRo:'Exploratori pe hartă',titleEn:'Map Explorers',subjectRo:'Geografie',subjectEn:'Geography',icon:'🧭',questions:[
+    q('Pe o hartă, ce indică de obicei simbolul N?','On a map, what does the symbol N usually indicate?',['Nordul','Sudul','Vestul'],['North','South','West'],0,'N indică nordul.','N indicates north.'),
+    q('Ce formă de relief este o zonă joasă între dealuri sau munți?','What landform is a low area between hills or mountains?',['Vale','Vârf','Platou'],['Valley','Peak','Plateau'],0,'Valea este o zonă joasă între înălțimi.','A valley is a low area between higher land.'),
+    q('Ce reprezintă legenda unei hărți?','What does a map legend explain?',['Semnificația simbolurilor','Vremea de mâine','Prețurile orașelor'],['The meaning of symbols','Tomorrow’s weather','City prices'],0,'Legenda explică simbolurile și culorile hărții.','A legend explains map symbols and colors.')
+  ]}
+);
+curriculumTracks[3].levels.push(
+  {id:'proportions',titleRo:'Proporții și procente',titleEn:'Ratios and Percentages',subjectRo:'Matematică aplicată',subjectEn:'Applied mathematics',icon:'📊',questions:[
+    q('Dacă 3 caiete costă 15 lei, cât costă 5 caiete la același preț?','If 3 notebooks cost 15 lei, how much do 5 cost at the same rate?',['20 lei','25 lei','30 lei'],['20 lei','25 lei','30 lei'],1,'Un caiet costă 5 lei; 5 caiete costă 25 lei.','One notebook costs 5 lei; five cost 25 lei.'),
+    q('Cât reprezintă 10% din 250?','What is 10% of 250?',['15','25','50'],['15','25','50'],1,'10% înseamnă o zecime: 250 ÷ 10 = 25.','10% is one tenth: 250 ÷ 10 = 25.'),
+    q('O hartă folosește scara 1 cm = 5 km. Ce distanță reprezintă 4 cm?','A map scale is 1 cm = 5 km. What distance does 4 cm represent?',['9 km','20 km','25 km'],['9 km','20 km','25 km'],1,'4 × 5 = 20 km.','4 × 5 = 20 km.')
+  ]},
+  {id:'language',titleRo:'Limbaj și argumentare',titleEn:'Language and Reasoning',subjectRo:'Comunicare',subjectEn:'Communication',icon:'📝',questions:[
+    q('Care propoziție exprimă o opinie?','Which sentence expresses an opinion?',['Cred că lectura este minunată.','Apa îngheață la 0°C.','România este în Europa.'],['I think reading is wonderful.','Water freezes at 0°C.','Romania is in Europe.'],0,'O opinie exprimă o părere personală.','An opinion expresses a personal view.'),
+    q('Ce rol are predicatul într-o propoziție?','What is the role of the predicate in a sentence?',['Arată ce face sau ce este subiectul','Numește doar un obiect','Indică întotdeauna locul'],['Shows what the subject does or is','Only names an object','Always indicates a place'],0,'Predicatul spune ceva despre subiect.','The predicate tells us something about the subject.'),
+    q('Ce trebuie să verificăm când folosim o informație online?','What should we check when using information online?',['Autorul și sursa','Doar culoarea site-ului','Numărul de imagini'],['The author and the source','Only the site color','The number of images'],0,'O sursă credibilă și autorul identificabil cresc încrederea în informație.','A credible source and identifiable author make information more trustworthy.')
+  ]},
+  {id:'physics',titleRo:'Fizică în mișcare',titleEn:'Physics in Motion',subjectRo:'Fizică',subjectEn:'Physics',icon:'🚴',questions:[
+    q('Un biciclist parcurge 30 km în 2 ore. Care este viteza medie?','A cyclist travels 30 km in 2 hours. What is the average speed?',['10 km/h','15 km/h','20 km/h'],['10 km/h','15 km/h','20 km/h'],1,'Viteza medie este distanța împărțită la timp: 30 ÷ 2 = 15 km/h.','Average speed is distance divided by time: 30 ÷ 2 = 15 km/h.'),
+    q('Ce se întâmplă cu un cub de gheață într-o cameră caldă?','What happens to an ice cube in a warm room?',['Se topește','Se transformă în metal','Devine mai rece'],['It melts','It turns into metal','It gets colder'],0,'Gheața absoarbe căldură și se topește.','Ice absorbs heat and melts.'),
+    q('Într-un circuit simplu, ce componentă furnizează energia electrică?','In a simple circuit, which component supplies electrical energy?',['Bateria','Becul','Firul'],['Battery','Bulb','Wire'],0,'Bateria furnizează energia care pune curentul în mișcare.','The battery supplies the energy that drives the current.')
+  ]},
+  {id:'digital-reasoning',titleRo:'Gândire digitală',titleEn:'Digital Thinking',subjectRo:'Informatică și siguranță',subjectEn:'Computing and safety',icon:'🛡️',questions:[
+    q('Ce face o buclă într-un program?','What does a loop do in a program?',['Repetă instrucțiuni','Schimbă monitorul','Șterge internetul'],['Repeats instructions','Changes the monitor','Deletes the internet'],0,'O buclă repetă o instrucțiune sau un grup de instrucțiuni.','A loop repeats an instruction or group of instructions.'),
+    q('Primești un mesaj care cere parola. Ce este cel mai sigur?','You receive a message asking for your password. What is safest?',['Nu o trimiți și verifici cu un adult de încredere','Răspunzi imediat','O publici'],['Do not send it and check with a trusted adult','Reply immediately','Post it publicly'],0,'Parolele sunt secrete; cererile neașteptate trebuie verificate.','Passwords are secret; unexpected requests should be checked.'),
+    q('De ce este util să comparăm mai multe surse?','Why is it useful to compare multiple sources?',['Pentru a verifica dacă informația este corectă','Pentru a găsi cea mai colorată pagină','Pentru a termina mai repede'],['To check whether information is accurate','To find the most colorful page','To finish faster'],0,'Compararea surselor ajută la identificarea erorilor și a informațiilor înșelătoare.','Comparing sources helps identify errors and misleading information.')
+  ]}
+);
