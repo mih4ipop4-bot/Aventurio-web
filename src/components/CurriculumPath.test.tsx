@@ -54,7 +54,7 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     fireEvent.click(screen.getByRole('button', { name: 'Portocaliu' }))
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
-    fireEvent.click(screen.getByRole('button', { name: 'Mov' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Căpșuna' }))
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Mai exersăm?')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
