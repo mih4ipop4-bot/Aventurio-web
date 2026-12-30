@@ -84,7 +84,8 @@
 - [x] Stage 50 — elect a single active tab to account for screen time, preventing duplicate counting across simultaneous tabs.
 - [x] Stage 51 — recover screen-time state after tab suspension, page restoration and local-day rollover.
 - [x] Stage 52 — release screen-time leadership when a tab becomes inactive or closes, allowing immediate takeover.
-- [ ] Stage 53 — expand the games library with a bilingual word-and-category detective challenge.
+- [x] Stage 53 — expand the games library with a bilingual word-and-category detective challenge.
+- [ ] Stage 54 — expand interactive stories with science, nature and environmental responsibility themes.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -542,4 +543,12 @@
 - Gives immediate feedback, allows retry after an incorrect answer, tracks score and supports replay.
 - Records a completed activity for the active child profile after all six challenges are solved.
 - Adds automated coverage for game navigation, incorrect-answer retry and correct-answer feedback.
+- PR #23 passed both CI checks after correcting a TypeScript unused-binding error and rerunning a flaky unrelated browser test; it was squash-merged as 019c02a17baa2ad3d3ebce43301590abbfebbc6d. Main CI run #52827898282 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 54 work log — pollinators and clean-river story adventures
+- Adds two original Romanian/English branching stories about protecting pollinators and keeping rivers clean.
+- Each story includes two choices with distinct consequences and a positive learning message.
+- Retains story switching, read-aloud support and per-child completion tracking through the shared story engine.
+- Extends automated coverage for the new stories and their learning outcomes.
 - CI and merge verification pending; public deployment remains deferred.
