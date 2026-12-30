@@ -37,7 +37,7 @@
 - [x] Stage 3 — Aventurio world, character system and reusable visual components.
 - [x] Stage 4 — shared activity/game engine.
 - [ ] Stage 5 — age-adapted educational activities and validated tracing interactions.
-- [ ] Stage 6 — child profiles, progress, rewards and parent area.
+- [x] Stage 6 — child profiles, progress, rewards and parent area.
 - [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
 
@@ -47,7 +47,7 @@
 - Connected completed memory games to the active child's local progress record.
 - Added IndexedDB test support and a persistence test isolating progress by child profile.
 - Added clear privacy wording: profile data stays on this device and the parent area is not represented as secure authentication.
-- Stage 6 CI verification is pending.
+- GitHub Actions run #67 passed dependency installation, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 5 work log
 - Added a guided letter L tracing activity with pointer tracking and visible path progress.
@@ -56,7 +56,7 @@
 - Added an interactive counting exercise with feedback and rotating question counts.
 - Integrated the learning hub into the Învățare route and added responsive/mobile touch styling.
 - GitHub Actions run #49 passed dependency installation, TypeScript typecheck, unit tests and production build for the learning hub integration.
-- GitHub Actions run #50 passed the same checks for the follow-up commit. The final start-point guard is included in the current branch and will be rechecked together with Stage 6.
+- GitHub Actions run #67 passed dependency installation, TypeScript typecheck, all tracing tests and production build, including the required start-point guard.
 
 ## Stage 4 work log
 - Added typed activity definitions and reusable memory-pair deck generation.
