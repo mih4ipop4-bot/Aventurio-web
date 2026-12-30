@@ -56,6 +56,26 @@ describe('AVENTURIO progressive curriculum', () => {
     expect(screen.getByText('⭐')).toBeInTheDocument()
   })
 
+
+  it('scores ordered-step challenges only when all steps are selected in the right order', async () => {
+    render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Galben' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Portocaliu' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Frunza' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fals' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Umezim mâinile' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Punem săpun' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clătim mâinile' }))
+    expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
+    expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
+  })
+
   it('does not unlock the next level after a failing score', async () => {
     render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
     fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
