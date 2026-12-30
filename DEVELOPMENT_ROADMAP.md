@@ -50,7 +50,15 @@
 - [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
 - [x] Stage 17 — optional device voice narration and parent voice preference.
 - [x] Stage 18 — arithmetic and reading comprehension expansion.
+- [x] Stage 19 — PWA deployment-path hardening, service-worker manifest verification and vendor bundle splitting.
 
+
+## Stage 19 work log
+- Corrected the maskable PWA icon path so both icons respect the GitHub Pages project base path.
+- Added `npm run verify:pwa` to validate the generated manifest, start URL, scope, icon paths, maskable icon and production service worker.
+- Added the same verification to CI and the stable-branch deployment workflow.
+- Split React, router, i18n, storage and data dependencies into vendor chunks; the main application chunk is now about 39 KB and no chunk-size warning remains.
+- GitHub Actions run #303 passed typecheck, unit tests, production build and PWA manifest/service-worker verification.
 
 ## Stage 18 work log
 - Added six guided addition/subtraction questions with per-profile completion scores.
