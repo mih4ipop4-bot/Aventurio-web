@@ -22,7 +22,7 @@ export type ActivityProgress = z.infer<typeof ActivityProgressSchema>
 
 export const AppSettingsSchema = z.object({
   language: z.enum(['ro', 'en']).default('ro'),
-  soundEnabled: z.boolean().default(true),
+  soundEnabled: z.boolean().default(true),\n  voiceEnabled: z.boolean().default(true),
   reducedMotion: z.boolean().default(false),
   dailyLimitMinutes: z.number().int().min(0).max(240).default(60),
   parentPinSalt: z.string().optional(),
