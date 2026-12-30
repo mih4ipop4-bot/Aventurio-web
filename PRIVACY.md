@@ -5,10 +5,10 @@ AVENTURIO este proiectat pentru utilizare locală, cu colectare minimă de date.
 ## Date păstrate pe dispozitiv
 - Profilurile copiilor (prenume, vârstă și avatar).
 - Progresul activităților și scorurile.
-- Setările locale ale aplicației, inclusiv preferința de limbă, sunet, mișcare redusă și limita zilnică.
+- Setările locale ale aplicației, inclusiv preferința de limbă, sunet, lectură vocală, mișcare redusă și limita zilnică.
 - Minutele de utilizare zilnică, stocate în localStorage pe dispozitiv.
 
-Aceste informații sunt păstrate în IndexedDB în browserul/dispozitivul utilizat. Ștergerea datelor site-ului sau a profilului browserului poate șterge și aceste informații. Nu există sincronizare în cloud în această versiune.
+Aceste informații sunt păstrate în IndexedDB în browserul/dispozitivul utilizat. Ștergerea datelor site-ului sau a profilului browserului poate șterge și aceste informații. Nu există sincronizare în cloud în această versiune. Lectura vocală folosește vocile disponibile prin sistemul dispozitivului; disponibilitatea fără internet depinde de motorul vocal instalat.
 
 ## Controale și limite
 - Nu există chat public sau comunicare între copii.
