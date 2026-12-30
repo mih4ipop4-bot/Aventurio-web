@@ -18,6 +18,9 @@ export function CurriculumPath({ ageGroup }: Props) {
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
   const [selectedSequence, setSelectedSequence] = useState<number[]>([])
+  const [selectedMatchLeft, setSelectedMatchLeft] = useState<number | null>(null)
+  const [matchedPairs, setMatchedPairs] = useState<number[]>([])
+  const [matchError, setMatchError] = useState(false)
   const [correctCount, setCorrectCount] = useState(0)
   const [result, setResult] = useState<'passed' | 'retry' | null>(null)
   const [saving, setSaving] = useState(false)
@@ -32,6 +35,9 @@ export function CurriculumPath({ ageGroup }: Props) {
     setQuestionIndex(0)
     setSelectedAnswer(null)
     setSelectedSequence([])
+    setSelectedMatchLeft(null)
+    setMatchedPairs([])
+    setMatchError(false)
     setCorrectCount(0)
     setResult(null)
     if (!profileId) { setCompleted([]); return }
@@ -67,12 +73,32 @@ export function CurriculumPath({ ageGroup }: Props) {
       playUiSound(soundEnabled, correct ? 'success' : 'tap')
     }
   }
+  const chooseMatchingRight = (rightIndex: number) => {
+    if (!question || selectedMatchLeft === null || selectedAnswer !== null || matchedPairs.includes(rightIndex)) return
+    if (selectedMatchLeft === rightIndex) {
+      const next = [...matchedPairs, rightIndex]
+      setMatchedPairs(next)
+      setMatchError(false)
+      playUiSound(soundEnabled, 'success')
+      if (next.length === (question.matchingPairsRo?.length ?? 0)) {
+        setSelectedAnswer(-3)
+        setCorrectCount(value => value + 1)
+      }
+    } else {
+      setMatchError(true)
+      playUiSound(soundEnabled, 'tap')
+    }
+    setSelectedMatchLeft(null)
+  }
   const advance = async () => {
     if (!activeLevel || selectedAnswer === null) return
     if (questionIndex < activeLevel.questions.length - 1) {
       setQuestionIndex(value => value + 1)
       setSelectedAnswer(null)
       setSelectedSequence([])
+      setSelectedMatchLeft(null)
+      setMatchedPairs([])
+      setMatchError(false)
       return
     }
     const finalScore = Math.round((correctCount / activeLevel.questions.length) * 100)
@@ -89,7 +115,7 @@ export function CurriculumPath({ ageGroup }: Props) {
   }
 
   if (activeLevel && question) {
-    const isCorrect = question.kind === 'sequence' ? selectedSequence.every((value, index) => value === question.sequenceAnswer?.[index]) && selectedSequence.length === (question.sequenceAnswer?.length ?? 0) : selectedAnswer === question.answer
+    const isCorrect = question.kind === 'sequence' ? selectedSequence.every((value, index) => value === question.sequenceAnswer?.[index]) && selectedSequence.length === (question.sequenceAnswer?.length ?? 0) : question.kind === 'matching' ? matchedPairs.length === (question.matchingPairsRo?.length ?? 0) : selectedAnswer === question.answer
     return <section className="curriculum-path learning-card" aria-label={copy('Nivel în desfășurare', 'Level in progress')}>
       <div className="curriculum-topline"><span className="eyebrow">{copy('MISIUNE DE ÎNVĂȚARE', 'LEARNING MISSION')}</span><button type="button" className="curriculum-back" onClick={() => setActiveLevelId(null)}>{copy('← Înapoi la niveluri', '← Back to levels')}</button></div>
       <h2>{language === 'en' ? activeLevel.titleEn : activeLevel.titleRo}</h2>
@@ -98,7 +124,7 @@ export function CurriculumPath({ ageGroup }: Props) {
       {result === null ? <>
         <h3 className="curriculum-question">{language === 'en' ? question.promptEn : question.promptRo}</h3>
         <ReadAloudButton text={language === 'en' ? question.promptEn : question.promptRo} />
-        {question.kind === 'sequence' ? <><p className="curriculum-instruction">{copy('Selectează elementele în ordinea corectă.', 'Select the items in the correct order.')}</p><div className="curriculum-options curriculum-sequence">{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null || selectedSequence.includes(index)} className={selectedSequence.includes(index) ? 'selected' : ''} onClick={() => chooseSequenceItem(index)}><span>{selectedSequence.includes(index) ? selectedSequence.indexOf(index) + 1 : '＋'}</span>{option}</button>)}</div><p className="curriculum-sequence-progress">{copy('Pași selectați:', 'Steps selected:')} {selectedSequence.length}/{question.sequenceAnswer?.length ?? 0}</p></> : <div className={'curriculum-options' + (question.kind === 'true-false' ? ' curriculum-true-false' : '')}>{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null} className={selectedAnswer === index ? (isCorrect ? 'correct' : 'incorrect') : ''} onClick={() => chooseAnswer(index)}>{option}</button>)}</div>}
+        {question.kind === 'sequence' ? <><p className="curriculum-instruction">{copy('Selectează elementele în ordinea corectă.', 'Select the items in the correct order.')}</p><div className="curriculum-options curriculum-sequence">{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null || selectedSequence.includes(index)} className={selectedSequence.includes(index) ? 'selected' : ''} onClick={() => chooseSequenceItem(index)}><span>{selectedSequence.includes(index) ? selectedSequence.indexOf(index) + 1 : '＋'}</span>{option}</button>)}</div><p className="curriculum-sequence-progress">{copy('Pași selectați:', 'Steps selected:')} {selectedSequence.length}/{question.sequenceAnswer?.length ?? 0}</p></> : question.kind === 'matching' ? <><p className="curriculum-instruction">{copy('Alege un element din stânga, apoi perechea lui din dreapta.', 'Choose an item on the left, then its match on the right.')}</p><div className="curriculum-matching"><div className="curriculum-match-column"><span>{copy('Elemente','Items')}</span>{(language === 'en' ? question.matchingPairsEn : question.matchingPairsRo)?.map((pair,index)=><button type="button" key={pair[0]} disabled={selectedAnswer !== null || matchedPairs.includes(index)} className={selectedMatchLeft === index ? 'selected' : ''} onClick={()=>{setSelectedMatchLeft(index);setMatchError(false)}}>{pair[0]}</button>)}</div><div className="curriculum-match-column"><span>{copy('Perechi','Matches')}</span>{(question.matchingOrder ?? [0,1,2]).map(index=>{const pair=(language === 'en' ? question.matchingPairsEn : question.matchingPairsRo)?.[index];return pair ? <button type="button" key={pair[1]} disabled={selectedAnswer !== null || matchedPairs.includes(index) || selectedMatchLeft === null} className={matchedPairs.includes(index) ? 'matched' : ''} onClick={()=>chooseMatchingRight(index)}>{pair[1]}</button> : null})}</div></div><p className="curriculum-sequence-progress">{copy('Perechi găsite:', 'Pairs matched:')} {matchedPairs.length}/{question.matchingPairsRo?.length ?? 0}</p>{matchError && <p className="curriculum-match-error" role="status">{copy('Nu se potrivesc. Mai încearcă!', 'Not a match. Try again!')}</p>}</> : <div className={'curriculum-options' + (question.kind === 'true-false' ? ' curriculum-true-false' : '')}>{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null} className={selectedAnswer === index ? (isCorrect ? 'correct' : 'incorrect') : ''} onClick={() => chooseAnswer(index)}>{option}</button>)}</div>}
         {selectedAnswer !== null && <div className="curriculum-feedback" role="status"><strong>{isCorrect ? copy('Corect! Bravo!', 'Correct! Well done!') : copy('Mai încearcă data viitoare!', 'Keep practising!')}</strong><span>{language === 'en' ? question.explanationEn : question.explanationRo}</span><button type="button" className="learning-action" onClick={() => void advance()}>{questionIndex === activeLevel.questions.length - 1 ? copy('Vezi rezultatul', 'See result') : copy('Următoarea întrebare', 'Next question')} →</button></div>}
       </> : <div className="curriculum-result" role="status"><span className="curriculum-result-icon">{result === 'passed' ? '🏆' : '💪'}</span><h3>{result === 'passed' ? copy('Nivel trecut!', 'Level completed!') : copy('Mai exersăm?', 'Try again?')}</h3><p>{copy('Ai răspuns corect la', 'You answered correctly')} {correctCount} {copy('din', 'out of')} {activeLevel.questions.length} {copy('întrebări.', 'questions.')} {result === 'passed' ? copy('Ai câștigat o stea și ai deblocat următorul nivel!', 'You earned a star and unlocked the next level!') : copy(`Ai nevoie de cel puțin ${requiredCorrect} răspunsuri corecte. Reia misiunea!`, `You need at least ${requiredCorrect} correct answers. Try the mission again!`)}</p><button type="button" className="learning-action" onClick={() => setActiveLevelId(null)}>{copy('Înapoi la traseu', 'Back to path')} →</button></div>}
       {saving && <p role="status">{copy('Salvăm progresul…', 'Saving progress…')}</p>}
