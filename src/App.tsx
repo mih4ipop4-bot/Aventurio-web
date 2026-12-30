@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes, Link } from 'react-router-dom'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
+import { settingsRepository } from './data/settingsRepository'
 import { useTranslation } from 'react-i18next'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { useAppStore } from './state/useAppStore'
