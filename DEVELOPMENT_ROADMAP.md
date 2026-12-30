@@ -181,7 +181,7 @@
 - Broaden advanced reading, vocabulary and mathematics content beyond the current starter library, with more varied age-specific exercises.
 - Add more story branches, games, creative prompts and faith content.
 - Verify daily screen-time behavior, parent PIN setup/recovery and local profile persistence on real Android and desktop devices.
-- Validate PWA installation, offline reload and IndexedDB persistence on real Android and desktop devices.
+- Execute [ACCEPTANCE_CHECKLIST.md](./ACCEPTANCE_CHECKLIST.md) on real Android and desktop devices, including offline reload and IndexedDB persistence.
 - In GitHub repository Settings → Pages, select GitHub Actions as the publishing source; then review and approve integrating aventurio-development into main to trigger deployment.
 
 ## Change control
