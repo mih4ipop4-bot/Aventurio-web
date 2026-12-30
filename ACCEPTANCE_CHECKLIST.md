@@ -20,6 +20,11 @@ Acest checklist se execută după activarea GitHub Pages și publicarea unei ver
 - [ ] Verifică selectarea limbii română/engleză în fiecare modul.
 - [ ] Verifică păstrarea profilurilor și progresului după reîncărcare.
 
+## Backup local
+- [ ] Exportă backup-ul JSON din zona părinților și verifică faptul că include profilurile, progresul și setările.
+- [ ] Restaurează backup-ul și verifică faptul că datele locale sunt înlocuite numai după selectarea explicită a fișierului.
+- [ ] Verifică faptul că PIN-ul local nu este inclus în backup și că fișierul este documentat ca necriptat.
+
 ## Lansare
 - [ ] Verifică politica de confidențialitate și informațiile pentru părinți.
 - [ ] Confirmă că nu există reclame, chat public sau colectare inutilă de date.
