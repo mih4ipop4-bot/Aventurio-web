@@ -11,7 +11,7 @@ function completeEarlyWord() {
   fireEvent.click(screen.getByRole('button', { name: 'A' }))
   fireEvent.click(screen.getByRole('button', { name: 'I' }))
   fireEvent.click(screen.getByRole('button', { name: 'U' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Verifică' }))
+  fireEvent.click(screen.getByRole('button', { name: /Verifică/ }))
 }
 
 function completeEarlyMatching() {
@@ -102,7 +102,7 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: 'M' }))
     fireEvent.click(screen.getByRole('button', { name: 'A' }))
     fireEvent.click(screen.getByRole('button', { name: 'I' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Verifică' }))
+    fireEvent.click(screen.getByRole('button', { name: /Verifică/ }))
     expect(screen.getByText('Ordinea nu este corectă. Poți rearanja literele și încerca din nou.')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Șterge și încearcă din nou' }))
     completeEarlyWord()
