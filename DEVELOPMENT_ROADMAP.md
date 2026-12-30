@@ -1,0 +1,217 @@
+# AVENTURIO — Development Roadmap
+
+## Project
+- Repository: https://github.com/mih4ipop4-bot/Aventurio-web
+- Active branch: aventurio-development
+- Stable branch: main
+- Approved architecture: AVENTURIO v1.0
+- Audience: children aged 3–12; Romanian and English.
+- Product direction: responsive, offline-first PWA; privacy and child safety by design.
+
+## Technical baseline
+- React + TypeScript + Vite
+- Tailwind CSS v4
+- React Router
+- Zustand for client state
+- Dexie / IndexedDB for local-first data
+- Zod for data validation
+- i18next / react-i18next for localization
+- vite-plugin-pwa
+- Vitest + Testing Library; Playwright planned for end-to-end coverage
+- GitHub Actions with Node.js 22
+
+## Product areas
+1. Aventurio world / home
+2. Games: memory, logic, quizzes
+3. Learning: letters, numbers, reading and vocabulary
+4. Creative workshop: drawing and creation
+5. Interactive stories
+6. Faith and values content for children
+7. Child profiles, progress and rewards
+8. Parent area and safety controls
+
+## Stages
+- [x] Stage 1 — initialize repository, development branch, project structure, dependencies, PWA/CI configuration and starter UI.
+- [x] Stage 1 verification — GitHub Actions passed dependency installation, TypeScript typecheck, unit tests and production build on the final Stage 1 commit (see CI run linked in the project status).
+- [x] Stage 2 — modular foundation, routing, application state, validated data models, IndexedDB schema/repositories and Romanian/English localization scaffold.
+- [x] Stage 3 — Aventurio world, character system and reusable visual components.
+- [x] Stage 4 — shared activity/game engine.
+- [x] Stage 5 — age-adapted educational activities and validated tracing interactions.
+- [x] Stage 6 — child profiles, progress, rewards and parent area.
+- [x] Stage 7 — offline foundation, accessibility and performance baseline (automated verification; real-device acceptance remains pending).
+- [x] Stage 8 — initial release-candidate documentation and CI baseline; public deployment awaits hosting configuration.
+- [x] Stage 9 — expanded age-aware learning library and tracing lessons.
+- [x] Stage 10 — parent PIN gate, local settings and profile security wording.
+- [x] Stage 11 — full Romanian/English localization across child and parent modules.
+- [x] Stage 12 — expanded games library and configurable offline sound feedback.
+- [x] Stage 13 — persistent adventure/story progress per child profile.
+- [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks.
+- [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9.
+- [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
+- [x] Stage 17 — optional device voice narration and parent voice preference.
+- [x] Stage 18 — arithmetic and reading comprehension expansion.
+- [x] Stage 19 — PWA deployment-path hardening, service-worker manifest verification and vendor bundle splitting.
+- [x] Stage 20 — GitHub Actions runtime maintenance and CI re-verification.
+
+
+## Stage 20 work log
+- Updated checkout and setup-node actions to maintained v5 releases, removing the Node.js 20 deprecation warning from CI.
+- GitHub Actions run #308 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 19 work log
+- Corrected the maskable PWA icon path so both icons respect the GitHub Pages project base path.
+- Added `npm run verify:pwa` to validate the generated manifest, start URL, scope, icon paths, maskable icon and production service worker.
+- Added the same verification to CI and the stable-branch deployment workflow.
+- Split React, router, i18n, storage and data dependencies into vendor chunks; the main application chunk is now about 39 KB and no chunk-size warning remains.
+- GitHub Actions run #303 passed typecheck, unit tests, production build and PWA manifest/service-worker verification.
+
+## Stage 18 work log
+- Added six guided addition/subtraction questions with per-profile completion scores.
+- Added three short reading-comprehension passages in Romanian and English, with multiple-choice questions and optional device narration.
+- Integrated both activities into the learning hub and added automated interaction tests, including final-question handling.
+- GitHub Actions PR run #285 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 17 work log
+- Added optional read-aloud controls to stories, the faith-corner prayer and vocabulary cards.
+- Uses the device's speech synthesis voices in Romanian or English, with a parent-controlled on/off preference and graceful fallback when unavailable.
+- Documented that offline voice availability depends on the device's installed speech engine.
+- GitHub Actions PR run #285 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 16 work log
+- Added a GitHub Pages deployment workflow that runs only after a push to the stable main branch or manual workflow dispatch.
+- Prepared Vite base-path, router basename, PWA manifest scope/start URL and favicon paths for the repository project URL.
+- Added DEPLOYMENT.md with the one-time Pages setting and launch procedure.
+- Public deployment is intentionally not triggered: main remains untouched and GitHub Pages source must be enabled in repository Settings.
+
+## Stage 15 work log
+- Expanded guided writing from a small starter set to all 31 Romanian letters, including all five diacritic letters, and digits 0–9.
+- Added multi-stroke tracing so diacritics and complex letters require separate, ordered strokes rather than a single arbitrary swipe.
+- Added age-group availability: simpler letters and numbers for early learners, full alphabet for primary and older learners.
+- Added tests for alphabet completeness, digit coverage and multi-stroke diacritic structure.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 9 work log
+- Expanded the learning hub with age-group filters for 3–4, 5–6, 7–10 and 11–12 years.
+- Added selectable guided tracing lessons for letters L, I, T, V, Z and M plus digits 1, 2, 5 and 7; each tracing exercise validates ordered path coverage and rejects off-path jumps.
+- Expanded counting practice to quantities 1–10.
+- Added Romanian–English vocabulary cards with hints and a logic/observation quiz.
+- Connected completed tracing, counting and logic activities to the selected local child profile.
+- Added automated tests for age-group lesson availability, vocabulary content and learning route interactions.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 14 work log
+- Added a parent-configurable daily usage limit (15–120 minutes or unlimited).
+- Added a local usage tracker that counts only while the child-facing app is visible and pauses while parents manage settings.
+- Added a blocking time-limit notice with a route back to the PIN-protected parent area.
+- Added automated tests for reaching the limit and preserving parent access.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 13 work log
+- Adventure mission completion is now persisted per child profile in IndexedDB and can be undone.
+- Completing the interactive seed story is recorded in the selected child’s local progress.
+- Added repository support and tests for removing an activity completion.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 12 work log
+- Added a second playable game: pattern recognition, with a five-question completion reward.
+- Added a game library selector for memory matching and pattern recognition.
+- Shuffled memory cards on each new game.
+- Added short optional offline sound feedback for correct answers and activity completion; parent preference controls it.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 11 work log
+- Expanded Romanian and English translations across the home page, navigation, characters, learning, games, adventure, drawing, stories, faith corner and parent dashboard.
+- Language selection is restored from local preferences on app startup.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 10 work log
+- Added a first-use PIN setup and PIN verification for the parent area using PBKDF2 with a random salt.
+- Added local parent-area lock/reset controls and persisted reduced-motion and sound preferences.
+- Documented that the PIN is a casual-access barrier, not encryption of profile/progress data or device-level security.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
+
+## Stage 8 work log
+- Added interactive exploration missions with completion tracking.
+- Added a touch-friendly drawing studio with color/brush controls, undo, clear and SVG export.
+- Added a branching interactive story with choices and replay.
+- Added a child-friendly faith and values area with an original short prayer and practical values.
+- Replaced the remaining placeholder routes with functional modules and expanded route tests.
+- Added privacy and security documentation plus crawler guidance.
+- Added a production dependency audit step to GitHub Actions; initial release candidate passed the high-severity audit and production-only audit.
+
+## Stage 7 work log
+- Added dedicated SVG app and favicon assets and connected them to the PWA manifest.
+- Configured Workbox precaching for application assets, navigation fallback to the app shell and outdated cache cleanup.
+- Added online/offline awareness for users, with a clear local-data availability message.
+- Added route-level lazy loading for the game, learning hub and parent dashboard.
+- Added a keyboard skip link, visible focus styles and accessible language-selector grouping.
+- Added tests for offline-state announcement and adapted route tests for lazy-loaded screens.
+- GitHub Actions run #80 passed dependency installation, TypeScript typecheck, unit tests and production build.
+
+## Stage 6 work log
+- Added local progress repository with per-profile completion records and scores.
+- Added a family dashboard to create, edit and delete child profiles with age and avatar, select an active profile and remove profiles with their stored progress.
+- Connected completed memory games to the active child's local progress record.
+- Added IndexedDB test support and a persistence test isolating progress by child profile.
+- Added clear privacy wording: profile data stays on this device and the parent area is not represented as secure authentication.
+- GitHub Actions run #67 passed dependency installation, TypeScript typecheck, all unit tests and production build.
+
+## Stage 5 work log
+- Added a guided letter L tracing activity with pointer tracking and visible path progress.
+- Added geometric validation: touch points must stay near the ordered guide, progress cannot move backwards, and a single jump cannot skip to the endpoint.
+- Added automated tests for on-path points, off-path swipes, endpoint skipping and ordered completion.
+- Added an interactive counting exercise with feedback and rotating question counts.
+- Integrated the learning hub into the Învățare route and added responsive/mobile touch styling.
+- GitHub Actions run #49 passed dependency installation, TypeScript typecheck, unit tests and production build for the learning hub integration.
+- GitHub Actions run #67 passed dependency installation, TypeScript typecheck, all tracing tests and production build, including the required start-point guard.
+
+## Stage 4 work log
+- Added typed activity definitions and reusable memory-pair deck generation.
+- Added age-range eligibility helper and matching-pair validation.
+- Added a playable six-pair memory game with move count, match feedback and restart control.
+- GitHub Actions run #39 passed dependency installation, TypeScript typecheck, unit tests and production build.
+- Integrated the game into the Games route and added responsive/reduced-motion styling.
+- Added unit tests for pair generation, match validation and age-range eligibility.
+- Stage 4 GitHub Actions run #39 passed: dependency installation, TypeScript typecheck, unit tests and production build.
+
+## Stage 3 work log
+- Added structured character data for David (6), Liana (7) and Gabriel (3).
+- Added reusable CharacterCard, WorldCard and SectionHeading components.
+- Integrated the character team into the home page and improved responsive character layouts.
+- Added tests for the three characters and their home-page presentation.
+- Stage 3 GitHub Actions run #33 passed: dependency installation, TypeScript typecheck, unit tests and production build.
+
+## Stage 2 work log
+- Added route handling for the six child-facing areas, parent area and not-found route.
+- Added shared application shell, responsive navigation and Romanian/English language switch.
+- Added Zod schemas for child profiles, activity progress and app settings.
+- Added Dexie IndexedDB database schema and local repositories for profiles/settings.
+- Added Zustand application state for active profile and language.
+- Added application foundation tests for home navigation and parent route.
+- Stage 2 GitHub Actions run #23 passed: dependency installation, TypeScript typecheck, unit tests and production build (commit `2987a07221cb8282613b11fd45051bf66c3c9fc2`).
+
+## Stage 1 work log
+- Repository confirmed empty before initialization.
+- Initial README commit created on main because GitHub requires a first commit before a new branch can be created in an empty repository.
+- aventurio-development created from that initial commit.
+- Implementation files are being added only to aventurio-development.
+- CI workflow runs dependency installation, typecheck, unit tests and production build.
+
+## Product and safety constraints
+- No public child-to-child chat or unmoderated communication.
+- No advertising in the initial release.
+- Do not collect unnecessary personal data.
+- Parent controls must not be represented as secure authentication unless backed by appropriate security.
+- Offline use is a core requirement; cloud sync is optional and separately designed.
+- Letter tracing must validate path progress; arbitrary swipes must not complete an exercise.
+
+## Follow-up work before broad public launch
+- Broaden advanced reading, vocabulary and mathematics content beyond the current starter library, with more varied age-specific exercises.
+- Add more story branches, games, creative prompts and faith content.
+- Verify daily screen-time behavior, parent PIN setup/recovery and local profile persistence on real Android and desktop devices.
+- Execute [ACCEPTANCE_CHECKLIST.md](./ACCEPTANCE_CHECKLIST.md) on real Android and desktop devices, including offline reload and IndexedDB persistence.
+- In GitHub repository Settings → Pages, select GitHub Actions as the publishing source; then review and approve integrating aventurio-development into main to trigger deployment.
+
+## Change control
+- The user authorized continued staged development through completion on 2026-12-30; continue one stage at a time on `aventurio-development`.
+- Update this roadmap after each approved stage and record test/CI evidence.

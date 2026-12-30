@@ -1,0 +1,22 @@
+import {useMemo,useState} from 'react'
+import {useTranslation} from 'react-i18next'
+import {useAppStore} from '../state/useAppStore'
+import {progressRepository} from '../data/progressRepository'
+import {learningAgeGroups,traceLessons} from '../domain/learningContent'
+import {LetterTracingActivity} from './LetterTracingActivity'
+import {CountingActivity} from './CountingActivity'
+import {VocabularyActivity} from './VocabularyActivity'
+import {LogicQuizActivity} from './LogicQuizActivity'
+import {MathActivity} from './MathActivity'
+import {ReadingActivity} from './ReadingActivity'
+export function LearningHub(){
+ const{t}=useTranslation()
+ const[ageGroup,setAgeGroup]=useState('all'),[selectedLessonId,setSelectedLessonId]=useState('trace-L')
+ const activeProfileId=useAppStore(s=>s.activeProfileId)
+ const group=learningAgeGroups.find(item=>item.id===ageGroup)??learningAgeGroups[0]
+ const availableLessons=useMemo(()=>traceLessons.filter(lesson=>lesson.minAge<=group.max&&lesson.maxAge>=group.min),[group])
+ const selectedLesson=availableLessons.find(lesson=>lesson.id===selectedLessonId)??availableLessons[0]??traceLessons[0]
+ async function completeLesson(id:string){if(activeProfileId)await progressRepository.recordCompletion(activeProfileId,id,100)}
+ const ageKey:Record<string,string>={all:'ageAll',early:'ageEarly',preschool:'agePreschool',primary:'agePrimary',older:'ageOlder'}
+ return <main className="app-shell learning-page"><div className="learning-intro"><span className="eyebrow">{t('learningPage.eyebrow')}</span><h1>{t('learningPage.title')}</h1><p>{t('learningPage.description')}</p></div><div className="age-filter"><label htmlFor="learning-age">{t('learningPage.ageLabel')}</label><select id="learning-age" value={ageGroup} onChange={event=>{setAgeGroup(event.target.value);setSelectedLessonId('trace-L')}}>{learningAgeGroups.map(item=><option key={item.id} value={item.id}>{t('learningPage.'+ageKey[item.id])}</option>)}</select></div><section className="letter-library" aria-label={t('learningPage.traceTitle')}><div className="letter-library-heading"><div><span className="eyebrow">{t('learningPage.traceEyebrow')}</span><h2>{t('learningPage.traceTitle')}</h2></div><span>{availableLessons.length} {t('learningPage.lessons')}</span></div><div className="letter-picker">{availableLessons.map(lesson=><button type="button" key={lesson.id} className={selectedLesson.id===lesson.id?'selected':''} onClick={()=>setSelectedLessonId(lesson.id)} aria-pressed={selectedLesson.id===lesson.id}>{lesson.character}</button>)}</div></section><div className="learning-grid"><LetterTracingActivity key={selectedLesson.id} lesson={selectedLesson} onComplete={id=>void completeLesson(id)}/><CountingActivity/><VocabularyActivity/><LogicQuizActivity/><MathActivity/><ReadingActivity/></div></main>
+}

@@ -1,0 +1,11 @@
+import {useEffect,useState} from 'react'
+import {useTranslation} from 'react-i18next'
+import {useAppStore} from '../state/useAppStore'
+import {progressRepository} from '../data/progressRepository'
+const missions=[{id:'observe',icon:'🔎'},{id:'count',icon:'🌟'},{id:'kindness',icon:'💛'}]
+export function AdventureWorld(){
+ const{t}=useTranslation(),[done,setDone]=useState<string[]>([]),activeProfileId=useAppStore(s=>s.activeProfileId)
+ useEffect(()=>{let cancelled=false;if(!activeProfileId){setDone([]);return}void progressRepository.listForProfile(activeProfileId).then(items=>{if(!cancelled)setDone(items.filter(item=>item.completed&&item.activityId.startsWith('adventure-')).map(item=>item.activityId.replace('adventure-','')))});return()=>{cancelled=true}},[activeProfileId])
+ async function toggleMission(id:string){if(done.includes(id)){setDone(current=>current.filter(item=>item!==id));if(activeProfileId)await progressRepository.removeCompletion(activeProfileId,'adventure-'+id)}else{setDone(current=>[...current,id]);if(activeProfileId)await progressRepository.recordCompletion(activeProfileId,'adventure-'+id,100)}}
+ return <main className="app-shell adventure-page"><div className="module-intro"><span className="eyebrow">{t('adventure.eyebrow')}</span><h1>{t('adventure.title')}</h1><p>{t('adventure.description')}</p></div><div className="mission-progress"><strong>{done.length} / {missions.length}</strong><span>{t('adventure.completed')}</span><div><i style={{width:`${done.length/missions.length*100}%`}}/></div></div><div className="mission-list">{missions.map((mission,index)=><article className={`mission-card ${done.includes(mission.id)?'mission-done':''}`} key={mission.id}><span className="mission-number">{index+1}</span><span className="mission-icon">{mission.icon}</span><div className="mission-copy"><h2>{t(`adventure.missions.${index}.title`)}</h2><p>{t(`adventure.missions.${index}.detail`)}</p></div><button type="button" className="mission-toggle" aria-pressed={done.includes(mission.id)} onClick={()=>void toggleMission(mission.id)}>{done.includes(mission.id)?'✓ ':''}{done.includes(mission.id)?t('adventure.done'):t('adventure.complete')}</button></article>)}</div>{done.length===missions.length&&<p className="mission-congrats" role="status">🏆 {t('adventure.congrats')}</p>}</main>
+}
