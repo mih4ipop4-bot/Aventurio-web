@@ -80,7 +80,8 @@
 - [x] Stage 46 — complete keyboard focus management for the profile-deletion confirmation dialog.
 - [x] Stage 47 — harden daily screen-time enforcement and verify background, unlimited and live-setting-change behavior.
 - [x] Stage 48 — make the daily screen-time alert keyboard-accessible with initial focus, focus containment and Escape protection.
-- [ ] Stage 49 — synchronize daily screen-time usage across open tabs and immediately enforce the limit in every tab.
+- [x] Stage 49 — synchronize daily screen-time usage across open tabs and immediately enforce the limit in every tab.
+- [ ] Stage 50 — elect a single active tab to account for screen time, preventing duplicate counting across simultaneous tabs.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -509,4 +510,11 @@
 - Handles a cross-tab local-storage clear by resetting the in-memory usage counter; ignores keys for other days.
 - Removes the storage listener on unmount to avoid stale subscriptions.
 - Adds automated coverage simulating another tab reaching the configured daily limit and verifies the alert appears without a reload.
+- PR #19 passed both CI checks (#52821896267 and #52821910999) and was squash-merged into main as a541924feb0f70ce871ddaccdbebc03e8516ae06. Main CI run #52822740812 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 50 work log — single-tab screen-time accounting
+- Adds a short-lived local-storage leadership lease so only one visible child tab increments the shared daily usage counter.
+- Other open tabs continue receiving cross-tab usage updates and enforce the same daily limit without counting duplicate minutes.
+- Adds automated coverage with two simultaneous guard instances to verify the shared counter advances once rather than once per tab.
 - CI and merge verification pending; public deployment remains deferred.
