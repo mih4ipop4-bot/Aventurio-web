@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useAppStore } from '../state/useAppStore'
+import { progressRepository } from '../data/progressRepository'
 import { createMemoryDeck, isMatchingPair, type MemoryCard } from '../domain/activity'
 
 const pairs = [
@@ -16,6 +18,11 @@ export function MemoryMatchGame() {
   const [matched, setMatched] = useState<string[]>([])
   const [moves, setMoves] = useState(0)
   const complete = matched.length === pairs.length
+  const activeProfileId = useAppStore((state) => state.activeProfileId)
+
+  useEffect(() => {
+    if (complete && activeProfileId) void progressRepository.recordCompletion(activeProfileId, 'memory-match', 100)
+  }, [complete, activeProfileId])
 
   function choose(card: MemoryCard) {
     if (matched.includes(card.pairId) || selected.some((item) => item.id === card.id)) return
