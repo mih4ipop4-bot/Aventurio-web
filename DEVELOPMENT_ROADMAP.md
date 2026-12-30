@@ -32,7 +32,7 @@
 
 ## Stages
 - [x] Stage 1 — initialize repository, development branch, project structure, dependencies, PWA/CI configuration and starter UI.
-- [ ] Stage 1 verification — CI typecheck, unit test and production build must pass. Local execution is not claimed unless performed.
+- [x] Stage 1 verification — GitHub Actions passed dependency installation, TypeScript typecheck, unit tests and production build on the final Stage 1 commit (see CI run linked in the project status).
 - [ ] Stage 2 — modular foundation, routing, application state, data models and local persistence.
 - [ ] Stage 3 — Aventurio world, character system and reusable visual components.
 - [ ] Stage 4 — shared activity/game engine.
