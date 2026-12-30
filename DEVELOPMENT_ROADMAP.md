@@ -72,7 +72,8 @@
 - [x] Stage 38 — replace manual adventure checklists with age-adaptive interactive missions, answer feedback and per-child offline progress.
 - [x] Stage 39 — improve the parent progress report with readable activity names, categories, dates and score-based star rewards.
 - [x] Stage 40 — extend Playwright accessibility coverage for keyboard navigation, skip-to-content and keyboard-operated game interactions.
-- [ ] Stage 41 — verify the adventure module and parent profile dashboard at phone and tablet viewports.
+- [x] Stage 41 — verify the adventure module and parent profile dashboard at phone and tablet viewports.
+- [ ] Stage 42 — add validated offline family backup and restore for profiles, progress and settings, excluding parent PIN credentials.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -440,4 +441,13 @@
 - Added Playwright checks for the interactive adventure challenge at 390×844 phone and 768×1024 tablet viewports, including horizontal-overflow detection.
 - Added parent-dashboard checks at the same viewports: first-use PIN setup, child-profile creation and layout overflow detection.
 - Uses the existing Chromium workflow without adding runtime dependencies.
+- PR run #52804868271 passed all checks, including Playwright responsive tests. PR #11 was squash-merged into main as 38b87a5be4864ec9c2d692bae0e464681e768598; stable-branch CI runs #52805211203 and #52805225811 passed. Final public deployment remains deferred.
+
+
+## Stage 42 work log — offline family backup and restore
+- Adds a versioned JSON backup format for child profiles, activity progress and family settings.
+- Validates backup structure, duplicate identifiers and profile/progress relationships before any database mutation.
+- Restores all local tables in one IndexedDB transaction and preserves the current device’s parent PIN; PIN credentials are never exported.
+- Adds a 5 MB import limit, a preview of backup contents and explicit replacement action.
+- Documents that exported JSON is not encrypted and may contain children’s names, ages and progress.
 - CI verification pending; final public deployment remains deferred.
