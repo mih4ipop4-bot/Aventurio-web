@@ -33,7 +33,7 @@ export function advanceTrace(
     if (!best || projection.distance < best.distance) best = { distance: projection.distance, position }
   }
 
-  if (!best || best.distance > tolerance) {
+  if (!best || best.distance > tolerance || best.position > currentProgress + 0.18) {
     return { progress: currentProgress, accepted: false, complete: false }
   }
   const progress = Math.max(currentProgress, best.position)
