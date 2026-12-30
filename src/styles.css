@@ -210,3 +210,23 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .value-grid article>span{font-size:28px}.value-grid h3{margin:9px 0 5px;color:#514861;font-size:14px}.value-grid p{margin:0;color:#92899b;font-size:11px;line-height:1.6}
 @media(max-width:620px){.mission-card{align-items:flex-start;flex-wrap:wrap}.mission-copy{flex-basis:calc(100% - 85px)}.mission-toggle{margin-left:42px}.drawing-actions{flex-wrap:wrap}.drawing-actions button{min-width:40%}.value-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mission-progress i{transition:none}}
+
+
+.age-filter{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 20px;color:#81778e;font-size:12px;font-weight:900}
+.age-filter select{min-width:145px;border:1px solid #eae3dc;border-radius:12px;padding:10px 12px;background:#fff;color:#554b68;font:inherit}
+.letter-library{max-width:850px;margin:0 auto 20px;padding:17px 19px;border:1px solid #eee8e2;border-radius:18px;background:#fff}
+.letter-library-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.letter-library-heading h2{margin:6px 0 0;color:#514861;font-size:16px}
+.letter-library-heading>span{color:#92899b;font-size:11px}
+.letter-picker{display:flex;gap:8px;flex-wrap:wrap}
+.letter-picker button{width:42px;height:42px;border:1px solid #eee8e2;border-radius:12px;background:#fff;color:#6b6178;font-size:18px;font-weight:1000}
+.letter-picker button.selected{border-color:#eaa17f;background:#fff0e6;color:#c77d5e;box-shadow:0 3px 9px #e58b681a}
+.vocabulary-art{display:grid;place-items:center;min-height:145px;margin-top:8px;border-radius:18px;background:linear-gradient(145deg,#eff7ff,#fff6e9);font-size:72px}
+.vocabulary-word{text-align:center;margin:12px 0 3px;color:#514861;font-size:22px}
+.vocabulary-translation,.vocabulary-hint{text-align:center;margin:5px 0;color:#e58b68;font-size:14px;font-weight:900}
+.vocabulary-hint{color:#92899b;font-size:12px;font-weight:600}
+.vocabulary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.secondary-learning{background:#fff5e8;color:#ad8051}
+.next-word{display:block;width:100%;margin-top:9px;padding:10px;border:0;background:transparent;color:#92899b;font-size:11px;font-weight:900}
+.logic-sequence{display:grid;place-items:center;min-height:145px;margin:8px 0 15px;border-radius:18px;background:linear-gradient(145deg,#f3efff,#fff8eb);color:#514861;font-size:clamp(23px,5vw,36px);font-weight:900;letter-spacing:2px}
+@media(max-width:620px){.age-filter{align-items:stretch;flex-direction:column;max-width:320px}.age-filter select{width:100%}.letter-library{padding:14px}.letter-picker{gap:6px}.letter-picker button{width:38px;height:38px}}
