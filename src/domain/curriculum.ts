@@ -266,3 +266,30 @@ curriculumTracks[3].levels[0].questions.push(
   numeric('Un ghiozdan costă 80 lei și are o reducere de 25%. Cât costă după reducere?','A backpack costs 80 lei and has a 25% discount. What is the price after the discount?',60,
     '25% din 80 lei înseamnă 20 lei. Scădem reducerea: 80 − 20 = 60 lei.','25% of 80 lei is 20 lei. Subtract the discount: 80 − 20 = 60 lei.')
 )
+
+
+// Stage 28: give every remaining level an applied, age-appropriate problem.
+const addPractical=(trackIndex:number,levelId:string,question:CurriculumQuestion)=>{
+  const level=curriculumTracks[trackIndex].levels.find(item=>item.id===levelId)
+  if(!level) throw new Error('Missing curriculum level: '+levelId)
+  level.questions.push(question)
+}
+addPractical(0,'feelings',numeric('David are 2 baloane roșii și 1 balon albastru. Câte baloane are?','David has 2 red balloons and 1 blue balloon. How many balloons does he have?',3,'Adunăm 2 + 1 = 3 baloane.','Add 2 + 1 = 3 balloons.'))
+addPractical(0,'routines',numeric('Dacă te speli pe dinți dimineața și seara, de câte ori te speli într-o zi?','If you brush your teeth in the morning and evening, how many times do you brush in one day?',2,'Dimineața și seara înseamnă de două ori pe zi.','Morning and evening means twice a day.'))
+addPractical(0,'habitats',numeric('Într-o poiană sunt 3 păsări și 2 iepurași. Câte animale sunt?','There are 3 birds and 2 rabbits in a clearing. How many animals are there?',5,'3 + 2 = 5 animale.','3 + 2 = 5 animals.'))
+addPractical(0,'patterns',numeric('Completează șirul: 2, 4, 6, __. Ce număr urmează?','Complete the pattern: 2, 4, 6, __. Which number comes next?',8,'Adăugăm câte 2: următorul număr este 8.','We add 2 each time: the next number is 8.'))
+
+addPractical(1,'sounds',numeric('Câte silabe are cuvântul „ma-mă”?','How many syllables are in the word “ma-mă”?',2,'Ma-mă se rostește în două silabe.','“Ma-mă” has two syllables.'))
+addPractical(1,'subtraction',numeric('Ai 8 cuburi și dăruiești 3. Câte cuburi îți rămân?','You have 8 blocks and give away 3. How many blocks remain?',5,'8 − 3 = 5 cuburi.','8 − 3 = 5 blocks.'))
+addPractical(1,'time',numeric('Câte zile are o săptămână?','How many days are in one week?',7,'O săptămână are 7 zile.','A week has 7 days.'))
+addPractical(1,'plants',numeric('O plantă are 3 frunze și cresc încă 2. Câte frunze are acum?','A plant has 3 leaves and grows 2 more. How many leaves does it have now?',5,'3 + 2 = 5 frunze.','3 + 2 = 5 leaves.'))
+
+addPractical(2,'fractions',numeric('Cât este un sfert din 24?','What is one quarter of 24?',6,'24 împărțit la 4 este 6.','24 divided by 4 is 6.'))
+addPractical(2,'water-cycle',numeric('Într-un vas sunt 4 litri de apă și adăugăm încă 3 litri. Câți litri sunt?','A container has 4 litres of water and we add 3 more litres. How many litres are there?',7,'4 + 3 = 7 litri.','4 + 3 = 7 litres.'))
+addPractical(2,'maps',numeric('Pe o hartă, 1 cm reprezintă 5 km. Ce distanță reprezintă 4 cm?','On a map, 1 cm represents 5 km. What distance does 4 cm represent?',20,'4 × 5 = 20 km.','4 × 5 = 20 km.'))
+addPractical(2,'grammar',numeric('O propoziție are 8 cuvinte. Adăugăm încă 3 cuvinte. Câte cuvinte are acum?','A sentence has 8 words. We add 3 more words. How many words does it have now?',11,'8 + 3 = 11 cuvinte.','8 + 3 = 11 words.'))
+
+addPractical(3,'proportions',numeric('Trei caiete costă 18 lei. Cât costă 5 caiete la același preț pe bucată?','Three notebooks cost 18 lei. How much do 5 notebooks cost at the same unit price?',30,'Un caiet costă 18 ÷ 3 = 6 lei. Cinci costă 5 × 6 = 30 lei.','One notebook costs 18 ÷ 3 = 6 lei. Five cost 5 × 6 = 30 lei.'))
+addPractical(3,'language',numeric('O carte are 240 de pagini. Citești 30 de pagini pe zi. În câte zile o termini?','A book has 240 pages. You read 30 pages a day. How many days will it take to finish?',8,'240 ÷ 30 = 8 zile.','240 ÷ 30 = 8 days.'))
+addPractical(3,'physics',numeric('Un biciclist parcurge 120 km în 2 ore. Care este viteza medie în km/h?','A cyclist travels 120 km in 2 hours. What is the average speed in km/h?',60,'Viteza medie este 120 ÷ 2 = 60 km/h.','Average speed is 120 ÷ 2 = 60 km/h.'))
+addPractical(3,'digital-reasoning',numeric('Numărul binar 101 reprezintă ce număr în baza 10?','What decimal number does the binary number 101 represent?',5,'101 în baza 2 înseamnă 4 + 0 + 1 = 5.','101 in base 2 means 4 + 0 + 1 = 5.'))
