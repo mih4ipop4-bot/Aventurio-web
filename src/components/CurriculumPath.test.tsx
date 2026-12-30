@@ -70,7 +70,8 @@ describe('AVENTURIO progressive curriculum', () => {
       for (const level of track.levels) {
         const challenge = level.questions.find(question => question.kind === 'sequence')
         expect(challenge?.sequenceAnswer?.length).toBeGreaterThanOrEqual(3)
-        expect(challenge?.sequenceAnswer).toHaveLength(challenge?.optionsRo.length)
+        expect(challenge).toBeDefined()
+        expect(challenge!.sequenceAnswer).toHaveLength(challenge!.optionsRo.length)
         expect([...challenge!.sequenceAnswer!].sort()).toEqual(challenge!.optionsRo.map((_,index)=>index))
       }
     }
