@@ -36,11 +36,11 @@ function HomePage() {
       </div>
     </section>
     <section className="world-section" id="aventuri" aria-labelledby="world-heading">
-      <SectionHeading eyebrow="ALEGEM O AVENTURĂ" title="Unde mergem astăzi?" />
+      <SectionHeading eyebrow="ALEGEM O AVENTURĂ" title="Unde mergem astăzi?" id="world-heading" />
       <div className="world-grid">{worlds.map((world) => <WorldCard world={world} key={world.path} />)}</div>
     </section>
     <section className="characters-section" aria-labelledby="characters-heading">
-      <SectionHeading eyebrow="PRIETENII NOȘTRI" title="Cunoaște echipa Aventurio" />
+      <SectionHeading eyebrow="PRIETENII NOȘTRI" title="Cunoaște echipa Aventurio" id="characters-heading" />
       <p className="characters-intro">Trei prieteni te invită să înveți, să creezi și să descoperi în fiecare zi.</p>
       <div className="characters-grid">{characters.map((character) => <CharacterCard character={character} key={character.id} />)}</div>
     </section>
