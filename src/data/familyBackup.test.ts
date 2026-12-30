@@ -38,4 +38,11 @@ describe('offline family backup',()=>{
   expect(settings.parentPinHash).toBe('local-hash')
   expect(settings.parentPinSalt).toBe('local-salt')
  })
+ it('rejects oversized identifiers and inconsistent progress keys',()=>{
+  const valid={format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[child],progress:[{id:'wrong-key',profileId:'child-new',activityId:'reading',completed:true,score:80,updatedAt:stamp}],settings:{language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}}
+  expect(()=>parseFamilyBackup(valid)).toThrow()
+  expect(()=>parseFamilyBackup({...valid,progress:[],profiles:[{...child,id:'x'.repeat(129)}]})).toThrow()
+  expect(()=>parseFamilyBackup({...valid,progress:[],profiles:[{...child,avatar:'🌟'.repeat(20)}]})).toThrow()
+ })
+
 })

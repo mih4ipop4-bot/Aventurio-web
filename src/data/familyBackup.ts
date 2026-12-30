@@ -22,6 +22,7 @@ const FamilyBackupSchema=z.object({
   if(progressIds.has(item.id))context.addIssue({code:z.ZodIssueCode.custom,path:['progress',index,'id'],message:'Duplicate progress id'})
   progressIds.add(item.id)
   if(!profileIds.has(item.profileId))context.addIssue({code:z.ZodIssueCode.custom,path:['progress',index,'profileId'],message:'Progress refers to a missing profile'})
+  if(item.id!==`${item.profileId}:${item.activityId}`)context.addIssue({code:z.ZodIssueCode.custom,path:['progress',index,'id'],message:'Progress id does not match its profile and activity'})
  })
 })
 export type FamilyBackup=z.infer<typeof FamilyBackupSchema>

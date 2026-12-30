@@ -1,19 +1,19 @@
 import { z } from 'zod'
 
 export const ChildProfileSchema = z.object({
-  id: z.string().min(1),
+  id: z.string().min(1).max(128),
   name: z.string().trim().min(1).max(40),
   age: z.number().int().min(3).max(12),
-  avatar: z.string().default('🌟'),
+  avatar: z.string().max(16).default('🌟'),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime()
 })
 export type ChildProfile = z.infer<typeof ChildProfileSchema>
 
 export const ActivityProgressSchema = z.object({
-  id: z.string().min(1),
-  profileId: z.string().min(1),
-  activityId: z.string().min(1),
+  id: z.string().min(1).max(256),
+  profileId: z.string().min(1).max(128),
+  activityId: z.string().min(1).max(160),
   completed: z.boolean().default(false),
   score: z.number().min(0).max(100).default(0),
   updatedAt: z.string().datetime()
