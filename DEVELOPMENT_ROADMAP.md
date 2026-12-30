@@ -47,12 +47,14 @@
 - Added automated tests for on-path points, off-path swipes, endpoint skipping and ordered completion.
 - Added an interactive counting exercise with feedback and rotating question counts.
 - Integrated the learning hub into the Învățare route and added responsive/mobile touch styling.
-- Stage 5 CI verification is pending.
+- GitHub Actions run #49 passed dependency installation, TypeScript typecheck, unit tests and production build for the learning hub integration.
+- GitHub Actions run #50 passed the same checks for the follow-up commit. The final start-point guard was added immediately afterward and is awaiting its own CI run.
 
 ## Stage 4 work log
 - Added typed activity definitions and reusable memory-pair deck generation.
 - Added age-range eligibility helper and matching-pair validation.
 - Added a playable six-pair memory game with move count, match feedback and restart control.
+- GitHub Actions run #39 passed dependency installation, TypeScript typecheck, unit tests and production build.
 - Integrated the game into the Games route and added responsive/reduced-motion styling.
 - Added unit tests for pair generation, match validation and age-range eligibility.
 - Stage 4 GitHub Actions run #39 passed: dependency installation, TypeScript typecheck, unit tests and production build.
