@@ -153,8 +153,8 @@ curriculumTracks[2].levels.push(
   ]},
   {id:'water-cycle',titleRo:'Călătoria unei picături',titleEn:'A Drop’s Journey',subjectRo:'Științe',subjectEn:'Science',icon:'💧',questions:[
     q('Cum se numește transformarea apei în vapori?','What is the change of water into vapor called?',['Evaporare','Înghețare','Topire'],['Evaporation','Freezing','Melting'],0,'Căldura poate transforma apa lichidă în vapori.','Heat can turn liquid water into vapor.'),
-    q('Cum se numește apa care cade din nori?','What is water falling from clouds called?',['Precipitație','Umbbră','Reflexie'],['Precipitation','Shadow','Reflection'],0,'Ploaia și ninsoarea sunt forme de precipitații.','Rain and snow are forms of precipitation.'),
-    q('Ce rol au norii în circuitul apei?','What role do clouds play in the water cycle?',['Adună picături de apă','Produc pietre','Opreșc gravitația'],['Collect tiny water droplets','Make stones','Stop gravity'],0,'Norii se formează când vaporii se răcesc și se condensează.','Clouds form when vapor cools and condenses.')
+    q('Cum se numește apa care cade din nori?','What is water falling from clouds called?',['Precipitație','Umbră','Reflexie'],['Precipitation','Shadow','Reflection'],0,'Ploaia și ninsoarea sunt forme de precipitații.','Rain and snow are forms of precipitation.'),
+    q('Ce rol au norii în circuitul apei?','What role do clouds play in the water cycle?',['Adună picături de apă','Produc pietre','Oprește gravitația'],['Collect tiny water droplets','Make stones','Stop gravity'],0,'Norii se formează când vaporii se răcesc și se condensează.','Clouds form when vapor cools and condenses.')
   ]},
   {id:'maps',titleRo:'Exploratori pe hartă',titleEn:'Map Explorers',subjectRo:'Geografie',subjectEn:'Geography',icon:'🧭',questions:[
     q('Pe o hartă, ce indică de obicei simbolul N?','On a map, what does the symbol N usually indicate?',['Nordul','Sudul','Vestul'],['North','South','West'],0,'N indică nordul.','N indicates north.'),
