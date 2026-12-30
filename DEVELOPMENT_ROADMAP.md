@@ -78,7 +78,8 @@
 - [x] Stage 44 — verify offline activity completion, persistence after reload and progress isolation between multiple child profiles.
 - [x] Stage 45 — require explicit parent confirmation before deleting a child profile and its associated progress.
 - [x] Stage 46 — complete keyboard focus management for the profile-deletion confirmation dialog.
-- [ ] Stage 47 — harden daily screen-time enforcement and verify background, unlimited and live-setting-change behavior.
+- [x] Stage 47 — harden daily screen-time enforcement and verify background, unlimited and live-setting-change behavior.
+- [ ] Stage 48 — make the daily screen-time alert keyboard-accessible with initial focus, focus containment and Escape protection.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -493,4 +494,11 @@
 ## Stage 47 work log — daily screen-time enforcement reliability
 - Expands automated coverage for hidden-tab pause behavior, unlimited mode and immediate application of parent setting changes.
 - Retains the parent-area bypass and daily limit blocking checks.
-- Final stable-branch CI verification and public deployment remain pending/deferred.
+- PR #17 was squash-merged into main as f04c5a66a9edb701991f2efbd7bdd6f8676e0017. Main CI run #52812718245 passed dependency audits, TypeScript, unit tests, production build, PWA verification and all Playwright browser tests. Final public deployment remains deferred.
+
+
+## Stage 48 work log — keyboard-accessible daily screen-time alert
+- Moves initial keyboard focus to the parent-area link when the daily limit alert appears.
+- Keeps Tab and Shift+Tab within the alert's only actionable control and prevents Escape from dismissing the safety block.
+- Adds unit and Playwright coverage for focus, keyboard navigation, Escape protection and Enter activation of the parent link.
+- CI verification and merge are pending; public deployment remains deferred.
