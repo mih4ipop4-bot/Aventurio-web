@@ -48,9 +48,16 @@
 - [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks.
 - [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9.
 - [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
-- [x] Stage 17 — optional device voice narration and parent voice preference (CI verification pending).\n- [ ] Stage 18 — arithmetic and reading comprehension expansion (CI verification pending).
+- [ ] Stage 17 — optional device voice narration and parent voice preference (CI verification pending).
+- [ ] Stage 18 — arithmetic and reading comprehension expansion (CI verification pending).
 
-## Stage 18 work log\n- Added six guided addition/subtraction questions with per-profile completion scores.\n- Added three short reading-comprehension passages in Romanian and English, with multiple-choice questions and optional device narration.\n- Integrated both activities into the learning hub and added automated interaction tests.\n- CI verification pending.\n\n## Stage 17 work log
+## Stage 18 work log
+- Added six guided addition/subtraction questions with per-profile completion scores.
+- Added three short reading-comprehension passages in Romanian and English, with multiple-choice questions and optional device narration.
+- Integrated both activities into the learning hub and added automated interaction tests.
+- CI verification pending.
+
+## Stage 17 work log
 - Added optional read-aloud controls to stories, the faith-corner prayer and vocabulary cards.
 - Uses the device's speech synthesis voices in Romanian or English, with a parent-controlled on/off preference and graceful fallback when unavailable.
 - Documented that offline voice availability depends on the device's installed speech engine.
