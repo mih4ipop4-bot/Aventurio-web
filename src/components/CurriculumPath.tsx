@@ -83,7 +83,7 @@ export function CurriculumPath({ ageGroup }: Props) {
     </section>
   }
 
-  const unlockedCount = track.levels.filter((level, index) => index === 0 || completed.includes(track.levels[index - 1].id)).length
+  const unlockedCount = track.levels.filter((_, index) => index === 0 || completed.includes(track.levels[index - 1].id)).length
   return <section className="curriculum-path" aria-labelledby="curriculum-heading">
     <div className="curriculum-heading"><div><span className="eyebrow">{copy('TRASEUL TĂU DE ÎNVĂȚARE', 'YOUR LEARNING PATH')}</span><h2 id="curriculum-heading">{copy('Misiuni și niveluri', 'Missions and levels')}</h2><p>{copy('Învață pas cu pas. Rezolvă provocările pentru a câștiga stele și a deschide următoarea misiune.', 'Learn step by step. Solve challenges to earn stars and unlock the next mission.')}</p></div><div className="curriculum-score"><strong>{completed.length}/{track.levels.length}</strong><span>{copy('niveluri', 'levels')}</span></div></div>
     {!profileId && <p className="curriculum-profile-note">{copy('Poți explora primul nivel fără profil. Pentru salvarea stelelor și deblocarea traseului, un părinte trebuie să selecteze profilul copilului din zona Părinți.', 'You can try the first level without a profile. To save stars and unlock the path, a parent must select the child profile in the Parents area.')}</p>}
