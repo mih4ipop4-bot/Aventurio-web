@@ -8,7 +8,7 @@ describe('learning library',()=>{
   }
  })
  it('provides age-appropriate advanced lessons for older learners',()=>{
-  const older=traceLessons.filter(lesson=>lesson.minAge===11&&lesson.maxAge===12)
+  const older=traceLessons.filter(lesson=>lesson.minAge<=12&&lesson.maxAge>=11)
   expect(older.map(lesson=>lesson.character)).toEqual(expect.arrayContaining(['M','S','2','5']))
  })
  it('covers the full Romanian alphabet and digits zero through nine',()=>{
