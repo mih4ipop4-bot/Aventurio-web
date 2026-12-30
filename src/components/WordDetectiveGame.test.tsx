@@ -26,7 +26,7 @@ describe('age-adaptive Word Detective',()=>{
  it('offers all nine advanced rounds to children aged 11–12',async()=>{
   await selectAge(12)
   render(<WordDetectiveGame/>)
-  await waitFor(()=>expect(screen.getByText(/Runda 1\/9/)).toBeInTheDocument())
-  expect(screen.getByText(/11–12 ani/)).toBeInTheDocument()
+  await waitFor(()=>expect(screen.getByText(/11–12 ani/)).toBeInTheDocument())
+  expect(screen.getByText(/Runda 1\/9/)).toBeInTheDocument()
  })
 })
