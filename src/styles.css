@@ -135,6 +135,19 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .profile-avatar{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:14px;background:#f5f0ff;font-size:25px}
 .profile-copy{display:grid;gap:3px}.profile-copy strong{color:#514861;font-size:13px}.profile-copy small{color:#968da0;font-size:10px}
 .profile-delete{border:0;background:transparent;color:#c17c76;font-size:10px;font-weight:800}
+.profile-confirm-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(38,31,47,.48)}
+.profile-confirm-dialog{width:min(100%,430px);padding:24px;border:1px solid #eee6df;border-radius:22px;background:#fff;box-shadow:0 22px 70px rgba(37,27,48,.22)}
+.profile-confirm-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border-radius:14px;background:#fff3e8;font-size:23px}
+.profile-confirm-dialog h3{margin:0 0 9px;color:#514861;font-size:19px}
+.profile-confirm-dialog p{margin:0;color:#786f82;font-size:13px;line-height:1.55}
+.profile-confirm-dialog .form-error{margin-top:10px;color:#bf5d52}
+.profile-confirm-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:20px}
+.profile-confirm-actions button{min-height:44px;padding:0 16px;border:1px solid #e8e1da;border-radius:12px;font:inherit;font-size:12px;font-weight:800}
+.profile-confirm-cancel{background:#fff;color:#655b70}
+.profile-confirm-submit{border-color:#b94f4a!important;background:#b94f4a;color:#fff}
+.profile-confirm-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:480px){.profile-confirm-dialog{padding:20px}.profile-confirm-actions{display:grid;grid-template-columns:1fr}.profile-confirm-actions button{width:100%}}
+
 .profile-form{display:grid;gap:9px;padding-top:18px;border-top:1px solid #f0eae4}
 .profile-form h3{margin:0 0 4px;color:#554b68;font-size:15px}
 .profile-form label,.avatar-label{color:#81778e;font-size:11px;font-weight:900}

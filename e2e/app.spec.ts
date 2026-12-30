@@ -233,3 +233,30 @@ test('keeps adventure progress offline and isolated between child profiles', asy
   await expect(page.locator('.progress-list')).toContainText('Misiune de explorare')
   await expect(page.locator('.progress-stats')).toContainText('3 ⭐')
 })
+
+
+test('requires confirmation before deleting a child profile', async ({ page }) => {
+  await page.goto('parinti')
+  await page.getByLabel('PIN', { exact: true }).fill('1234')
+  await page.getByLabel('Confirmă PIN-ul').fill('1234')
+  await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+
+  await page.getByLabel('Prenumele copilului').fill('David')
+  await page.getByLabel('Vârsta').selectOption('4')
+  await page.getByRole('button', { name: /Creează profil/ }).click()
+  await expect(page.locator('.profile-list')).toContainText('David')
+
+  await page.getByRole('button', { name: 'Șterge profilul David' }).click()
+  const dialog = page.getByRole('alertdialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('tot progresul asociat')
+  await dialog.getByRole('button', { name: 'Păstrează profilul' }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.locator('.profile-list')).toContainText('David')
+
+  await page.getByRole('button', { name: 'Șterge profilul David' }).click()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Șterge profilul' }).click()
+  await expect(page.locator('.profile-list')).toHaveCount(0)
+  await expect(page.getByText('Încă nu există profiluri.')).toBeVisible()
+})
