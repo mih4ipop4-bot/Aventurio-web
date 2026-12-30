@@ -91,7 +91,6 @@ export function AgeAdaptivePractice({ ageGroup }: { ageGroup: AgeGroup }) {
   const prompt = english ? question.promptEn : question.promptRo
   const passage = english ? question.passageEn : question.passageRo
   const explanation = english ? question.explanationEn : question.explanationRo
-  const title = english ? (subject === 'reading' ? 'Reading lab' : 'Math lab') : (subject === 'reading' ? 'Atelier de lectură' : 'Atelier de matematică')
 
   function choose(value: number) {
     if (answer !== null || finished) return
