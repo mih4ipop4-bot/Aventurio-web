@@ -33,13 +33,22 @@
 ## Stages
 - [x] Stage 1 — initialize repository, development branch, project structure, dependencies, PWA/CI configuration and starter UI.
 - [x] Stage 1 verification — GitHub Actions passed dependency installation, TypeScript typecheck, unit tests and production build on the final Stage 1 commit (see CI run linked in the project status).
-- [ ] Stage 2 — modular foundation, routing, application state, data models and local persistence.
+- [x] Stage 2 — modular foundation, routing, application state, validated data models, IndexedDB schema/repositories and Romanian/English localization scaffold.
 - [ ] Stage 3 — Aventurio world, character system and reusable visual components.
 - [ ] Stage 4 — shared activity/game engine.
 - [ ] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [ ] Stage 6 — child profiles, progress, rewards and parent area.
 - [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
+
+## Stage 2 work log
+- Added route handling for the six child-facing areas, parent area and not-found route.
+- Added shared application shell, responsive navigation and Romanian/English language switch.
+- Added Zod schemas for child profiles, activity progress and app settings.
+- Added Dexie IndexedDB database schema and local repositories for profiles/settings.
+- Added Zustand application state for active profile and language.
+- Added application foundation tests for home navigation and parent route.
+- Stage 2 CI verification is pending; do not mark the stage fully verified until the workflow passes.
 
 ## Stage 1 work log
 - Repository confirmed empty before initialization.
@@ -57,5 +66,5 @@
 - Letter tracing must validate path progress; arbitrary swipes must not complete an exercise.
 
 ## Change control
-- Do not start Stage 2 until the user explicitly approves it.
+- The user authorized continued staged development through completion on 2026-12-30; continue one stage at a time on `aventurio-development`.
 - Update this roadmap after each approved stage and record test/CI evidence.
