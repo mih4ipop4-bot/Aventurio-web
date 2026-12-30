@@ -86,3 +86,33 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .restart-button{border:0;border-radius:13px;background:#f4effb;color:#77658f;padding:11px 15px;font-size:12px;font-weight:900;cursor:pointer}
 @media(max-width:480px){.memory-grid{gap:8px}.memory-card{border-radius:13px}.game-footer{align-items:flex-start;flex-direction:column}.restart-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.memory-card{transition:none}}
+
+
+.learning-page{padding-top:38px;padding-bottom:58px}
+.learning-intro{text-align:center;padding:18px 0 30px}
+.learning-intro h1{margin:10px 0;font-size:clamp(31px,5vw,46px)}
+.learning-intro>p{margin:0;color:#92899b;font-size:14px;line-height:1.7}
+.learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.learning-card{min-width:0;padding:clamp(17px,3vw,25px);border:1px solid #eee8e2;border-radius:23px;background:#fff;box-shadow:0 12px 35px #56466b08}
+.learning-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.learning-card-heading h2{margin:7px 0 0;color:#453d58;font-size:clamp(20px,3vw,27px);font-weight:1000}
+.learning-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:16px;background:#fff1e8;font-size:24px}
+.learning-description{margin:12px 0 17px;color:#92899b;font-size:12px;line-height:1.65}
+.trace-progress{height:8px;overflow:hidden;border-radius:10px;background:#f0edf3;margin-bottom:12px}
+.trace-progress span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#85cba1,#65b9a2);transition:width .12s ease}
+.trace-board{display:block;width:min(100%,310px);margin:0 auto;border-radius:18px;background:linear-gradient(145deg,#fffaf4,#f6f4ff);touch-action:none;user-select:none;cursor:crosshair}
+.trace-guide{fill:none;stroke:#c7bdd5;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 15}
+.trace-ink{fill:none;stroke:#65b99a;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.trace-start{fill:#63bd8d;stroke:#fff;stroke-width:4}
+.trace-end{fill:#f4ae64;stroke:#fff;stroke-width:4}
+.trace-feedback,.quiz-feedback{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;color:#81778e;font-size:12px;font-weight:800;line-height:1.6}
+.learning-action{display:block;width:100%;border:0;border-radius:14px;padding:12px 15px;background:#f4effb;color:#77658f;font-size:12px;font-weight:900}
+.counting-stars{min-height:172px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px;padding:20px;border-radius:18px;background:linear-gradient(145deg,#fff9e9,#fff1ed)}
+.counting-stars span{font-size:clamp(35px,5vw,48px);filter:drop-shadow(0 3px 2px #e6b96b35)}
+.answer-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.answer-options button{height:53px;border:1px solid #eee8e2;border-radius:15px;background:#fff;color:#554b68;font-size:20px;font-weight:1000}
+.answer-options button.correct{border-color:#9bd3a5;background:#eaf7eb;color:#37814a}
+.answer-options button.incorrect{border-color:#f1b1a7;background:#fff0ee;color:#c45c50}
+.quiz-feedback{margin:10px 0 2px}
+@media(max-width:760px){.learning-grid{grid-template-columns:1fr}.learning-page{padding-top:20px}.learning-intro{padding:10px 0 23px}}
+@media(prefers-reduced-motion:reduce){.trace-progress span{transition:none}}
