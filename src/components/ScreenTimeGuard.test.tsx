@@ -11,7 +11,7 @@ describe('daily screen-time guard',()=>{
  it('blocks child activities when the configured daily limit is reached',async()=>{
   render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={20}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
   expect(screen.getByText('Child activities')).toBeInTheDocument()
-  expect(await screen.findByRole('alertdialog',{timeout:2000})).toBeInTheDocument()
+  await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument(),{timeout:2000})
   expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
  })
  it('keeps the parent area available after the child limit is reached',()=>{
