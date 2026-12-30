@@ -116,6 +116,13 @@
 - Offline use is a core requirement; cloud sync is optional and separately designed.
 - Letter tracing must validate path progress; arbitrary swipes must not complete an exercise.
 
+## Follow-up work before broad public launch
+- Complete English translations across every child-facing activity; current bilingual coverage is strongest in shared navigation.
+- Expand the learning library beyond the initial guided L tracing and counting activities, with age-specific difficulty for the 3–4, 5–6, 7–10 and 11–12 groups.
+- Add more games and story branches, plus additional creative/faith content.
+- Validate PWA installation, offline reload and IndexedDB persistence on real Android and desktop devices.
+- Configure a production hosting target/domain before public publication.
+
 ## Change control
 - The user authorized continued staged development through completion on 2026-12-30; continue one stage at a time on `aventurio-development`.
 - Update this roadmap after each approved stage and record test/CI evidence.
