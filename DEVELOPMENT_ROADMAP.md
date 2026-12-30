@@ -38,8 +38,17 @@
 - [x] Stage 4 — shared activity/game engine.
 - [x] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [x] Stage 6 — child profiles, progress, rewards and parent area.
-- [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
+- [x] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
+
+## Stage 8 work log
+- Added interactive exploration missions with completion tracking.
+- Added a touch-friendly drawing studio with color/brush controls, undo, clear and SVG export.
+- Added a branching interactive story with choices and replay.
+- Added a child-friendly faith and values area with an original short prayer and practical values.
+- Replaced the remaining placeholder routes with functional modules and expanded route tests.
+- Added privacy and security documentation plus crawler guidance.
+- Added a production dependency audit step to GitHub Actions; final release verification is pending.
 
 ## Stage 7 work log
 - Added dedicated SVG app and favicon assets and connected them to the PWA manifest.
@@ -48,7 +57,7 @@
 - Added route-level lazy loading for the game, learning hub and parent dashboard.
 - Added a keyboard skip link, visible focus styles and accessible language-selector grouping.
 - Added tests for offline-state announcement and adapted route tests for lazy-loaded screens.
-- Stage 7 CI verification is pending.
+- GitHub Actions run #80 passed dependency installation, TypeScript typecheck, unit tests and production build.
 
 ## Stage 6 work log
 - Added local progress repository with per-profile completion records and scores.
