@@ -41,6 +41,14 @@
 - [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
 
+## Stage 6 work log
+- Added local progress repository with per-profile completion records and scores.
+- Added a family dashboard to create child profiles with age and avatar, select an active profile and remove profiles with their stored progress.
+- Connected completed memory games to the active child's local progress record.
+- Added IndexedDB test support and a persistence test isolating progress by child profile.
+- Added clear privacy wording: profile data stays on this device and the parent area is not represented as secure authentication.
+- Stage 6 CI verification is pending.
+
 ## Stage 5 work log
 - Added a guided letter L tracing activity with pointer tracking and visible path progress.
 - Added geometric validation: touch points must stay near the ordered guide, progress cannot move backwards, and a single jump cannot skip to the endpoint.
@@ -48,7 +56,7 @@
 - Added an interactive counting exercise with feedback and rotating question counts.
 - Integrated the learning hub into the Învățare route and added responsive/mobile touch styling.
 - GitHub Actions run #49 passed dependency installation, TypeScript typecheck, unit tests and production build for the learning hub integration.
-- GitHub Actions run #50 passed the same checks for the follow-up commit. The final start-point guard was added immediately afterward and is awaiting its own CI run.
+- GitHub Actions run #50 passed the same checks for the follow-up commit. The final start-point guard is included in the current branch and will be rechecked together with Stage 6.
 
 ## Stage 4 work log
 - Added typed activity definitions and reusable memory-pair deck generation.
