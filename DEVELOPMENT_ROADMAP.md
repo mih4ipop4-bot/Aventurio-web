@@ -65,7 +65,8 @@
 - [x] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
 - [x] Stage 32 — verify curriculum layout and interaction at phone and tablet viewport sizes.
 - [x] Stage 33 — add age-adaptive bilingual reading comprehension and practical mathematics for all four age bands, with explanations, scoring, progress persistence and mobile-friendly controls.
-- [ ] Stage 34 — add age-adaptive bilingual science and geography discovery, offline completion tracking and responsive learning cards.
+- [x] Stage 34 — add age-adaptive bilingual science and geography discovery, offline completion tracking and responsive learning cards.
+- [ ] Stage 35 — add guided, age-adaptive creative missions with bilingual briefs, step-by-step prompts and per-child offline completion tracking.
 
 
 ## Stage 22 work log
@@ -371,3 +372,14 @@
 - Added automated coverage for all four age tracks, bilingual data integrity, subject switching, scoring, feedback, replay, per-child persistence and learning-hub integration.
 - Responsive layout reuses the established mobile-friendly learning card system.
 - CI run 52783037387 caught a formatting error in the new learning-hub integration test; corrected in commit 0562c8473a88b21aa762841d70799f0213f2d900. Re-verification is running in CI run 52783217153.
+
+
+## Audit and Stage 35 work log — 2026-12-30
+- Re-audited `main`, `aventurio-development`, open pull requests, the creative studio, local progress repository and current test setup.
+- Confirmed Stage 34 was merged and deployed on `main`; no open pull requests existed.
+- The development branch retained the original Stage 34 feature commits after its squash merge. Confirmed its only net changes were already present in `main`, then synchronized it to the exact stable commit `50382b1a015db141a8f281668217149cfa288208` before starting new work.
+- Stage 35 adds 12 original bilingual guided creative missions: three each for ages 3–4, 5–6, 7–10 and 11–12.
+- Mission briefs include a clear creative goal, suggested materials and three ordered steps; examples include a garden collage, shape animal, adventure map, comic strip, environmental poster, infographic and storyboard.
+- Integrated the guided mission selector into the existing drawing studio without removing free drawing, colour selection, undo, clear or SVG export.
+- Completed missions are saved to the active child profile through the existing offline IndexedDB progress repository. Without a profile, completion remains session-only and is clearly labelled.
+- Added automated coverage for all age tracks, bilingual content, age switching, completion persistence and English localization. CI verification is pending.

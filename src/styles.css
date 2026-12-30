@@ -366,3 +366,20 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .discovery-practice .adaptive-prompt{max-width:900px}
 .discovery-practice .adaptive-options button{min-height:48px}
 @media(max-width:620px){.discovery-practice .adaptive-options{grid-template-columns:1fr}}
+
+
+/* Stage 35 — age-adaptive guided creative missions */
+.creative-guide{margin:0 auto 22px;max-width:900px}
+.creative-age-label{display:block;margin:0 0 7px;color:#776d84;font-size:12px;font-weight:900}
+.creative-age-select{width:100%;max-width:260px;padding:10px 12px;border:1px solid #e9e1eb;border-radius:12px;background:#fff;color:#514760;font:inherit;font-size:13px}
+.creative-mission-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.creative-mission{display:flex;align-items:center;gap:8px;min-height:56px;padding:10px;border:1px solid #eee8e2;border-radius:14px;background:#fff;color:#655b73;text-align:left;font-size:12px;font-weight:900}
+.creative-mission>span:first-child{font-size:21px}.creative-mission>span:nth-child(2){flex:1}.creative-mission strong{color:#4b9b73}.creative-mission.selected{border-color:#eaa28b;background:#fff4ed;box-shadow:0 0 0 2px #f7dfd5}
+.creative-prompt{padding:17px;border:1px solid #f0e8df;border-radius:18px;background:linear-gradient(145deg,#fffaf4,#f8f5ff)}
+.creative-prompt-heading{display:flex;align-items:center;gap:12px}.creative-prompt-heading>span{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:#fff;font-size:25px}
+.creative-prompt h3{margin:4px 0 0;color:#453d58;font-size:18px}
+.creative-prompt>p{color:#71677e;font-size:13px;line-height:1.65}.creative-materials{padding:9px 11px;border-radius:10px;background:#ffffffa8}
+.creative-prompt ol{padding-left:22px;color:#766c82;font-size:12px;line-height:1.9}
+.creative-complete{margin-top:5px}.creative-complete:disabled{opacity:.72;cursor:default}
+.creative-session-note,.creative-total{color:#9a91a1;font-size:11px;line-height:1.5}.creative-total{text-align:right;font-weight:900}
+@media(max-width:600px){.creative-mission-list{grid-template-columns:1fr}.creative-mission{min-height:48px}.creative-prompt{padding:14px}.creative-prompt h3{font-size:16px}}
