@@ -15,7 +15,7 @@ export function ScreenTimeGuard({children}:{children:ReactNode}){
   const refresh=()=>void load()
   window.addEventListener('aventurio-settings-changed',refresh)
   const interval=window.setInterval(()=>{
-   if(isParentArea||document.visibilityState!=='visible')return
+   if(isParentArea||document.visibilityState==='hidden')return
    const currentDay=localDayKey()
    if(currentDay!==day){day=currentDay;setMinutes(0);localStorage.setItem(key(),'0')}
    setMinutes(current=>{const next=current+1;localStorage.setItem(key(),String(next));return next})
