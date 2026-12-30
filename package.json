@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty",
-    "test": "vitest"
+    "test": "vitest",
+    "verify:pwa": "node scripts/verify-pwa-build.mjs"
   },
   "dependencies": {
     "dexie": "^4.0.11",
