@@ -1,0 +1,63 @@
+import { describe, expect, it, beforeEach } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { I18nextProvider } from 'react-i18next'
+import i18n from '../i18n'
+import { curriculumTracks } from '../domain/curriculum'
+import { CurriculumPath } from './CurriculumPath'
+import { useAppStore } from '../state/useAppStore'
+
+beforeEach(() => {
+  useAppStore.setState({ activeProfileId: null, language: 'ro', soundEnabled: true, voiceEnabled: true })
+  void i18n.changeLanguage('ro')
+})
+
+describe('AVENTURIO progressive curriculum', () => {
+  it('provides four age tracks with four multi-question levels each', () => {
+    expect(curriculumTracks.map(track => track.id)).toEqual(['early', 'preschool', 'primary', 'older'])
+    for (const track of curriculumTracks) {
+      expect(track.levels).toHaveLength(4)
+      for (const level of track.levels) {
+        expect(level.questions).toHaveLength(3)
+        for (const question of level.questions) {
+          expect(question.answer).toBeGreaterThanOrEqual(0)
+          expect(question.answer).toBeLessThan(question.optionsRo.length)
+          expect(question.optionsRo).toHaveLength(question.optionsEn.length)
+        }
+      }
+    }
+  })
+
+  it('unlocks the next level only after a passing challenge score', async () => {
+    render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
+    expect(screen.getByRole('button', { name: 'Începe' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(3)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Galben' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Portocaliu' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Frunza' }))
+    fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
+
+    expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
+    expect(screen.getAllByRole('button', { name: 'Începe' })).toHaveLength(1)
+    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(2)
+    expect(screen.getByRole('button', { name: '⭐' })).toBeInTheDocument()
+  })
+
+  it('does not unlock the next level after a failing score', async () => {
+    render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Albastru' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Portocaliu' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Mov' }))
+    fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
+    expect(await screen.findByText('Mai exersăm?')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
+    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(3)
+  })
+})
