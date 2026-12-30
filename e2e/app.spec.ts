@@ -130,7 +130,7 @@ test('keeps the parent dashboard and profile form usable on a phone', async ({ p
   await page.getByLabel('Prenumele copilului').fill('David')
   await page.getByLabel('Vârsta').selectOption('4')
   await page.getByRole('button', { name: /Creează profil/ }).click()
-  await expect(page.getByText('David', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /David/ })).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 })
 
@@ -144,6 +144,6 @@ test('keeps the parent dashboard and profile form usable on a tablet', async ({ 
   await page.getByLabel('Prenumele copilului').fill('David')
   await page.getByLabel('Vârsta').selectOption('4')
   await page.getByRole('button', { name: /Creează profil/ }).click()
-  await expect(page.getByText('David', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /David/ })).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 })
