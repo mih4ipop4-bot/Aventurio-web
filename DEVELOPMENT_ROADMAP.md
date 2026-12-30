@@ -60,7 +60,8 @@
 - [x] Stage 26 — add bilingual word-building challenges with shuffled letter tiles, editable attempts and exact-answer scoring.
 - [x] Stage 27 — add practical numeric-response challenges with age-adapted arithmetic, input validation and retryable feedback.
 - [x] Stage 28 — extend practical problem-solving across the remaining 28 levels, with age-appropriate real-life arithmetic and reasoning tasks.
-- [ ] Stage 29 — add age-adapted ordered-process challenges throughout the remaining levels to deepen sequencing and procedural reasoning.
+- [x] Stage 29 — add age-adapted ordered-process challenges throughout the remaining levels to deepen sequencing and procedural reasoning.
+- [ ] Stage 30 — add browser-level end-to-end smoke tests for navigation, curriculum interactions, child progress and offline reload.
 
 
 ## Stage 22 work log
@@ -302,4 +303,7 @@
 - Activities cover everyday routines, emotion regulation, plant and animal life cycles, number patterns, reading strategies, arithmetic methods, the water cycle, map use, grammar, experiments, binary conversion, proportions, argument construction, average speed and online information checking.
 - Each sequence uses a complete set of selectable steps and awards credit only for the full correct order.
 - Added automated coverage for sequence completeness and answer-index validity in every level; updated the curriculum total to 173 challenge records.
-- CI verification is pending.
+- GitHub Actions run `52774059941` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 29 verification
+- GitHub Actions run `52774059941` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
