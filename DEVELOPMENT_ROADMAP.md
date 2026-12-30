@@ -64,7 +64,7 @@
 - [x] Stage 30 — add interactive pair-matching challenges across the remaining levels, completing matching coverage in all 32 levels.
 - [x] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
 - [x] Stage 32 — verify curriculum layout and interaction at phone and tablet viewport sizes.
-- [ ] Stage 33 — add age-adaptive bilingual reading comprehension and practical mathematics for all four age bands, with explanations, scoring, progress persistence and mobile-friendly controls.
+- [x] Stage 33 — add age-adaptive bilingual reading comprehension and practical mathematics for all four age bands, with explanations, scoring, progress persistence and mobile-friendly controls.
 
 
 ## Stage 22 work log
@@ -350,4 +350,4 @@
 - Reading tasks progress from simple sentence understanding to inference, evidence evaluation and source credibility; mathematics progresses from counting and basic operations to fractions, percentages, averages and speed.
 - Added Romanian/English prompts, answer choices and explanations, immediate feedback, score tracking, replay and per-profile offline completion records.
 - Integrated the practice cards into the learning hub and added responsive layouts plus automated coverage for all age tracks, language switching and a complete exercise run.
-- Stage 33 CI verification: pending.
+- GitHub Actions run `52779463289` passed dependency audits, TypeScript typecheck, unit tests, production build, PWA verification, Playwright browser tests and responsive checks.
