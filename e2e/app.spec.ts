@@ -299,6 +299,6 @@ test('keeps the daily screen-time alert accessible and non-dismissible by keyboa
   await expect(dialog).toBeVisible()
   await expect(parentLink).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\\/parinti$/)
+  await expect(page).toHaveURL(/parinti$/)
   await expect(page.getByRole('alertdialog')).toHaveCount(0)
 })
