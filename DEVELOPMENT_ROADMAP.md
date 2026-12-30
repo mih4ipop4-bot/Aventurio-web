@@ -41,6 +41,15 @@
 - [x] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [x] Stage 8 — release preparation and final verification (release candidate built; production publishing awaits a hosting target).
 
+## Stage 9 work log
+- Expanded the learning hub with age-group filters for 3–4, 5–6, 7–10 and 11–12 years.
+- Added selectable guided tracing lessons for letters L, I, T, V, Z and M plus digits 1, 2, 5 and 7; each tracing exercise validates ordered path coverage and rejects off-path jumps.
+- Expanded counting practice to quantities 1–10.
+- Added Romanian–English vocabulary cards with hints and a logic/observation quiz.
+- Connected completed tracing, counting and logic activities to the selected local child profile.
+- Added automated tests for age-group lesson availability, vocabulary content and learning route interactions.
+- CI verification for Stage 9 is pending.
+
 ## Stage 8 work log
 - Added interactive exploration missions with completion tracking.
 - Added a touch-friendly drawing studio with color/brush controls, undo, clear and SVG export.
