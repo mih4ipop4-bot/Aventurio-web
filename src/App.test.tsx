@@ -23,6 +23,20 @@ describe('Aventurio application foundation', () => {
     expect(await screen.findByRole('heading', { name: /câte steluțe vezi/i })).toBeInTheDocument()
   })
 
+  it('opens the adventure, creative, story and faith modules', async () => {
+    const routes = [
+      { path: '/aventuri', heading: /harta micilor aventuri/i },
+      { path: '/atelier', heading: /desenează o lume minunată/i },
+      { path: '/povesti', heading: /o poveste prinde viață/i },
+      { path: '/credinta', heading: /bunătate, recunoștință și credință/i }
+    ]
+    for (const route of routes) {
+      const { unmount } = render(<MemoryRouter initialEntries={[route.path]}><App /></MemoryRouter>)
+      expect(await screen.findByRole('heading', { name: route.heading })).toBeInTheDocument()
+      unmount()
+    }
+  })
+
   it('renders the parent area on its own route', async () => {
     render(<MemoryRouter initialEntries={['/parinti']}><App /></MemoryRouter>)
     expect(await screen.findByRole('heading', { name: /zona părinților/i })).toBeInTheDocument()
