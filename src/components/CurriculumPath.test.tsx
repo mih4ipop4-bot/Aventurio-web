@@ -101,6 +101,18 @@ describe('AVENTURIO progressive curriculum', () => {
     }
   })
 
+
+  it('provides a bilingual three-pair matching challenge in every one of the 32 levels', () => {
+    for (const track of curriculumTracks) {
+      for (const level of track.levels) {
+        const challenge = level.questions.find(question => question.kind === 'matching')
+        expect(challenge?.matchingPairsRo).toHaveLength(3)
+        expect(challenge?.matchingPairsEn).toHaveLength(3)
+        expect([...challenge!.matchingOrder!].sort()).toEqual([0, 1, 2])
+      }
+    }
+  })
+
   it('includes bilingual word-building challenges with complete letter sets in every age track', () => {
     for (const track of curriculumTracks) {
       const challenge = track.levels[0].questions.find(question => question.kind === 'word')
