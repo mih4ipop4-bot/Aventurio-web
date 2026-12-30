@@ -6,7 +6,8 @@
 - Pagina principală cu personajele David, Liana și Gabriel.
 - Lumea Aventurilor cu misiuni și obiective de explorare.
 - Joc de memorie cu perechi.
-- Activități educaționale: trasarea ghidată a literei L și numărare.
+- Activități educaționale: trasare ghidată pentru mai multe litere și cifre, numărare 1–10, vocabular română–engleză și logică.
+- Filtrare a lecțiilor pe grupe de vârstă: 3–4, 5–6, 7–10 și 11–12 ani.
 - Atelier creativ pentru desen și salvarea lucrării în format SVG.
 - Poveste interactivă cu alegeri.
 - Colțul credinței cu rugăciune scurtă și valori.
