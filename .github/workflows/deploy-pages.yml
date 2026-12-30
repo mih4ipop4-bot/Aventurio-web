@@ -1,7 +1,5 @@
 name: Deploy AVENTURIO to GitHub Pages
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +19,6 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Install dependencies
