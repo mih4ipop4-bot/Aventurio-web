@@ -85,7 +85,8 @@
 - [x] Stage 51 — recover screen-time state after tab suspension, page restoration and local-day rollover.
 - [x] Stage 52 — release screen-time leadership when a tab becomes inactive or closes, allowing immediate takeover.
 - [x] Stage 53 — expand the games library with a bilingual word-and-category detective challenge.
-- [ ] Stage 54 — expand interactive stories with science, nature and environmental responsibility themes.
+- [x] Stage 54 — expand interactive stories with science, nature and environmental responsibility themes.
+- [ ] Stage 55 — add locally saved, named creative projects with reopen and delete controls.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -551,4 +552,12 @@
 - Each story includes two choices with distinct consequences and a positive learning message.
 - Retains story switching, read-aloud support and per-child completion tracking through the shared story engine.
 - Extends automated coverage for the new stories and their learning outcomes.
+- PR #24 passed both CI checks and was squash-merged as 340a6c0f91e5dfd3d0ea1a45d22422a6bdaa5300. Main CI run #52828637323 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 55 work log — locally saved creative projects
+- Adds named drawing projects stored locally on the device, with a bounded collection of up to 30 projects.
+- Supports reopening and deleting saved drawings without sending artwork to a server.
+- Preserves SVG export, undo, clear, colour and brush controls.
+- Adds component-level coverage for saving, reopening and deleting a drawing project.
 - CI and merge verification pending; public deployment remains deferred.
