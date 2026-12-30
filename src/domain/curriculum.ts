@@ -1,4 +1,4 @@
-export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string; kind?: 'choice'|'true-false'|'sequence'|'matching'|'word'; sequenceAnswer?: number[]; matchingPairsRo?: [string,string][]; matchingPairsEn?: [string,string][]; matchingOrder?: number[]; wordLettersRo?: string[]; wordLettersEn?: string[]; wordAnswerRo?: string; wordAnswerEn?: string }
+export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string; kind?: 'choice'|'true-false'|'sequence'|'matching'|'word'|'numeric'; sequenceAnswer?: number[]; matchingPairsRo?: [string,string][]; matchingPairsEn?: [string,string][]; matchingOrder?: number[]; wordLettersRo?: string[]; wordLettersEn?: string[]; wordAnswerRo?: string; wordAnswerEn?: string; numericAnswer?: number }
 export type CurriculumLevel = { id: string; titleRo: string; titleEn: string; subjectRo: string; subjectEn: string; icon: string; questions: CurriculumQuestion[] }
 export type CurriculumTrack = { id: 'early'|'preschool'|'primary'|'older'; ageRo: string; ageEn: string; minAge: number; maxAge: number; levels: CurriculumLevel[] }
 const q=(promptRo:string,promptEn:string,optionsRo:string[],optionsEn:string[],answer:number,explanationRo:string,explanationEn:string,kind:CurriculumQuestion['kind']='choice',sequenceAnswer?:number[]):CurriculumQuestion=>({promptRo,promptEn,optionsRo,optionsEn,answer,explanationRo,explanationEn,kind,sequenceAnswer})
@@ -242,4 +242,27 @@ curriculumTracks[3].levels[0].questions.push(
   word('Așază literele pentru a forma forța care atrage corpurile spre Pământ.','Arrange the letters to name the force that attracts objects toward Earth.',
     ['T','A','G','R','I','V','A','Ț','I','E'],['Y','G','R','A','V','I','T'],'GRAVITAȚIE','GRAVITY',
     'Gravitația este atracția dintre corpurile care au masă.','Gravity is the attraction between objects that have mass.')
+)
+
+
+// Stage 27: practical numeric-response challenges with retryable validation.
+const numeric=(ro:string,en:string,answer:number,explRo:string,explEn:string):CurriculumQuestion=>({
+  promptRo:ro,promptEn:en,optionsRo:[String(answer)],optionsEn:[String(answer)],answer:0,
+  explanationRo:explRo,explanationEn:explEn,kind:'numeric',numericAnswer:answer
+})
+curriculumTracks[0].levels[0].questions.push(
+  numeric('Ai două mere și mai primești unul. Câte mere ai acum?','You have two apples and get one more. How many apples do you have now?',3,
+    'Două mere și încă unul fac trei mere: 2 + 1 = 3.','Two apples and one more make three: 2 + 1 = 3.')
+)
+curriculumTracks[1].levels[0].questions.push(
+  numeric('În coș sunt 5 mere și 4 pere. Câte fructe sunt în total?','There are 5 apples and 4 pears in a basket. How many fruits are there altogether?',9,
+    'Adunăm merele și perele: 5 + 4 = 9.','Add the apples and pears: 5 + 4 = 9.')
+)
+curriculumTracks[2].levels[0].questions.push(
+  numeric('Un pachet are 7 creioane. Câte creioane sunt în 8 pachete?','One pack has 7 pencils. How many pencils are in 8 packs?',56,
+    'Înmulțim 7 creioane cu 8 pachete: 7 × 8 = 56.','Multiply 7 pencils by 8 packs: 7 × 8 = 56.')
+)
+curriculumTracks[3].levels[0].questions.push(
+  numeric('Un ghiozdan costă 80 lei și are o reducere de 25%. Cât costă după reducere?','A backpack costs 80 lei and has a 25% discount. What is the price after the discount?',60,
+    '25% din 80 lei înseamnă 20 lei. Scădem reducerea: 80 − 20 = 60 lei.','25% of 80 lei is 20 lei. Subtract the discount: 80 − 20 = 60 lei.')
 )
