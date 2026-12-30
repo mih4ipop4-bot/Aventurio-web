@@ -328,6 +328,7 @@ test('restores a saved creative project after an offline PWA reload', async ({ p
     if (!('serviceWorker' in navigator)) throw new Error('Service workers are unavailable')
     await navigator.serviceWorker.ready
   })
+  await page.reload()
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
 
   const canvas = page.getByRole('img', { name: /planșă de desen/i })
