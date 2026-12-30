@@ -139,7 +139,7 @@ export function ScienceGeographyDiscovery({ ageGroup }: { ageGroup: AgeGroup }) 
     <div className="answer-options adaptive-options">
       {options.map((option, optionIndex) => <button key={option} type="button" disabled={answer !== null} className={answer === optionIndex ? (optionIndex === correctAnswer ? 'correct' : 'incorrect') : ''} onClick={() => choose(optionIndex)}>{option}</button>)}
     </div>
-    <p className="quiz-feedback" aria-live="polite">{finished ? (english ? `Completed: ${score} of ${questions.length} correct.` : `Ai terminat: ${score} din ${questions.length} răspunsuri corecte.`) : answer === null ? (english ? 'Choose an answer.' : 'Alege un răspuns.') : answer === question.answer ? (english ? 'Correct!' : 'Corect!') : (english ? 'Not quite. Continue with the next question.' : 'Nu chiar. Continuă cu următorul exercițiu.')}{answer !== null && <span className="adaptive-explanation">{explanation}</span>}</p>
+    <p className="quiz-feedback" aria-live="polite">{finished ? (english ? `Completed: ${score} of ${questions.length} correct.` : `Ai terminat: ${score} din ${questions.length} răspunsuri corecte.`) : answer === null ? (english ? 'Choose an answer.' : 'Alege un răspuns.') : answer === correctAnswer ? (english ? 'Correct!' : 'Corect!') : (english ? 'Not quite. Continue with the next question.' : 'Nu chiar. Continuă cu următorul exercițiu.')}{answer !== null && <span className="adaptive-explanation">{explanation}</span>}</p>
     <button type="button" className="learning-action" onClick={next}>{finished ? (english ? 'Try again' : 'Reia exercițiile') : (english ? 'Next question' : 'Următorul exercițiu')} →</button>
   </section>
 }
