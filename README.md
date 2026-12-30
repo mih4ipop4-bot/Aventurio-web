@@ -43,3 +43,6 @@ React, TypeScript, Vite, Tailwind CSS, React Router, Zustand, Dexie/IndexedDB, Z
 
 ## Documentație de dezvoltare
 Consultă [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) pentru etape, decizii și verificări.
+
+
+Recent learning expansion: arithmetic practice and short bilingual reading-comprehension passages with optional device narration are included in the learning hub.
