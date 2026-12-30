@@ -19,4 +19,11 @@ describe('games library',()=>{
   fireEvent.click(screen.getByRole('button',{name:'🔺'}))
   expect(screen.getByText(/corect/i)).toBeInTheDocument()
  })
+ it('opens the logic quiz and gives answer feedback',async()=>{
+  render(<MemoryRouter initialEntries={['/jocuri']}><App/></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('button',{name:/gândește și descoperă|think and discover/i}))
+  expect(screen.getByRole('heading',{name:/gândește și descoperă|think and discover/i})).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button',{name:'🔴'}))
+  expect(screen.getByText(/exact! ai observat foarte bine|exactly! great observation/i)).toBeInTheDocument()
+ })
 })
