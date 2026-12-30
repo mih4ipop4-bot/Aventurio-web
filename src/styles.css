@@ -408,3 +408,13 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .progress-item-copy strong{margin:0;color:#625773;font-size:11px;line-height:1.4}
 .progress-item-copy small{color:#a198a8;font-size:9px;line-height:1.4}
 .progress-list li>strong{flex:0 0 auto;margin-left:auto}
+
+.backup-panel{margin-top:20px}
+.backup-panel>p{color:#81778e;font-size:12px;line-height:1.7}
+.backup-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.backup-actions .learning-action{margin:0}
+.backup-file-label{display:grid;gap:7px;color:#625773;font-size:11px;font-weight:900}
+.backup-file-label input{max-width:100%;font-size:11px;color:#81778e}
+.backup-restore{margin-top:14px;padding:14px;border:1px solid #f0dfc7;border-radius:14px;background:#fffaf0}
+.backup-restore p,.backup-status{color:#6b6179;font-size:12px;line-height:1.6}
+.backup-status{margin:12px 0 0;color:#438253}
