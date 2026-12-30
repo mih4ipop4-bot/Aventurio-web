@@ -50,6 +50,15 @@ describe('daily screen-time guard',()=>{
   await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument())
   expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
  })
+ it('reconciles persisted usage when a suspended tab becomes visible again',async()=>{
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'})
+  render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={60_000}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
+  expect(screen.getByText('Child activities')).toBeInTheDocument()
+  localStorage.setItem(todayKey(),'1')
+  Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'})
+  document.dispatchEvent(new Event('visibilitychange'))
+  await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument())
+ })
  it('counts shared screen time only once when two tabs are open',async()=>{
   render(<MemoryRouter initialEntries={['/']}><><ScreenTimeGuard tickIntervalMs={20}><p>First tab</p></ScreenTimeGuard><ScreenTimeGuard tickIntervalMs={20}><p>Second tab</p></ScreenTimeGuard></></MemoryRouter>)
   await new Promise(resolve=>window.setTimeout(resolve,110))

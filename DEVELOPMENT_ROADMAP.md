@@ -81,7 +81,8 @@
 - [x] Stage 47 — harden daily screen-time enforcement and verify background, unlimited and live-setting-change behavior.
 - [x] Stage 48 — make the daily screen-time alert keyboard-accessible with initial focus, focus containment and Escape protection.
 - [x] Stage 49 — synchronize daily screen-time usage across open tabs and immediately enforce the limit in every tab.
-- [ ] Stage 50 — elect a single active tab to account for screen time, preventing duplicate counting across simultaneous tabs.
+- [x] Stage 50 — elect a single active tab to account for screen time, preventing duplicate counting across simultaneous tabs.
+- [ ] Stage 51 — recover screen-time state after tab suspension, page restoration and local-day rollover.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -517,4 +518,11 @@
 - Adds a short-lived local-storage leadership lease so only one visible child tab increments the shared daily usage counter.
 - Other open tabs continue receiving cross-tab usage updates and enforce the same daily limit without counting duplicate minutes.
 - Adds automated coverage with two simultaneous guard instances to verify the shared counter advances once rather than once per tab.
+- PR #20 passed both CI checks after correcting the two-tab timing assertion, was squash-merged as 89df72bce960e7db7367b45e4d33e5b99ab2c9a8, and main CI run #52825159846 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 51 work log — screen-time resume and day-boundary recovery
+- Reconciles the persisted daily usage counter when a suspended tab becomes visible or a page is restored from the browser back-forward cache.
+- Detects a local-day change before acquiring the leadership lease, so the active tab uses the correct day's lease and counter.
+- Adds automated coverage proving that a resumed tab immediately enforces usage already persisted during suspension.
 - CI and merge verification pending; public deployment remains deferred.
