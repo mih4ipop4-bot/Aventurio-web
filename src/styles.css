@@ -317,3 +317,14 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .curriculum-sequence .selected span{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:50%;background:#8066a8;color:white;font-size:11px}
 .curriculum-sequence-progress{margin:8px 0;color:#9a91a1;font-size:11px;font-weight:800}
 .curriculum-true-false button{min-width:110px}
+
+/* Interactive matching activity */
+.curriculum-matching{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.curriculum-match-column{display:grid;align-content:start;gap:8px;min-width:0}
+.curriculum-match-column>span{color:#a18cae;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.curriculum-match-column button{min-height:44px;padding:10px 12px;border:1px solid #e8dfef;border-radius:12px;background:#fff;color:#5d536b;font-size:12px;font-weight:800;text-align:center}
+.curriculum-match-column button.selected{border-color:#9c80c5;background:#f3edff;color:#604b82}
+.curriculum-match-column button.matched{border-color:#cfe4cc;background:#eff8ed;color:#54764d}
+.curriculum-match-column button:disabled{opacity:1}
+.curriculum-match-error{margin:8px 0;color:#b76a59;font-size:12px;font-weight:800}
+@media(max-width:520px){.curriculum-matching{gap:8px}.curriculum-match-column button{padding:9px 7px;font-size:11px}}
