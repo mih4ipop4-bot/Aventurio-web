@@ -85,14 +85,18 @@ export function ScienceGeographyDiscovery({ ageGroup }: { ageGroup: AgeGroup }) 
   const questions = track[subject]
   const question = questions[index]
   const english = i18n.language.startsWith('en')
-  const options = english ? question.optionsEn : question.optionsRo
+  const sourceOptions = english ? question.optionsEn : question.optionsRo
+  // Rotate each question's choices so the correct answer is not always in the same position.
+  const optionOffset = Number(question.id.slice(-1)) % sourceOptions.length
+  const options = sourceOptions.map((_, optionIndex) => sourceOptions[(optionIndex + optionOffset) % sourceOptions.length])
+  const correctAnswer = (question.answer - optionOffset + sourceOptions.length) % sourceOptions.length
   const prompt = english ? question.promptEn : question.promptRo
   const explanation = english ? question.explanationEn : question.explanationRo
 
   function choose(value: number) {
     if (answer !== null || finished) return
     setAnswer(value)
-    const correct = value === question.answer
+    const correct = value === correctAnswer
     playUiSound(soundEnabled, correct ? 'success' : 'tap')
     const nextScore = score + (correct ? 1 : 0)
     if (correct) setScore(nextScore)
@@ -133,7 +137,7 @@ export function ScienceGeographyDiscovery({ ageGroup }: { ageGroup: AgeGroup }) 
     <p className="adaptive-progress">{english ? 'Question' : 'Exercițiul'} {index + 1} / {questions.length} · {english ? 'Score' : 'Scor'}: {score}</p>
     <h3 className="adaptive-prompt">{prompt}</h3>
     <div className="answer-options adaptive-options">
-      {options.map((option, optionIndex) => <button key={option} type="button" disabled={answer !== null} className={answer === optionIndex ? (optionIndex === question.answer ? 'correct' : 'incorrect') : ''} onClick={() => choose(optionIndex)}>{option}</button>)}
+      {options.map((option, optionIndex) => <button key={option} type="button" disabled={answer !== null} className={answer === optionIndex ? (optionIndex === correctAnswer ? 'correct' : 'incorrect') : ''} onClick={() => choose(optionIndex)}>{option}</button>)}
     </div>
     <p className="quiz-feedback" aria-live="polite">{finished ? (english ? `Completed: ${score} of ${questions.length} correct.` : `Ai terminat: ${score} din ${questions.length} răspunsuri corecte.`) : answer === null ? (english ? 'Choose an answer.' : 'Alege un răspuns.') : answer === question.answer ? (english ? 'Correct!' : 'Corect!') : (english ? 'Not quite. Continue with the next question.' : 'Nu chiar. Continuă cu următorul exercițiu.')}{answer !== null && <span className="adaptive-explanation">{explanation}</span>}</p>
     <button type="button" className="learning-action" onClick={next}>{finished ? (english ? 'Try again' : 'Reia exercițiile') : (english ? 'Next question' : 'Următorul exercițiu')} →</button>
