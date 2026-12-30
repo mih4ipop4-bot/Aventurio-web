@@ -230,7 +230,7 @@ curriculumTracks[0].levels[0].questions.push(
 )
 curriculumTracks[1].levels[0].questions.push(
   word('Așază literele pentru a forma un loc în care locuim.','Arrange the letters to spell a place where we live.',
-    ['A','C','S','Ă'],['E','H','O','M','U'],'CASĂ','HOUSE',
+    ['A','C','S','Ă'],['E','H','O','S','U'],'CASĂ','HOUSE',
     'CASĂ este locul în care locuim.','A HOUSE is a place where we live.')
 )
 curriculumTracks[2].levels[0].questions.push(
@@ -240,6 +240,6 @@ curriculumTracks[2].levels[0].questions.push(
 )
 curriculumTracks[3].levels[0].questions.push(
   word('Așază literele pentru a forma forța care atrage corpurile spre Pământ.','Arrange the letters to name the force that attracts objects toward Earth.',
-    ['T','A','G','R','I','V','A','T','E'],['Y','G','R','A','V','I','T','Y'],'GRAVITATE','GRAVITY',
+    ['T','A','G','R','I','V','A','T','E'],['Y','G','R','A','V','I','T'],'GRAVITATE','GRAVITY',
     'Gravitația este atracția dintre corpurile care au masă.','Gravity is the attraction between objects that have mass.')
 )
