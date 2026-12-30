@@ -243,3 +243,7 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .setting-row input{width:20px;height:20px;accent-color:#e58b68}
 .parent-security-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
 [data-reduced-motion="true"] *,[data-reduced-motion="true"] *::before,[data-reduced-motion="true"] *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+.game-selector{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 20px}
+.game-selector button{border:1px solid #eee8e2;border-radius:14px;padding:11px 16px;background:#fff;color:#81778e;font-size:12px;font-weight:900}
+.game-selector button.selected{border-color:#eaa17f;background:#fff0e6;color:#c77d5e}
