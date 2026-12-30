@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { profileRepository } from '../data/profileRepository'
+import { settingsRepository } from '../data/settingsRepository'
+import { createParentPin, verifyParentPin } from '../domain/parentPin'
 import { progressRepository } from '../data/progressRepository'
-import type { ActivityProgress, ChildProfile } from '../domain/models'
+import type { ActivityProgress, AppSettings, ChildProfile } from '../domain/models'
 import { useAppStore } from '../state/useAppStore'
 
 const avatars = ['🦊', '🐼', '🐻', '🐰', '🦁', '🐸', '🦄', '🐨']
@@ -14,6 +16,12 @@ export function ParentDashboard() {
   const [avatar, setAvatar] = useState(avatars[0])
   const [error, setError] = useState('')
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null)
+  const [appSettings, setAppSettings] = useState<AppSettings>({ language: 'ro', soundEnabled: true, reducedMotion: false })
+  const [settingsReady, setSettingsReady] = useState(false)
+  const [unlocked, setUnlocked] = useState(false)
+  const [pin, setPin] = useState('')
+  const [confirmPin, setConfirmPin] = useState('')
+  const [pinError, setPinError] = useState('')
   const mounted = useRef(true)
   const activeProfileId = useAppStore((state) => state.activeProfileId)
   const setActiveProfile = useAppStore((state) => state.setActiveProfile)
@@ -39,6 +47,37 @@ export function ParentDashboard() {
       if (mounted.current) setProgress(items)
     })
   }, [activeProfileId, profiles.length])
+
+
+  async function submitParentPin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setPinError('')
+    try {
+      if (appSettings.parentPinHash && appSettings.parentPinSalt) {
+        const valid = await verifyParentPin(pin, appSettings.parentPinSalt, appSettings.parentPinHash)
+        if (!valid) { setPinError('PIN incorect. Încearcă din nou.'); setPin(''); return }
+        setUnlocked(true)
+        setPin('')
+        return
+      }
+      if (pin !== confirmPin) { setPinError('Cele două coduri PIN nu coincid.'); return }
+      const credentials = await createParentPin(pin)
+      const next = { ...appSettings, ...credentials }
+      await settingsRepository.save(next)
+      setAppSettings(next)
+      setUnlocked(true)
+      setPin('')
+      setConfirmPin('')
+    } catch {
+      setPinError('Nu am putut configura PIN-ul. Folosește 4–8 cifre și încearcă din nou.')
+    }
+  }
+
+  async function updateSetting<K extends keyof AppSettings>(key: K, value: AppSettings[K]) {
+    const next = { ...appSettings, [key]: value }
+    setAppSettings(next)
+    await settingsRepository.save(next)
+  }
 
   async function addProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -79,6 +118,10 @@ export function ParentDashboard() {
     if (activeProfileId === profile.id) setActiveProfile(null)
     await refreshProfiles()
   }
+
+  if (!settingsReady) return <main className="app-shell parent-dashboard"><p role="status">Se încarcă setările familiei…</p></main>
+
+  if (!unlocked) return <main className="app-shell parent-dashboard"><section className="parent-gate"><div className="faith-icon">🔐</div><span className="eyebrow">SPAȚIUL FAMILIEI</span><h1>{appSettings.parentPinHash ? 'Acces pentru părinți' : 'Configurează accesul părinților'}</h1><p>{appSettings.parentPinHash ? 'Introdu PIN-ul pentru a deschide zona părinților.' : 'Alege un PIN de 4–8 cifre pentru a împiedica accesul accidental al copiilor la setări.'}</p><form className="pin-form" onSubmit={(event) => void submitParentPin(event)}><label htmlFor="parent-pin">PIN</label><input id="parent-pin" type="password" inputMode="numeric" pattern="[0-9]{4,8}" minLength={4} maxLength={8} autoComplete="off" value={pin} onChange={(event) => setPin(event.target.value.replace(/\\D/g, '').slice(0,8))} required />{!appSettings.parentPinHash && <><label htmlFor="parent-pin-confirm">Confirmă PIN-ul</label><input id="parent-pin-confirm" type="password" inputMode="numeric" pattern="[0-9]{4,8}" minLength={4} maxLength={8} autoComplete="off" value={confirmPin} onChange={(event) => setConfirmPin(event.target.value.replace(/\\D/g, '').slice(0,8))} required /></>}{pinError && <p className="form-error" role="alert">{pinError}</p>}<button type="submit" className="learning-action">{appSettings.parentPinHash ? 'Deblochează zona părinților' : 'Salvează PIN-ul'}</button></form><p className="privacy-note">PIN-ul este derivat cu PBKDF2 și păstrat local. Acesta este un control împotriva accesului accidental, nu o protecție a datelor împotriva accesului tehnic la dispozitiv.</p></section></main>
 
   return <main className="app-shell parent-dashboard">
     <div className="parent-intro"><span className="eyebrow">SPAȚIUL FAMILIEI</span><h1>Zona părinților</h1><p>Profilurile și progresul sunt păstrate local pe acest dispozitiv.</p></div>
