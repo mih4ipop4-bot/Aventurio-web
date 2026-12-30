@@ -62,6 +62,8 @@ function AppLayout() {
   const language = useAppStore((state) => state.language)
   const setLanguage = useAppStore((state) => state.setLanguage)
   useEffect(() => { void i18n.changeLanguage(language) }, [i18n, language])
+  useEffect(() => { void settingsRepository.get().then(settings => { document.documentElement.dataset.reducedMotion = String(settings.reducedMotion) }) }, [])
+  useEffect(() => { void i18n.changeLanguage(language) }, [i18n, language])
   const changeLanguage = (next: 'ro' | 'en') => {
     setLanguage(next)
     void i18n.changeLanguage(next)
