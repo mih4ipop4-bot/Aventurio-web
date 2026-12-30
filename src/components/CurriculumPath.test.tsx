@@ -15,7 +15,7 @@ describe('AVENTURIO progressive curriculum', () => {
   it('provides four age tracks with four multi-question levels each', () => {
     expect(curriculumTracks.map(track => track.id)).toEqual(['early', 'preschool', 'primary', 'older'])
     for (const track of curriculumTracks) {
-      expect(track.levels).toHaveLength(4)
+      expect(track.levels).toHaveLength(8)
       for (const level of track.levels) {
         expect(level.questions.length).toBeGreaterThanOrEqual(3)
         for (const question of level.questions) {
@@ -25,6 +25,12 @@ describe('AVENTURIO progressive curriculum', () => {
         }
       }
     }
+  })
+
+  it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(104)
+    for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
   it('includes true/false and ordered-step challenges in every age track', () => {
