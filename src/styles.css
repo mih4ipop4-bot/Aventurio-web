@@ -403,3 +403,8 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .adventure-feedback{margin:11px 0 0;color:#b27648;font-size:12px;line-height:1.6}
 .adventure-feedback.correct{color:#438253}
 @media(max-width:620px){.adventure-mission-open{gap:9px;padding:13px}.adventure-challenge{padding:0 13px 15px}.adventure-mission-open .mission-copy>span{font-size:10px}}
+
+.progress-item-copy{display:grid;gap:3px;min-width:0;flex:1}
+.progress-item-copy strong{margin:0;color:#625773;font-size:11px;line-height:1.4}
+.progress-item-copy small{color:#a198a8;font-size:9px;line-height:1.4}
+.progress-list li>strong{flex:0 0 auto;margin-left:auto}

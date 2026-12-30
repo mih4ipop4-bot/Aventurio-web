@@ -1,0 +1,35 @@
+export type ProgressLanguage='ro'|'en'
+export type ActivityPresentation={title:string;category:string}
+const fixedLabels:Record<string,{ro:ActivityPresentation;en:ActivityPresentation}>={
+'memory-match':{ro:{title:'Joc de memorie',category:'Jocuri'},en:{title:'Memory game',category:'Games'}},
+'pattern-sequence':{ro:{title:'Recunoașterea tiparelor',category:'Jocuri'},en:{title:'Pattern recognition',category:'Games'}},
+'logic-quiz-basic':{ro:{title:'Provocare de logică',category:'Jocuri'},en:{title:'Logic challenge',category:'Games'}},
+'reading-comprehension-basic':{ro:{title:'Înțelegerea textului',category:'Învățare'},en:{title:'Reading comprehension',category:'Learning'}},
+'math-add-subtract-basic':{ro:{title:'Adunare și scădere',category:'Învățare'},en:{title:'Addition and subtraction',category:'Learning'}},
+'story-glowing-seed':{ro:{title:'Misterul seminței strălucitoare',category:'Povești'},en:{title:'The glowing seed mystery',category:'Stories'}}
+}
+export function getActivityPresentation(activityId:string,language:string):ActivityPresentation{
+ const lang:ProgressLanguage=language.startsWith('en')?'en':'ro'
+ const fixed=fixedLabels[activityId]
+ if(fixed)return fixed[lang]
+ if(activityId.startsWith('adventure-mission-'))return lang==='ro'?{title:'Misiune de explorare',category:'Aventuri'}:{title:'Exploration mission',category:'Adventures'}
+ if(activityId.startsWith('adventure-'))return lang==='ro'?{title:'Misiune de aventură',category:'Aventuri'}:{title:'Adventure mission',category:'Adventures'}
+ if(activityId.startsWith('story-adventure-'))return lang==='ro'?{title:'Poveste cu alegeri',category:'Povești'}:{title:'Choose-your-path story',category:'Stories'}
+ if(activityId.startsWith('story-'))return lang==='ro'?{title:'Poveste interactivă',category:'Povești'}:{title:'Interactive story',category:'Stories'}
+ if(activityId.startsWith('creative-'))return lang==='ro'?{title:'Misiune creativă',category:'Atelier creativ'}:{title:'Creative mission',category:'Creative studio'}
+ if(activityId.startsWith('curriculum-'))return lang==='ro'?{title:'Nivel de învățare',category:'Învățare'}:{title:'Learning level',category:'Learning'}
+ if(activityId.startsWith('discovery-'))return lang==='ro'?{title:activityId.endsWith('science')?'Descoperire: știință':'Descoperire: geografie',category:'Învățare'}:{title:activityId.endsWith('science')?'Discovery: science':'Discovery: geography',category:'Learning'}
+ if(activityId.startsWith('practice-'))return lang==='ro'?{title:activityId.endsWith('math')?'Exercițiu de matematică':'Exercițiu de citire',category:'Învățare'}:{title:activityId.endsWith('math')?'Mathematics practice':'Reading practice',category:'Learning'}
+ return lang==='ro'?{title:'Activitate încheiată',category:'Altele'}:{title:'Completed activity',category:'Other'}
+}
+export function starsForScore(score:number):number{
+ if(score>=90)return 3
+ if(score>=70)return 2
+ if(score>0)return 1
+ return 0
+}
+export function formatActivityDate(value:string,language:string):string{
+ const date=new Date(value)
+ if(Number.isNaN(date.getTime()))return ''
+ return new Intl.DateTimeFormat(language.startsWith('en')?'en-US':'ro-RO',{day:'numeric',month:'short'}).format(date)
+}
