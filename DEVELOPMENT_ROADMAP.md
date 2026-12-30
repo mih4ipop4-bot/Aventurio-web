@@ -46,6 +46,14 @@
 - [ ] Stage 12 — expanded games library and configurable offline sound feedback (CI verification pending).
 - [ ] Stage 13 — persistent adventure/story progress per child profile (CI verification pending).
 - [ ] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks (CI verification pending).
+- [ ] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9 (CI verification pending).
+
+## Stage 15 work log
+- Expanded guided writing from a small starter set to all 31 Romanian letters, including all five diacritic letters, and digits 0–9.
+- Added multi-stroke tracing so diacritics and complex letters require separate, ordered strokes rather than a single arbitrary swipe.
+- Added age-group availability: simpler letters and numbers for early learners, full alphabet for primary and older learners.
+- Added tests for alphabet completeness, digit coverage and multi-stroke diacritic structure.
+- CI verification is pending.
 
 ## Stage 9 work log
 - Expanded the learning hub with age-group filters for 3–4, 5–6, 7–10 and 11–12 years.
@@ -163,7 +171,7 @@
 - Letter tracing must validate path progress; arbitrary swipes must not complete an exercise.
 
 ## Follow-up work before broad public launch
-- Complete the full Romanian alphabet and broaden advanced reading, vocabulary and mathematics content beyond the current starter library.
+- Broaden advanced reading, vocabulary and mathematics content beyond the current starter library.
 - Add more story branches, games, creative prompts and faith content.
 - Verify daily screen-time behavior, parent PIN setup/recovery and local profile persistence on real devices.
 - Validate PWA installation, offline reload and IndexedDB persistence on real Android and desktop devices.
