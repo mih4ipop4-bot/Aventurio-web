@@ -281,3 +281,13 @@
 
 ## Stage 27 verification
 - GitHub Actions run `52772675893` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
+
+
+## Stage 28 work log
+- Extended practical arithmetic and reasoning to every one of the 32 curriculum levels, adding 28 age-appropriate numeric-response challenges.
+- Early learners practise counting, simple addition, patterns and everyday quantities.
+- Preschool learners practise syllables, addition, subtraction, time and basic science.
+- Primary learners practise fractions, multiplication, measurement, map scale and everyday calculations.
+- Older learners practise proportions, percentages, average speed, number patterns and binary conversion.
+- Added automated coverage requiring at least one numeric problem in every level and updated the total challenge count to 144.
+- CI verification is pending.
