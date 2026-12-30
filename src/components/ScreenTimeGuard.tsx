@@ -12,6 +12,7 @@ export function ScreenTimeGuard({children,tickIntervalMs=60_000}:{children:React
   let day=localDayKey(),cancelled=false
   const key=()=>`aventurio-screen-time-${day}`
   const leaseKey=()=>`${key()}-leader`
+  const reconcileUsage=()=>{const currentDay=localDayKey();if(currentDay!==day)day=currentDay;setMinutes(Number(localStorage.getItem(key())??0))}
   const leaseDuration=Math.max(tickIntervalMs*2,1000)
   const load=async()=>{const settings=await settingsRepository.get();if(!cancelled)setLimit(settings.dailyLimitMinutes)}
   setMinutes(Number(localStorage.getItem(key())??0))
@@ -19,22 +20,25 @@ export function ScreenTimeGuard({children,tickIntervalMs=60_000}:{children:React
   const refresh=()=>void load()
   const syncUsage=(event:StorageEvent)=>{
    if(event.key===key())setMinutes(Number(event.newValue??0))
-   else if(event.key===null)setMinutes(0)
+   else if(event.key===null)reconcileUsage()
   }
+  const resume=()=>{if(document.visibilityState!=='hidden')reconcileUsage()}
+  window.addEventListener('pageshow',resume)
+  document.addEventListener('visibilitychange',resume)
   window.addEventListener('aventurio-settings-changed',refresh)
   window.addEventListener('storage',syncUsage)
   const interval=window.setInterval(()=>{
    if(isParentArea||document.visibilityState==='hidden')return
+   const currentDay=localDayKey()
+   if(currentDay!==day){day=currentDay;setMinutes(Number(localStorage.getItem(key())??0))}
    const now=Date.now()
    let lease:{owner:string;expiresAt:number}|null=null
    try{lease=JSON.parse(localStorage.getItem(leaseKey())??'null')}catch{lease=null}
    if(lease&&lease.owner!==tabId.current&&lease.expiresAt>now)return
    localStorage.setItem(leaseKey(),JSON.stringify({owner:tabId.current,expiresAt:now+leaseDuration}))
-   const currentDay=localDayKey()
-   if(currentDay!==day){day=currentDay;setMinutes(0);localStorage.setItem(key(),'0')}
    setMinutes(current=>{const next=current+1;localStorage.setItem(key(),String(next));return next})
   },tickIntervalMs)
-  return()=>{cancelled=true;window.clearInterval(interval);window.removeEventListener('aventurio-settings-changed',refresh);window.removeEventListener('storage',syncUsage)}
+  return()=>{cancelled=true;window.clearInterval(interval);window.removeEventListener('aventurio-settings-changed',refresh);window.removeEventListener('storage',syncUsage);window.removeEventListener('pageshow',resume);document.removeEventListener('visibilitychange',resume)}
  },[isParentArea])
  useEffect(()=>{if(isBlocked)parentLinkRef.current?.focus()},[isBlocked])
  if(isBlocked)return <main className="screen-time-block"><section role="alertdialog" aria-modal="true" aria-labelledby="screen-time-title" aria-describedby="screen-time-description" onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();return}if(event.key==='Tab'){event.preventDefault();parentLinkRef.current?.focus()}}}><div className="faith-icon">🌙</div><span className="eyebrow">AVENTURIO</span><h1 id="screen-time-title">{t('screenTime.title')}</h1><p id="screen-time-description">{t('screenTime.description',{minutes:limit})}</p><Link ref={parentLinkRef} className="start-button" to="/parinti">{t('screenTime.parentLink')} →</Link></section></main>
