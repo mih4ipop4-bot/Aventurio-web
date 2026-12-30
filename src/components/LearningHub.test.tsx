@@ -17,10 +17,9 @@ describe('learning hub',()=>{
  })
  it('shows all four age-specific curriculum paths when all ages are selected',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
-  expect(await screen.findByText(/3–4 ani/)).toBeInTheDocument()
-  expect(screen.getByText(/5–6 ani/)).toBeInTheDocument()
-  expect(screen.getByText(/7–10 ani/)).toBeInTheDocument()
-  expect(screen.getByText(/11–12 ani/)).toBeInTheDocument()
+  for (const age of [/3–4 ani/, /5–6 ani/, /7–10 ani/, /11–12 ani/]) {
+   expect(screen.getAllByText(age).some(element=>element.classList.contains('eyebrow'))).toBe(true)
+  }
  })
  it('filters tracing content by the selected age group',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
