@@ -318,3 +318,12 @@
 - Topics include shapes, counting, habitats, letter cases, emotions, routines, syllables, punctuation, arithmetic, states of matter, geography, fractions, organs, scientific reasoning, online safety, physics and source checking.
 - Added automated coverage for all 32 levels, both languages, complete pair data and valid shuffled order. Total curriculum records: 201.
 - CI verification is pending.
+
+
+## Stage 30 work log
+- Added Playwright with a Chromium browser project and a production-preview web server configured for the GitHub Pages base path.
+- Added browser-level coverage for completing a full early-age mission across choice, true/false, ordered steps, matching, word building and numeric response.
+- Added an English-language navigation smoke test.
+- Added a PWA service-worker test that reloads the app after installation while offline and verifies the cached home shell remains available.
+- Added Playwright browser installation and E2E execution to GitHub Actions after the production build and PWA checks.
+- CI verification is pending.
