@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('completes a full age-adapted learning mission', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('link', { name: /Învățare/i }).click()
 
   const curriculum = page.locator('.curriculum-path').first()
@@ -46,7 +46,7 @@ test('completes a full age-adapted learning mission', async ({ page }) => {
 })
 
 test('switches the learning path to English', async ({ page }) => {
-  await page.goto('/invatare')
+  await page.goto('invatare')
   await page.getByRole('button', { name: 'EN' }).click()
   const curriculum = page.locator('.curriculum-path').first()
   await expect(curriculum.getByRole('heading', { name: 'Missions and levels' })).toBeVisible()
@@ -55,7 +55,7 @@ test('switches the learning path to English', async ({ page }) => {
 })
 
 test('keeps the application shell available after the PWA is installed and the browser goes offline', async ({ page, context }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.evaluate(async () => {
     if (!('serviceWorker' in navigator)) throw new Error('Service workers are unavailable')
     await navigator.serviceWorker.ready
