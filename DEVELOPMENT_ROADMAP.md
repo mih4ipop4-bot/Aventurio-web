@@ -63,7 +63,7 @@
 - [x] Stage 29 — add age-adapted ordered-process challenges throughout the remaining levels to deepen sequencing and procedural reasoning.
 - [x] Stage 30 — add interactive pair-matching challenges across the remaining levels, completing matching coverage in all 32 levels.
 - [x] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
-- [ ] Stage 32 — verify curriculum layout and interaction at phone and tablet viewport sizes.
+- [x] Stage 32 — verify curriculum layout and interaction at phone and tablet viewport sizes.
 
 
 ## Stage 22 work log
@@ -337,4 +337,7 @@
 ## Stage 32 work log
 - Added Playwright coverage at a 390×844 phone viewport and a 768×1024 tablet viewport.
 - The test verifies the curriculum heading and start action remain visible and checks that the document does not overflow horizontally.
-- CI verification is pending.
+- GitHub Actions run `52776239164` passed dependency audits, TypeScript, unit tests, production build, PWA verification, Chromium installation and all Playwright tests.
+
+## Stage 32 verification
+- GitHub Actions run `52776239164` passed all CI and browser-level checks, including the phone and tablet viewport tests.
