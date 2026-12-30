@@ -51,7 +51,7 @@ describe('AVENTURIO progressive curriculum', () => {
 
   it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
     expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
-    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(144)
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(172)
     for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.kind === 'word' || question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
@@ -61,6 +61,18 @@ describe('AVENTURIO progressive curriculum', () => {
       const sequence = track.levels[0].questions.find(question => question.kind === 'sequence')
       expect(sequence?.sequenceAnswer).toHaveLength(3)
       expect([...sequence!.sequenceAnswer!].sort()).toEqual([0, 1, 2])
+    }
+  })
+
+
+  it('provides a complete ordered-process challenge in every one of the 32 levels', () => {
+    for (const track of curriculumTracks) {
+      for (const level of track.levels) {
+        const challenge = level.questions.find(question => question.kind === 'sequence')
+        expect(challenge?.sequenceAnswer?.length).toBeGreaterThanOrEqual(3)
+        expect(challenge?.sequenceAnswer).toHaveLength(challenge?.optionsRo.length)
+        expect([...challenge!.sequenceAnswer!].sort()).toEqual(challenge!.optionsRo.map((_,index)=>index))
+      }
     }
   })
 
