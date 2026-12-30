@@ -71,6 +71,7 @@ export function CurriculumPath({ ageGroup }: Props) {
     if (questionIndex < activeLevel.questions.length - 1) {
       setQuestionIndex(value => value + 1)
       setSelectedAnswer(null)
+      setSelectedSequence([])
       return
     }
     const finalScore = Math.round((correctCount / activeLevel.questions.length) * 100)
