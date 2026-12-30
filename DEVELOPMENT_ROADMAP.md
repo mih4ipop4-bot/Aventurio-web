@@ -51,11 +51,7 @@
 - [ ] Stage 17 — optional device voice narration and parent voice preference (CI verification pending).
 - [ ] Stage 18 — arithmetic and reading comprehension expansion (CI verification pending).
 
-## Stage 18 work log
-- Added six guided addition/subtraction questions with per-profile completion scores.
-- Added three short reading-comprehension passages in Romanian and English, with multiple-choice questions and optional device narration.
-- Integrated both activities into the learning hub and added automated interaction tests.
-- CI verification pending.
+- GitHub Actions PR run #285 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 17 work log
 - Added optional read-aloud controls to stories, the faith-corner prayer and vocabulary cards.
