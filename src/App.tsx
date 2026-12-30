@@ -18,24 +18,25 @@ const DrawingStudio = lazy(() => import('./components/DrawingStudio').then((modu
 const InteractiveStory = lazy(() => import('./components/InteractiveStory').then((module) => ({ default: module.InteractiveStory })))
 const FaithCorner = lazy(() => import('./components/FaithCorner').then((module) => ({ default: module.FaithCorner })))
 
-const worlds = [
-  { path: '/aventuri', icon: '🌈', title: 'Lumea Aventurilor', detail: 'Explorează tărâmuri noi', tone: 'peach' },
-  { path: '/jocuri', icon: '🧩', title: 'Jocuri istețe', detail: 'Logică, memorie și provocări', tone: 'blue' },
-  { path: '/invatare', icon: '📚', title: 'Învățare', detail: 'Litere, numere și descoperiri', tone: 'green' },
-  { path: '/atelier', icon: '🎨', title: 'Atelier creativ', detail: 'Desenează și creează', tone: 'pink' },
-  { path: '/povesti', icon: '✨', title: 'Povești', detail: 'Povești de explorat împreună', tone: 'lavender' },
-  { path: '/credinta', icon: '🌟', title: 'Colțul credinței', detail: 'Valori și povești pentru cei mici', tone: 'gold' }
-]
-
 function HomePage() {
+  const { t } = useTranslation()
+  const worlds = [
+    { path: '/aventuri', icon: '🌈', titleKey: 'world.adventureTitle', detailKey: 'world.adventureDetail', tone: 'peach' },
+    { path: '/jocuri', icon: '🧩', titleKey: 'world.gamesTitle', detailKey: 'world.gamesDetail', tone: 'blue' },
+    { path: '/invatare', icon: '📚', titleKey: 'world.learningTitle', detailKey: 'world.learningDetail', tone: 'green' },
+    { path: '/atelier', icon: '🎨', titleKey: 'world.creativeTitle', detailKey: 'world.creativeDetail', tone: 'pink' },
+    { path: '/povesti', icon: '✨', titleKey: 'world.storiesTitle', detailKey: 'world.storiesDetail', tone: 'lavender' },
+    { path: '/credinta', icon: '🌟', titleKey: 'world.faithTitle', detailKey: 'world.faithDetail', tone: 'gold' }
+  ]
+  return <main className="app-shell">
   return <main className="app-shell">
     <section className="hero">
       <div className="hero-copy">
-        <span className="eyebrow"><span className="sparkle">✦</span> JOACĂ. ÎNVAȚĂ. DESCOPERĂ.</span>
-        <h1>Fiecare zi ascunde<br /><span>o nouă aventură!</span></h1>
-        <p>Intră într-o lume plină de culoare, jocuri istețe și povești minunate alături de David, Liana și Gabriel.</p>
-        <a className="start-button" href="#aventuri">Hai să explorăm <span aria-hidden="true">→</span></a>
-        <div className="hero-footnote"><span>♡</span> Un spațiu sigur pentru micii exploratori</div>
+        <span className="eyebrow"><span className="sparkle">✦</span> {t('homePage.eyebrow')}</span>
+        <h1>{t('homePage.title')}</h1>
+        <p>{t('homePage.description')}</p>
+        <a className="start-button" href="#aventuri">{t('homePage.start')} <span aria-hidden="true">→</span></a>
+        <div className="hero-footnote"><span>♡</span> {t('homePage.footnote')}</div>
       </div>
       <div className="hero-art" aria-label="Ilustrație decorativă cu o lume magică">
         <div className="sun-orb">☀</div><div className="cloud cloud-one" /><div className="cloud cloud-two" />
@@ -46,12 +47,12 @@ function HomePage() {
       </div>
     </section>
     <section className="world-section" id="aventuri" aria-labelledby="world-heading">
-      <SectionHeading eyebrow="ALEGEM O AVENTURĂ" title="Unde mergem astăzi?" id="world-heading" />
+      <SectionHeading eyebrow="homePage.worldEyebrow" title="homePage.worldTitle" id="world-heading" />
       <div className="world-grid">{worlds.map((world) => <WorldCard world={world} key={world.path} />)}</div>
     </section>
     <section className="characters-section" aria-labelledby="characters-heading">
-      <SectionHeading eyebrow="PRIETENII NOȘTRI" title="Cunoaște echipa Aventurio" id="characters-heading" />
-      <p className="characters-intro">Trei prieteni te invită să înveți, să creezi și să descoperi în fiecare zi.</p>
+      <SectionHeading eyebrow="homePage.friendsEyebrow" title="homePage.friendsTitle" id="characters-heading" />
+      <p className="characters-intro">{t('homePage.friendsIntro')}</p>
       <div className="characters-grid">{characters.map((character) => <CharacterCard character={character} key={character.id} />)}</div>
     </section>
   </main>
@@ -66,7 +67,7 @@ function AppLayout() {
     void i18n.changeLanguage(next)
   }
   return <div className="site-frame">
-    <a className="skip-link" href="#main-content">Sari la conținut</a>
+    <a className="skip-link" href="#main-content" >{t('homePage.skip')}</a>
     <header className="topbar app-shell">
       <Link className="brand" to="/" aria-label="Aventurio – Acasă"><span className="brand-mark">✦</span><span>aventurio</span></Link>
       <span className="topbar-note">{t('tagline')}</span>
@@ -94,7 +95,7 @@ function AppLayout() {
     </Routes>
     </Suspense>
     </div>
-    <footer className="footer app-shell"><span>Făcut cu grijă pentru curiozitatea celor mici</span><span>AVENTURIO <span aria-hidden="true">✦</span></span></footer>
+    <footer className="footer app-shell"><span>{t('homePage.footnote')}</span><span>AVENTURIO <span aria-hidden="true">✦</span></span></footer>
   </div>
 }
 
