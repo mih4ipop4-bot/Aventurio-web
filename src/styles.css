@@ -167,3 +167,46 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .offline-indicator{padding:7px 10px;border-radius:12px;background:#fff2df;color:#9a672b;font-size:10px;font-weight:900;white-space:nowrap}
 .route-loading{min-height:45vh;display:grid;place-items:center;color:#8f849b;font-size:14px;font-weight:800}
 @media(max-width:760px){.offline-indicator{font-size:9px;padding:6px 7px}.header-actions{flex-wrap:wrap;justify-content:flex-end}}
+
+
+.module-intro{text-align:center;padding:18px 0 28px}
+.module-intro h1{margin:10px auto;max-width:760px;font-size:clamp(30px,5vw,45px)}
+.module-intro>p{margin:0 auto;max-width:600px;color:#92899b;font-size:13px;line-height:1.75}
+.adventure-page,.drawing-page,.story-page,.faith-page{padding-top:32px;padding-bottom:58px}
+.mission-progress{max-width:760px;margin:0 auto 17px;padding:15px 18px;border:1px solid #eee8e2;border-radius:16px;background:#fff;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.mission-progress strong{color:#e58b68;font-size:18px}.mission-progress span{color:#92899b;font-size:11px}
+.mission-progress>div{grid-column:1/-1;height:8px;overflow:hidden;border-radius:8px;background:#f0edf3}
+.mission-progress i{display:block;height:100%;border-radius:8px;background:#82c69a;transition:width .2s ease}
+.mission-list{display:grid;gap:12px;max-width:760px;margin:0 auto}
+.mission-card{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid #eee8e2;border-radius:18px;background:#fff}
+.mission-done{border-color:#b9dfc2;background:#f5fbf5}
+.mission-number{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:10px;background:#f4effb;color:#77658f;font-size:12px;font-weight:900}
+.mission-icon{font-size:29px}.mission-copy{flex:1;min-width:0}.mission-copy h2{margin:0;color:#514861;font-size:14px}.mission-copy p{margin:5px 0 0;color:#92899b;font-size:11px;line-height:1.6}
+.mission-toggle{border:0;border-radius:12px;padding:10px 12px;background:#fff0e6;color:#c77d5e;font-size:11px;font-weight:900;white-space:nowrap}
+.mission-done .mission-toggle{background:#e5f4e7;color:#4e9560}
+.mission-congrats{max-width:760px;margin:18px auto;padding:15px;border-radius:15px;background:#fff7df;color:#8c7139;text-align:center;font-size:13px;font-weight:900}
+.drawing-panel{max-width:850px;margin:0 auto;padding:clamp(15px,3vw,24px);border:1px solid #eee8e2;border-radius:22px;background:#fff}
+.drawing-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:15px}
+.color-tools{display:flex;gap:9px;flex-wrap:wrap}.color-tools button{width:32px;height:32px;border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #e8e1da}
+.color-tools button.color-selected{box-shadow:0 0 0 3px #e58b68}
+.brush-size{display:flex;align-items:center;gap:9px;color:#81778e;font-size:11px;font-weight:900}.brush-size input{width:110px;accent-color:#e58b68}
+.drawing-canvas{display:block;width:100%;border:1px dashed #e6ddd3;border-radius:18px;touch-action:none;cursor:crosshair}
+.drawing-actions{display:flex;gap:9px;align-items:center;margin-top:14px}.drawing-actions button{flex:1}
+.drawing-secondary{border:1px solid #eee8e2;border-radius:13px;padding:12px;background:#fff;color:#81778e;font-size:11px;font-weight:900}
+.drawing-actions button:disabled{opacity:.45;cursor:not-allowed}
+.story-book{max-width:680px;margin:0 auto;padding:clamp(22px,5vw,42px);border:1px solid #eee8e2;border-radius:25px;background:linear-gradient(145deg,#fff,#fff9f0);text-align:center;box-shadow:0 15px 40px #56466b0a}
+.story-art{display:grid;place-items:center;width:118px;height:118px;margin:0 auto 22px;border-radius:36px;background:linear-gradient(145deg,#fff0e6,#f2efff);font-size:62px}
+.story-book h2{margin:9px 0 14px;color:#453d58;font-size:clamp(23px,4vw,32px)}
+.story-book>p{margin:0 auto;max-width:520px;color:#81778e;font-size:14px;line-height:1.9}
+.story-choices{display:grid;gap:10px;max-width:440px;margin:26px auto 0}
+.story-choice{display:flex;justify-content:space-between;align-items:center;border:1px solid #f1dfd2;border-radius:14px;padding:14px 16px;background:#fff;color:#685d77;text-align:left;font-size:12px;font-weight:900}
+.story-choice span{font-size:18px;color:#e58b68}
+.faith-card{max-width:700px;margin:0 auto;padding:30px;border:1px solid #eee8e2;border-radius:24px;background:linear-gradient(145deg,#fff,#f8f5ff);text-align:center}
+.faith-icon{font-size:48px;margin-bottom:12px}.faith-card h2{margin:9px 0 14px;color:#514861;font-size:25px}
+.faith-card p{max-width:560px;margin:0 auto;color:#81778e;font-size:14px;line-height:2}
+.faith-values{max-width:850px;margin:35px auto 0}.faith-values>h2{text-align:center;color:#514861;font-size:21px}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.value-grid article{padding:18px;border:1px solid #eee8e2;border-radius:17px;background:#fff;text-align:center}
+.value-grid article>span{font-size:28px}.value-grid h3{margin:9px 0 5px;color:#514861;font-size:14px}.value-grid p{margin:0;color:#92899b;font-size:11px;line-height:1.6}
+@media(max-width:620px){.mission-card{align-items:flex-start;flex-wrap:wrap}.mission-copy{flex-basis:calc(100% - 85px)}.mission-toggle{margin-left:42px}.drawing-actions{flex-wrap:wrap}.drawing-actions button{min-width:40%}.value-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mission-progress i{transition:none}}
