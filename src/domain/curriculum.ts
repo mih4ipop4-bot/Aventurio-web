@@ -1,0 +1,74 @@
+export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string }
+export type CurriculumLevel = { id: string; titleRo: string; titleEn: string; subjectRo: string; subjectEn: string; icon: string; questions: CurriculumQuestion[] }
+export type CurriculumTrack = { id: 'early'|'preschool'|'primary'|'older'; ageRo: string; ageEn: string; minAge: number; maxAge: number; levels: CurriculumLevel[] }
+const q=(promptRo:string,promptEn:string,optionsRo:string[],optionsEn:string[],answer:number,explanationRo:string,explanationEn:string):CurriculumQuestion=>({promptRo,promptEn,optionsRo,optionsEn,answer,explanationRo,explanationEn})
+export const curriculumTracks:CurriculumTrack[]=[
+{id:'early',ageRo:'3–4 ani',ageEn:'Ages 3–4',minAge:3,maxAge:4,levels:[
+{id:'colors',titleRo:'Detectivii culorilor',titleEn:'Color Detectives',subjectRo:'Culori și observație',subjectEn:'Colors and observation',icon:'🎨',questions:[
+q('Ce culoare are banana coaptă?','What color is a ripe banana?',['Galben','Albastru','Mov'],['Yellow','Blue','Purple'],0,'Banana coaptă este de obicei galbenă.','A ripe banana is usually yellow.'),
+q('Ce obținem când amestecăm roșu și galben?','What do red and yellow make?',['Verde','Portocaliu','Albastru'],['Green','Orange','Blue'],1,'Roșu și galben formează portocaliu.','Red and yellow make orange.'),
+q('Care obiect este verde?','Which object is green?',['Frunza','Norul','Căpșuna'],['Leaf','Cloud','Strawberry'],0,'Frunzele sănătoase sunt adesea verzi.','Healthy leaves are often green.')]},
+{id:'shapes',titleRo:'Forme jucăușe',titleEn:'Playful Shapes',subjectRo:'Forme și spațiu',subjectEn:'Shapes and space',icon:'🔺',questions:[
+q('Câte laturi are un triunghi?','How many sides does a triangle have?',['Două','Trei','Patru'],['Two','Three','Four'],1,'Triunghiul are trei laturi.','A triangle has three sides.'),
+q('Ce formă are o minge?','What shape is a ball?',['Sferă','Pătrat','Triunghi'],['Sphere','Square','Triangle'],0,'Mingea este rotundă, ca o sferă.','A ball is round, like a sphere.'),
+q('Care formă are patru laturi egale?','Which shape has four equal sides?',['Cerc','Pătrat','Oval'],['Circle','Square','Oval'],1,'Pătratul are patru laturi egale.','A square has four equal sides.')]},
+{id:'numbers',titleRo:'Numere până la 5',titleEn:'Numbers up to 5',subjectRo:'Numărare',subjectEn:'Counting',icon:'🔢',questions:[
+q('Cât fac două mere și încă unul?','How many are two apples plus one more?',['2','3','4'],['2','3','4'],1,'2 + 1 = 3.','2 + 1 = 3.'),
+q('Ce număr vine după 4?','Which number comes after 4?',['3','5','6'],['3','5','6'],1,'După 4 urmează 5.','5 comes after 4.'),
+q('Ai 3 cuburi. Mai primești unul. Câte ai?','You have 3 blocks and get one more. How many?',['3','4','5'],['3','4','5'],1,'3 + 1 = 4 cuburi.','3 + 1 = 4 blocks.')]},
+{id:'nature',titleRo:'Micii exploratori ai naturii',titleEn:'Little Nature Explorers',subjectRo:'Natură',subjectEn:'Nature',icon:'🌱',questions:[
+q('De ce are nevoie o plantă ca să crească?','What does a plant need to grow?',['Apă și lumină','Jucării','Înghețată'],['Water and light','Toys','Ice cream'],0,'Apa, lumina și solul ajută plantele să crească.','Water, light and soil help plants grow.'),
+q('Care animal spune „miau”?','Which animal says “meow”?',['Câinele','Pisica','Vaca'],['Dog','Cat','Cow'],1,'Pisica spune „miau”.','A cat says “meow”.'),
+q('Unde trăiesc peștii?','Where do fish live?',['În apă','În copac','În nisipul fierbinte'],['In water','In a tree','In hot sand'],0,'Peștii trăiesc în apă.','Fish live in water.')]}]},
+{id:'preschool',ageRo:'5–6 ani',ageEn:'Ages 5–6',minAge:5,maxAge:6,levels:[
+{id:'letters',titleRo:'Vânătorii de litere',titleEn:'Letter Hunters',subjectRo:'Alfabet',subjectEn:'Alphabet',icon:'🔤',questions:[
+q('Cu ce literă începe „Măr”?','Which letter starts “Apple” (Măr in Romanian)?',['M','S','T'],['M','S','T'],0,'Măr începe cu litera M.','The Romanian word “Măr” starts with M.'),
+q('Care este o vocală?','Which one is a vowel?',['B','E','R'],['B','E','R'],1,'E este o vocală.','E is a vowel.'),
+q('Ce cuvânt rimează cu „casă”?','Which word rhymes with “casă”?',['Masă','Nor','Pom'],['Masă','Nor','Pom'],0,'Casă și masă au aceeași terminație sonoră.','“Casă” and “masă” rhyme.')]},
+{id:'syllables',titleRo:'Silabe în pași',titleEn:'Syllable Steps',subjectRo:'Limbaj',subjectEn:'Language',icon:'👏',questions:[
+q('Câte silabe are „ma-mă”?','How many syllables are in “ma-mă”?',['Una','Două','Trei'],['One','Two','Three'],1,'Ma-mă are două silabe.','“Ma-mă” has two syllables.'),
+q('Care cuvânt are o singură silabă?','Which word has one syllable?',['Floare','Măr','Banana'],['Floare','Măr','Banana'],1,'Măr se rostește într-o singură silabă.','“Măr” is spoken in one syllable.'),
+q('Ce sunet auzi la începutul cuvântului „soare”?','Which sound begins the word “soare”?',['S','P','L'],['S','P','L'],0,'Soare începe cu sunetul S.','“Soare” begins with the S sound.')]},
+{id:'add',titleRo:'Adunări istețe',titleEn:'Clever Addition',subjectRo:'Matematică',subjectEn:'Math',icon:'➕',questions:[
+q('Cât fac 4 + 2?','What is 4 + 2?',['5','6','7'],['5','6','7'],1,'4 + 2 = 6.','4 + 2 = 6.'),
+q('Ai 5 creioane și dai 2. Câte rămân?','You have 5 pencils and give away 2. How many remain?',['2','3','4'],['2','3','4'],1,'5 − 2 = 3.','5 − 2 = 3.'),
+q('Care număr lipsește: 2, 3, __, 5?','Which number is missing: 2, 3, __, 5?',['4','6','1'],['4','6','1'],0,'Numerele cresc cu câte unu.','The numbers increase by one.')]},
+{id:'world',titleRo:'Lumea din jurul nostru',titleEn:'The World Around Us',subjectRo:'Științe',subjectEn:'Science',icon:'🌍',questions:[
+q('Ce anotimp vine după primăvară?','Which season comes after spring?',['Iarna','Vara','Toamna'],['Winter','Summer','Autumn'],1,'După primăvară vine vara.','Summer comes after spring.'),
+q('Cu ce organ mirosim?','Which body part do we smell with?',['Nasul','Urechea','Genunchiul'],['Nose','Ear','Knee'],0,'Mirosim cu nasul.','We smell with our nose.'),
+q('Soarele răsare dimineața sau noaptea?','Does the sun rise in the morning or at night?',['Dimineața','Noaptea','Niciodată'],['In the morning','At night','Never'],0,'Soarele răsare dimineața.','The sun rises in the morning.')]}]},
+{id:'primary',ageRo:'7–10 ani',ageEn:'Ages 7–10',minAge:7,maxAge:10,levels:[
+{id:'reading',titleRo:'Cititori curajoși',titleEn:'Brave Readers',subjectRo:'Înțelegerea textului',subjectEn:'Reading comprehension',icon:'📖',questions:[
+q('Într-o poveste, personajul principal este…','In a story, the main character is…',['Cel despre care se spune povestea','Titlul cărții','Ultima pagină'],['The one the story is about','The book title','The last page'],0,'Personajul principal este în centrul întâmplărilor.','The main character is central to the events.'),
+q('Ce ne ajută să aflăm sensul unui cuvânt necunoscut?','What helps us understand an unfamiliar word?',['Contextul propoziției','Culoarea paginii','Numărul capitolului'],['The sentence context','The page color','The chapter number'],0,'Cuvintele din jur oferă indicii.','Surrounding words give clues.'),
+q('Care propoziție este o întrebare?','Which sentence is a question?',['Cerul este albastru.','Unde este cartea?','Astăzi citesc.'],['The sky is blue.','Where is the book?','I am reading today.'],1,'O întrebare cere un răspuns și se încheie cu semnul întrebării.','A question asks for an answer and ends with a question mark.')]},
+{id:'math',titleRo:'Matematicieni în acțiune',titleEn:'Math in Action',subjectRo:'Operații și probleme',subjectEn:'Operations and problems',icon:'🧮',questions:[
+q('Cât este 7 × 6?','What is 7 × 6?',['36','42','48'],['36','42','48'],1,'7 × 6 = 42.','7 × 6 = 42.'),
+q('Cât este 125 + 75?','What is 125 + 75?',['190','200','210'],['190','200','210'],1,'125 + 75 = 200.','125 + 75 = 200.'),
+q('Un sfert din 20 este…','One quarter of 20 is…',['4','5','10'],['4','5','10'],1,'20 împărțit la 4 este 5.','20 divided by 4 is 5.')]},
+{id:'science',titleRo:'Laboratorul naturii',titleEn:'Nature Laboratory',subjectRo:'Științe naturale',subjectEn:'Natural science',icon:'🔬',questions:[
+q('În ce stare este gheața?','What state of matter is ice?',['Solidă','Lichidă','Gazoasă'],['Solid','Liquid','Gas'],0,'Gheața este apă în stare solidă.','Ice is water in its solid state.'),
+q('Ce parte a plantei absoarbe apa din sol?','Which plant part absorbs water from soil?',['Floarea','Rădăcina','Frunza'],['Flower','Root','Leaf'],1,'Rădăcina absoarbe apa și mineralele.','Roots absorb water and minerals.'),
+q('Care planetă este cunoscută drept Planeta Roșie?','Which planet is known as the Red Planet?',['Venus','Marte','Jupiter'],['Venus','Mars','Jupiter'],1,'Marte are o culoare roșiatică datorită oxidului de fier.','Mars looks reddish because of iron oxide.')]},
+{id:'geography',titleRo:'Micul atlas',titleEn:'The Little Atlas',subjectRo:'Geografie',subjectEn:'Geography',icon:'🗺️',questions:[
+q('Care este capitala României?','What is the capital of Romania?',['Cluj-Napoca','București','Iași'],['Cluj-Napoca','Bucharest','Iași'],1,'Capitala României este București.','The capital of Romania is Bucharest.'),
+q('Pe ce continent se află România?','On which continent is Romania?',['Europa','Asia','Africa'],['Europe','Asia','Africa'],0,'România se află în Europa.','Romania is in Europe.'),
+q('Care este cel mai mare ocean?','Which is the largest ocean?',['Atlantic','Indian','Pacific'],['Atlantic','Indian','Pacific'],2,'Oceanul Pacific este cel mai mare.','The Pacific Ocean is the largest.')]}]},
+{id:'older',ageRo:'11–12 ani',ageEn:'Ages 11–12',minAge:11,maxAge:12,levels:[
+{id:'fractions',titleRo:'Fracții și strategii',titleEn:'Fractions and Strategies',subjectRo:'Matematică',subjectEn:'Math',icon:'📐',questions:[
+q('Cât este 3/4 din 20?','What is 3/4 of 20?',['10','15','16'],['10','15','16'],1,'20 ÷ 4 × 3 = 15.','20 ÷ 4 × 3 = 15.'),
+q('Care fracție este echivalentă cu 1/2?','Which fraction is equivalent to 1/2?',['2/3','3/6','4/6'],['2/3','3/6','4/6'],1,'3/6 se simplifică la 1/2.','3/6 simplifies to 1/2.'),
+q('Un produs costă 80 lei și are reducere 25%. Care este prețul nou?','An item costs 80 lei and is discounted by 25%. What is the new price?',['60 lei','65 lei','70 lei'],['60 lei','65 lei','70 lei'],0,'25% din 80 este 20; 80 − 20 = 60.','25% of 80 is 20; 80 − 20 = 60.')]},
+{id:'logic',titleRo:'Gândire logică',titleEn:'Logical Thinking',subjectRo:'Raționament',subjectEn:'Reasoning',icon:'🧠',questions:[
+q('Continuă șirul: 2, 6, 12, 20, __','Continue the sequence: 2, 6, 12, 20, __',['28','30','32'],['28','30','32'],1,'Diferențele sunt +4, +6, +8, apoi +10: rezultatul este 30.','Differences are +4, +6, +8, then +10: the answer is 30.'),
+q('Toate păsările au pene. Un vultur este pasăre. Ce concluzie rezultă?','All birds have feathers. An eagle is a bird. What follows?',['Vulturul are pene','Vulturul este mamifer','Nu putem ști'],['The eagle has feathers','The eagle is a mammal','We cannot know'],0,'Dacă vulturul este pasăre, are pene.','If the eagle is a bird, it has feathers.'),
+q('Dacă ieri a fost luni, ce zi este mâine?','If yesterday was Monday, what day is tomorrow?',['Marți','Miercuri','Joi'],['Tuesday','Wednesday','Thursday'],1,'Ieri luni înseamnă azi marți și mâine miercuri.','Yesterday Monday means today Tuesday and tomorrow Wednesday.')]},
+{id:'science',titleRo:'Știință și experimente',titleEn:'Science and Experiments',subjectRo:'Fizică și biologie',subjectEn:'Physics and biology',icon:'⚗️',questions:[
+q('Ce forță ne ține pe sol?','What force keeps us on the ground?',['Magnetismul','Gravitația','Frecarea aerului'],['Magnetism','Gravity','Air resistance'],1,'Gravitația atrage corpurile spre Pământ.','Gravity attracts objects toward Earth.'),
+q('Ce gaz folosesc plantele în fotosinteză?','Which gas do plants use in photosynthesis?',['Oxigen','Dioxid de carbon','Azot'],['Oxygen','Carbon dioxide','Nitrogen'],1,'Plantele folosesc dioxid de carbon, apă și lumină.','Plants use carbon dioxide, water and light.'),
+q('Care este unitatea de măsură pentru intensitatea curentului electric?','What is the unit for electric current?',['Amperul','Voltul','Wattul'],['Ampere','Volt','Watt'],0,'Intensitatea curentului se măsoară în amperi.','Electric current is measured in amperes.')]},
+{id:'digital',titleRo:'Arhitecții digitali',titleEn:'Digital Architects',subjectRo:'Informatică',subjectEn:'Computing',icon:'💻',questions:[
+q('Ce este un algoritm?','What is an algorithm?',['O succesiune clară de pași','Un tip de monitor','O parolă'],['A clear sequence of steps','A type of monitor','A password'],0,'Un algoritm descrie pași pentru rezolvarea unei probleme.','An algorithm describes steps to solve a problem.'),
+q('În programare, ce face o condiție „dacă”?','In programming, what does an “if” condition do?',['Repetă mereu','Alege o acțiune în funcție de o condiție','Oprește calculatorul'],['Always repeats','Chooses an action based on a condition','Turns off the computer'],1,'Instrucțiunea if verifică o condiție și decide ce ramură rulează.','An if statement checks a condition and chooses a branch.'),
+q('Care este un exemplu de parolă mai sigură?','Which is an example of a stronger password?',['123456','parola','Luna!Verde_82'],['123456','password','Luna!Verde_82'],2,'O parolă lungă, unică și greu de ghicit este mai sigură.','A long, unique, hard-to-guess password is safer.')]}]}
+]
