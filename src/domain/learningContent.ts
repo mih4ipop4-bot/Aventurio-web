@@ -1,8 +1,8 @@
 import type {TracePoint} from './tracing'
 export type TraceLesson={id:string;character:string;label:string;path:ReadonlyArray<TracePoint>;strokes?:ReadonlyArray<ReadonlyArray<TracePoint>>;minAge:number;maxAge:number}
-type XY=readonly [number,number]
-const points=(values:ReadonlyArray<XY>):TracePoint[]=>values.map(([x,y])=>({x,y}))
-function lesson(character:string,label:string,minAge:number,strokes:ReadonlyArray<ReadonlyArray<XY>>):TraceLesson{
+type XY=ReadonlyArray<number>
+const points=(values:ReadonlyArray<ReadonlyArray<number>>):TracePoint[]=>values.map(([x,y])=>({x,y}))
+function lesson(character:string,label:string,minAge:number,strokes:ReadonlyArray<ReadonlyArray<ReadonlyArray<number>>>):TraceLesson{
  const converted=strokes.map(points)
  return{id:'trace-'+character,character,label,minAge,maxAge:12,path:converted[0],strokes:converted}
 }
