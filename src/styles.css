@@ -154,3 +154,8 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .progress-list li strong{margin-left:auto;color:#69a77a}
 .privacy-note{margin:20px 0 0;padding-top:14px;border-top:1px solid #f0eae4;color:#9a91a1;font-size:10px;line-height:1.6}
 @media(max-width:760px){.parent-layout{grid-template-columns:1fr}.parent-dashboard{padding-top:18px}}
+
+
+.profile-actions{display:flex;align-items:center;gap:10px}
+.profile-edit,.profile-cancel{border:0;background:transparent;color:#7b8baf;font-size:10px;font-weight:800}
+.profile-cancel{padding:9px;color:#92899b}
