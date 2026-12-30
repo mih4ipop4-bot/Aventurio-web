@@ -6,6 +6,11 @@ import { curriculumTracks } from '../domain/curriculum'
 import { CurriculumPath } from './CurriculumPath'
 import { useAppStore } from '../state/useAppStore'
 
+function completeEarlyNumeric() {
+  fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '3' } })
+  fireEvent.click(screen.getByRole('button', { name: /Verifică răspunsul/ }))
+}
+
 function completeEarlyWord() {
   fireEvent.click(screen.getByRole('button', { name: 'M' }))
   fireEvent.click(screen.getByRole('button', { name: 'I' }))
@@ -46,7 +51,7 @@ describe('AVENTURIO progressive curriculum', () => {
 
   it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
     expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
-    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(112)
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(116)
     for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.kind === 'word' || question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
@@ -109,6 +114,45 @@ describe('AVENTURIO progressive curriculum', () => {
     expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
   })
 
+
+  it('includes numeric-response challenges with age-appropriate answers in every track', () => {
+    const expected = [3, 9, 56, 60]
+    curriculumTracks.forEach((track,index) => {
+      const challenge = track.levels[0].questions.find(question => question.kind === 'numeric')
+      expect(challenge?.numericAnswer).toBe(expected[index])
+      expect(challenge?.promptRo.length).toBeGreaterThan(10)
+      expect(challenge?.promptEn.length).toBeGreaterThan(10)
+    })
+  })
+
+  it('does not score an incorrect numeric answer and allows a corrected retry', async () => {
+    render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Galben' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Portocaliu' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Frunza' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fals' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Umezim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Punem săpun/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyMatching()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyWord()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '4' } })
+    fireEvent.click(screen.getByRole('button', { name: /Verifică răspunsul/ }))
+    expect(screen.getByText('Nu este răspunsul corect. Verifică operația și încearcă din nou.')).toBeInTheDocument()
+    expect(screen.queryByText('Corect! Bravo!')).not.toBeInTheDocument()
+    fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '3' } })
+    fireEvent.click(screen.getByRole('button', { name: /Verifică răspunsul/ }))
+    expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
+  })
+
   it('unlocks the next level only after a passing challenge score', async () => {
     render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
     expect(screen.getByRole('button', { name: 'Începe' })).toBeInTheDocument()
@@ -130,6 +174,8 @@ describe('AVENTURIO progressive curriculum', () => {
     completeEarlyMatching()
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     completeEarlyWord()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyNumeric()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
 
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
@@ -159,6 +205,8 @@ describe('AVENTURIO progressive curriculum', () => {
     completeEarlyMatching()
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     completeEarlyWord()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyNumeric()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
   })
@@ -192,6 +240,8 @@ describe('AVENTURIO progressive curriculum', () => {
     expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     completeEarlyWord()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyNumeric()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
   })
@@ -214,6 +264,8 @@ describe('AVENTURIO progressive curriculum', () => {
     completeEarlyMatching()
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     completeEarlyWord()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyNumeric()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Mai exersăm?')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
