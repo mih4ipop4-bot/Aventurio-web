@@ -8,6 +8,7 @@ import { CharacterCard } from './components/CharacterCard'
 import { WorldCard } from './components/WorldCard'
 import { SectionHeading } from './components/SectionHeading'
 import { MemoryMatchGame } from './components/MemoryMatchGame'
+import { LearningHub } from './components/LearningHub'
 
 const worlds = [
   { path: '/aventuri', icon: '🌈', title: 'Lumea Aventurilor', detail: 'Explorează tărâmuri noi', tone: 'peach' },
@@ -72,7 +73,7 @@ function AppLayout() {
       <Route path="/" element={<HomePage />} />
       <Route path="/aventuri" element={<SectionPage icon="🗺️" title="Lumea Aventurilor" description="Un tărâm de explorat, cu misiuni și surprize pentru fiecare mic explorator." />} />
       <Route path="/jocuri" element={<main className="app-shell game-page"><MemoryMatchGame /></main>} />
-      <Route path="/invatare" element={<SectionPage icon="📚" title="Învățare" description="Litere, numere, citire și vocabular, cu activități adaptate vârstei." />} />
+      <Route path="/invatare" element={<LearningHub />} />
       <Route path="/atelier" element={<SectionPage icon="🎨" title="Atelier creativ" description="Un spațiu pentru desen, culoare și imaginație." />} />
       <Route path="/povesti" element={<SectionPage icon="✨" title="Povești" description="Povești interactive în care copiii descoperă și aleg ce se întâmplă mai departe." />} />
       <Route path="/credinta" element={<SectionPage icon="🌟" title="Colțul credinței" description="Povești, rugăciuni și valori prezentate cu blândețe pentru cei mici." />} />
