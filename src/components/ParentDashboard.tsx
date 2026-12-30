@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { profileRepository } from '../data/profileRepository'
 import { progressRepository } from '../data/progressRepository'
 import type { ActivityProgress, ChildProfile } from '../domain/models'
@@ -31,7 +31,7 @@ export function ParentDashboard() {
     void progressRepository.listForProfile(activeProfileId).then(setProgress)
   }, [activeProfileId, profiles.length])
 
-  async function addProfile(event: React.FormEvent<HTMLFormElement>) {
+  async function addProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const cleanName = name.trim()
     if (!cleanName) { setError('Scrie prenumele copilului.'); return }
@@ -87,7 +87,7 @@ export function ParentDashboard() {
         <div className="parent-panel-heading"><div><span className="eyebrow">EVOLUȚIE ȘI RECOMPENSE</span><h2>Progresul copilului</h2></div><span>🏆</span></div>
         {!activeProfile ? <p className="empty-profiles">Selectează sau creează un profil pentru a vedea progresul activităților.</p> : <>
           <div className="active-child"><span>{activeProfile.avatar}</span><div><strong>{activeProfile.name}</strong><small>{activeProfile.age} ani • profil selectat</small></div></div>
-          <div className="progress-stats"><div><strong>{progress.filter((item) => item.completed).length}</strong><span>activități încheiate</span></div><div><strong>{progress.filter((item) => item.completed).length * ⭐}</strong><span>steluțe câștigate</span></div></div>
+          <div className="progress-stats"><div><strong>{progress.filter((item) => item.completed).length}</strong><span>activități încheiate</span></div><div><strong>{progress.filter((item) => item.completed).length} ⭐</strong><span>steluțe câștigate</span></div></div>
           <h3 className="recent-title">Activități recente</h3>
           {progress.length === 0 ? <p className="empty-profiles">Progresul va apărea aici după primele activități.</p> : <ul className="progress-list">{progress.map((item) => <li key={item.id}><span>🌟</span><span>{item.activityId === 'memory-match' ? 'Găsește perechile' : item.activityId}</span><strong>{item.score}%</strong></li>)}</ul>}
         </>}
