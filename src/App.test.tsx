@@ -26,5 +26,7 @@ describe('Aventurio application foundation', () => {
   it('renders the parent area on its own route', () => {
     render(<MemoryRouter initialEntries={['/parinti']}><App /></MemoryRouter>)
     expect(screen.getByRole('heading', { name: /zona părinților/i })).toBeInTheDocument()
+    expect(screen.getByLabelText(/prenumele copilului/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /creează profil/i })).toBeInTheDocument()
   })
 })
