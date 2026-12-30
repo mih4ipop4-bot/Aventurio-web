@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { curriculumTracks } from '../domain/curriculum'
 import { progressRepository } from '../data/progressRepository'
 import { useAppStore } from '../state/useAppStore'
+import { ReadAloudButton } from './ReadAloudButton'
+import { playUiSound } from '../utils/sound'
 
 type Props = { ageGroup: string }
 export function CurriculumPath({ ageGroup }: Props) {
   const { i18n } = useTranslation()
   const language = i18n.language.startsWith('en') ? 'en' : 'ro'
   const profileId = useAppStore(state => state.activeProfileId)
+  const soundEnabled = useAppStore(state => state.soundEnabled)
   const track = useMemo(() => curriculumTracks.find(item => item.id === ageGroup) ?? curriculumTracks[0], [ageGroup])
   const [completed, setCompleted] = useState<string[]>([])
   const [activeLevelId, setActiveLevelId] = useState<string | null>(null)
@@ -45,7 +48,9 @@ export function CurriculumPath({ ageGroup }: Props) {
   const chooseAnswer = (answer: number) => {
     if (selectedAnswer !== null || result !== null || !question) return
     setSelectedAnswer(answer)
-    if (answer === question.answer) setCorrectCount(value => value + 1)
+    const isCorrect = answer === question.answer
+    playUiSound(soundEnabled, isCorrect ? 'success' : 'tap')
+    if (isCorrect) setCorrectCount(value => value + 1)
   }
   const advance = async () => {
     if (!activeLevel || selectedAnswer === null) return
@@ -76,6 +81,7 @@ export function CurriculumPath({ ageGroup }: Props) {
       <div className="curriculum-progress"><span style={{ width: ((questionIndex + (selectedAnswer === null ? 0 : 1)) / activeLevel.questions.length * 100) + '%' }} /></div>
       {result === null ? <>
         <h3 className="curriculum-question">{language === 'en' ? question.promptEn : question.promptRo}</h3>
+        <ReadAloudButton text={language === 'en' ? question.promptEn : question.promptRo} />
         <div className="curriculum-options">{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null} className={selectedAnswer === index ? (isCorrect ? 'correct' : 'incorrect') : ''} onClick={() => chooseAnswer(index)}>{option}</button>)}</div>
         {selectedAnswer !== null && <div className="curriculum-feedback" role="status"><strong>{isCorrect ? copy('Corect! Bravo!', 'Correct! Well done!') : copy('Mai încearcă data viitoare!', 'Keep practising!')}</strong><span>{language === 'en' ? question.explanationEn : question.explanationRo}</span><button type="button" className="learning-action" onClick={() => void advance()}>{questionIndex === activeLevel.questions.length - 1 ? copy('Vezi rezultatul', 'See result') : copy('Următoarea întrebare', 'Next question')} →</button></div>}
       </> : <div className="curriculum-result" role="status"><span className="curriculum-result-icon">{result === 'passed' ? '🏆' : '💪'}</span><h3>{result === 'passed' ? copy('Nivel trecut!', 'Level completed!') : copy('Mai exersăm?', 'Try again?')}</h3><p>{copy('Ai răspuns corect la', 'You answered correctly')} {correctCount} {copy('din', 'out of')} {activeLevel.questions.length} {copy('întrebări.', 'questions.')} {result === 'passed' ? copy('Ai câștigat o stea și ai deblocat următorul nivel!', 'You earned a star and unlocked the next level!') : copy('Ai nevoie de cel puțin 2 răspunsuri corecte. Reia misiunea!', 'You need at least 2 correct answers. Try the mission again!')}</p><button type="button" className="learning-action" onClick={() => setActiveLevelId(null)}>{copy('Înapoi la traseu', 'Back to path')} →</button></div>}
