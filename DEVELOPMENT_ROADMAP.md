@@ -476,4 +476,5 @@
 - Preserves transactional deletion of the selected profile and its progress; other children's profiles and progress remain untouched.
 - Adds repository coverage proving deletion removes only the chosen profile and its progress.
 - Adds Playwright coverage proving cancellation preserves the profile and explicit confirmation removes it.
-- CI verification pending; final public deployment remains deferred.
+- The first CI run confirmed the new deletion flow works and exposed an existing backup-restore test that needed to confirm deletion explicitly; the offline progress test was also made deterministic by checking each child's report only after selecting that profile.
+- CI re-verification pending; final public deployment remains deferred.
