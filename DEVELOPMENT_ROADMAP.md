@@ -75,7 +75,8 @@
 - [x] Stage 41 — verify the adventure module and parent profile dashboard at phone and tablet viewports.
 - [x] Stage 42 — add validated offline family backup and restore for profiles, progress and settings, excluding parent PIN credentials.
 - [x] Stage 43 — add browser-level backup export/restore round-trip coverage, including PIN exclusion and preservation.
-- [ ] Stage 44 — verify offline activity completion, persistence after reload and progress isolation between multiple child profiles.
+- [x] Stage 44 — verify offline activity completion, persistence after reload and progress isolation between multiple child profiles.
+- [ ] Stage 45 — require explicit parent confirmation before deleting a child profile and its associated progress.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -429,7 +430,7 @@
 - Adds localized completion dates to recent activity entries.
 - Calculates one to three stars from each completed activity score instead of equating every completion with one star.
 - Adds unit tests for label coverage, category mapping, star thresholds and safe date formatting.
-- CI verification pending; final public deployment remains deferred.
+- PR #14 was squash-merged into main as 05e35d47ae90223eb86258dbbdb1db80031bad5e after successful CI rerun #52807703676. Follow-up E2E stabilization commit was verified by CI run #52808081409. Final public deployment remains deferred.
 
 
 ## Stage 40 work log — keyboard accessibility
@@ -467,3 +468,13 @@
 - Verifies that the completion remains attached to the correct child, the other child has no completion, and the parent report restores the correct activity and score-based stars.
 - Uses the existing Chromium workflow without adding runtime dependencies.
 - CI verification pending; final public deployment remains deferred.
+
+
+## Stage 45 work log — safe child-profile deletion
+- Replaces immediate profile deletion with an accessible confirmation dialog naming the child and explaining that associated progress is also removed from this device.
+- Adds explicit keep-profile and delete-profile actions, Escape cancellation, busy-state protection and localized error feedback.
+- Preserves transactional deletion of the selected profile and its progress; other children's profiles and progress remain untouched.
+- Adds repository coverage proving deletion removes only the chosen profile and its progress.
+- Adds Playwright coverage proving cancellation preserves the profile and explicit confirmation removes it.
+- The first CI run confirmed the new deletion flow works and exposed an existing backup-restore test that needed to confirm deletion explicitly; the offline progress test was also made deterministic by checking each child's report only after selecting that profile.
+- CI re-verification pending; final public deployment remains deferred.
