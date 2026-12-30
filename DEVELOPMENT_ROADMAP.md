@@ -39,7 +39,7 @@
 - [x] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [x] Stage 6 — child profiles, progress, rewards and parent area.
 - [x] Stage 7 — offline hardening, accessibility, performance and device testing.
-- [ ] Stage 8 — release preparation and final verification.
+- [x] Stage 8 — release preparation and final verification (release candidate built; production publishing awaits a hosting target).
 
 ## Stage 8 work log
 - Added interactive exploration missions with completion tracking.
