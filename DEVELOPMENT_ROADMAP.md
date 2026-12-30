@@ -31,6 +31,7 @@
 8. Parent area and safety controls
 
 ## Stages
+- [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
 - [x] Stage 1 — initialize repository, development branch, project structure, dependencies, PWA/CI configuration and starter UI.
 - [x] Stage 1 verification — GitHub Actions passed dependency installation, TypeScript typecheck, unit tests and production build on the final Stage 1 commit (see CI run linked in the project status).
 - [x] Stage 2 — modular foundation, routing, application state, validated data models, IndexedDB schema/repositories and Romanian/English localization scaffold.
@@ -38,22 +39,28 @@
 - [x] Stage 4 — shared activity/game engine.
 - [x] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [x] Stage 6 — child profiles, progress, rewards and parent area.
-- [x] Stage 7 — offline hardening, accessibility, performance and device testing.
+- [x] Stage 7 — offline foundation, accessibility and performance baseline (automated verification; real-device acceptance remains pending).
 - [x] Stage 8 — initial release-candidate documentation and CI baseline; public deployment awaits hosting configuration.
-- [ ] Stage 9 — expanded age-aware learning library and tracing lessons (CI verification pending).
-- [ ] Stage 10 — parent PIN gate, local settings and profile security wording (CI verification pending).
-- [ ] Stage 11 — full Romanian/English localization across child and parent modules (CI verification pending).
-- [ ] Stage 12 — expanded games library and configurable offline sound feedback (CI verification pending).
-- [ ] Stage 13 — persistent adventure/story progress per child profile (CI verification pending).
-- [ ] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks (CI verification pending).
-- [ ] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9 (CI verification pending).
+- [x] Stage 9 — expanded age-aware learning library and tracing lessons (CI verification pending).
+- [x] Stage 10 — parent PIN gate, local settings and profile security wording (CI verification pending).
+- [x] Stage 11 — full Romanian/English localization across child and parent modules (CI verification pending).
+- [x] Stage 12 — expanded games library and configurable offline sound feedback (CI verification pending).
+- [x] Stage 13 — persistent adventure/story progress per child profile (CI verification pending).
+- [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks (CI verification pending).
+- [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9 (CI verification pending).
+
+## Stage 16 work log
+- Added a GitHub Pages deployment workflow that runs only after a push to the stable main branch or manual workflow dispatch.
+- Prepared Vite base-path, router basename, PWA manifest scope/start URL and favicon paths for the repository project URL.
+- Added DEPLOYMENT.md with the one-time Pages setting and launch procedure.
+- Public deployment is intentionally not triggered: main remains untouched and GitHub Pages source must be enabled in repository Settings.
 
 ## Stage 15 work log
 - Expanded guided writing from a small starter set to all 31 Romanian letters, including all five diacritic letters, and digits 0–9.
 - Added multi-stroke tracing so diacritics and complex letters require separate, ordered strokes rather than a single arbitrary swipe.
 - Added age-group availability: simpler letters and numbers for early learners, full alphabet for primary and older learners.
 - Added tests for alphabet completeness, digit coverage and multi-stroke diacritic structure.
-- CI verification is pending.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 9 work log
 - Expanded the learning hub with age-group filters for 3–4, 5–6, 7–10 and 11–12 years.
@@ -62,14 +69,14 @@
 - Added Romanian–English vocabulary cards with hints and a logic/observation quiz.
 - Connected completed tracing, counting and logic activities to the selected local child profile.
 - Added automated tests for age-group lesson availability, vocabulary content and learning route interactions.
-- CI verification for Stage 9 is pending.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 14 work log
 - Added a parent-configurable daily usage limit (15–120 minutes or unlimited).
 - Added a local usage tracker that counts only while the child-facing app is visible and pauses while parents manage settings.
 - Added a blocking time-limit notice with a route back to the PIN-protected parent area.
 - Added automated tests for reaching the limit and preserving parent access.
-- CI verification is pending.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 13 work log
 - Adventure mission completion is now persisted per child profile in IndexedDB and can be undone.
@@ -95,7 +102,7 @@
 - Documented that the PIN is a casual-access barrier, not encryption of profile/progress data or device-level security.
 - CI verification is pending.
 
-## Stage 9 work log
+## Stage 8 work log
 - Added interactive exploration missions with completion tracking.
 - Added a touch-friendly drawing studio with color/brush controls, undo, clear and SVG export.
 - Added a branching interactive story with choices and replay.
@@ -171,11 +178,11 @@
 - Letter tracing must validate path progress; arbitrary swipes must not complete an exercise.
 
 ## Follow-up work before broad public launch
-- Broaden advanced reading, vocabulary and mathematics content beyond the current starter library.
+- Broaden advanced reading, vocabulary and mathematics content beyond the current starter library, with more varied age-specific exercises.
 - Add more story branches, games, creative prompts and faith content.
-- Verify daily screen-time behavior, parent PIN setup/recovery and local profile persistence on real devices.
+- Verify daily screen-time behavior, parent PIN setup/recovery and local profile persistence on real Android and desktop devices.
 - Validate PWA installation, offline reload and IndexedDB persistence on real Android and desktop devices.
-- Configure a production hosting target/domain before public publication; choose whether to use the GitHub Pages project URL or a custom domain.
+- In GitHub repository Settings → Pages, select GitHub Actions as the publishing source; then review and approve integrating aventurio-development into main to trigger deployment.
 
 ## Change control
 - The user authorized continued staged development through completion on 2026-12-30; continue one stage at a time on `aventurio-development`.
