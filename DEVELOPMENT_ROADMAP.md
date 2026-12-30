@@ -55,6 +55,7 @@
 - [x] Stage 21 — integrate approved release candidate into `main` and verify the stable branch.
 - [x] Stage 22 — AVENTURIO 2.0 curriculum engine: four age tracks, scored challenges, sequential unlocks and per-child offline progress.
 - [x] Stage 23 — multi-format curriculum activities: multiple choice, true/false reasoning and ordered-step tasks; display all age paths when no age filter is selected.
+- [ ] Stage 24 — expand the curriculum to eight levels per age group, with additional age-appropriate language, mathematics, science, geography, reasoning and life-skills challenges.
 
 
 ## Stage 22 work log
@@ -241,3 +242,10 @@
 ## Change control
 - The user authorized continued staged development through completion on 2026-12-30; continue one stage at a time on `aventurio-development`.
 - Update this roadmap after each approved stage and record test/CI evidence.
+
+
+## Stage 24 work log
+- Added four new themed levels to each age track, expanding the curriculum from 16 to 32 levels.
+- Added 48 additional bilingual questions, bringing the total to 104 challenges including the interactive tasks in the first level of each age group.
+- New content covers emotions, routines, habitats, phonics, time, grammar, fractions, the water cycle, maps, proportions, physics and digital safety.
+- Automated tests verify all 32 levels and all 104 bilingual challenge records.
