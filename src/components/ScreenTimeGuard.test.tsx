@@ -4,7 +4,7 @@ import {MemoryRouter} from 'react-router-dom'
 import {ScreenTimeGuard} from './ScreenTimeGuard'
 import {settingsRepository} from '../data/settingsRepository'
 import {db} from '../data/db'
-beforeEach(async()=>{localStorage.clear();await db.settings.clear();vi.useFakeTimers();await settingsRepository.save({language:'ro',soundEnabled:true,reducedMotion:false,dailyLimitMinutes:1})})
+beforeEach(async()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});localStorage.clear();await db.settings.clear();vi.useFakeTimers();await settingsRepository.save({language:'ro',soundEnabled:true,reducedMotion:false,dailyLimitMinutes:1})})
 afterEach(async()=>{vi.useRealTimers();await db.settings.clear()})
 describe('daily screen-time guard',()=>{
  it('blocks child activities when the configured daily limit is reached',async()=>{
