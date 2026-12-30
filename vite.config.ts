@@ -13,13 +13,23 @@ export default defineConfig({
         name: 'Aventurio – Lumea Aventurilor și a Cunoașterii',
         short_name: 'Aventurio',
         description: 'O lume educațională și sigură pentru copii.',
+        orientation: 'any',
         lang: 'ro',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         background_color: '#fff8ed',
         theme_color: '#fff8ed',
-        icons: []
+        icons: [
+          { src: '/aventurio-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/aventurio-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
+        ]
+      },
+      includeAssets: ['favicon.svg'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
+        navigateFallback: '/index.html',
+        cleanupOutdatedCaches: true
       }
     })
   ]
