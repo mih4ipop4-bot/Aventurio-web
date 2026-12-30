@@ -2,8 +2,8 @@
 
 ## Project
 - Repository: https://github.com/mih4ipop4-bot/Aventurio-web
-- Active branch: aventurio-development
-- Stable branch: main
+- Stable / integrated branch: main
+- Development branch: aventurio-development
 - Approved architecture: AVENTURIO v1.0
 - Audience: children aged 3–12; Romanian and English.
 - Product direction: responsive, offline-first PWA; privacy and child safety by design.
@@ -47,12 +47,19 @@
 - [x] Stage 13 — persistent adventure/story progress per child profile.
 - [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks.
 - [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9.
-- [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
+- [ ] Stage 16 — activate GitHub Pages and perform the explicitly approved public release (awaits repository Pages setting and manual workflow dispatch).
 - [x] Stage 17 — optional device voice narration and parent voice preference.
 - [x] Stage 18 — arithmetic and reading comprehension expansion.
 - [x] Stage 19 — PWA deployment-path hardening, service-worker manifest verification and vendor bundle splitting.
 - [x] Stage 20 — GitHub Actions runtime maintenance and CI re-verification.
+- [x] Stage 21 — integrate approved release candidate into `main` and verify the stable branch.
 
+
+## Stage 21 work log
+- Merged pull request #1 into `main` using a merge commit; merge SHA `46d91e017f4bbda7e30bf69c647b36a1dfbf9907`.
+- Stable-branch CI run #314 passed dependency installation, dependency audits, TypeScript typecheck, unit tests, production build and PWA manifest/service-worker verification.
+- The first automatic Pages attempt exposed a missing npm lockfile/cache assumption. Updated the Pages workflow to avoid lockfile-based npm caching and made public deployment manual-only.
+- GitHub Pages settings and the manual release dispatch remain external launch steps; no public deployment has been triggered.
 
 ## Stage 20 work log
 - Updated checkout and setup-node actions to maintained v5 releases, removing the Node.js 20 deprecation warning from CI.
@@ -78,10 +85,10 @@
 - GitHub Actions PR run #285 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 16 work log
-- Added a GitHub Pages deployment workflow that runs only after a push to the stable main branch or manual workflow dispatch.
+- Added a GitHub Pages deployment workflow restricted to manual dispatch on `main`.
 - Prepared Vite base-path, router basename, PWA manifest scope/start URL and favicon paths for the repository project URL.
 - Added DEPLOYMENT.md with the one-time Pages setting and launch procedure.
-- Public deployment is intentionally not triggered: main remains untouched and GitHub Pages source must be enabled in repository Settings.
+- Public deployment remains intentionally gated: GitHub Pages source must be set to GitHub Actions and the workflow must be manually started after release approval.
 
 ## Stage 15 work log
 - Expanded guided writing from a small starter set to all 31 Romanian letters, including all five diacritic letters, and digits 0–9.
