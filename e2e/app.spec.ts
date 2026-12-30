@@ -82,3 +82,28 @@ test('keeps the learning path usable on narrow phone and tablet viewports', asyn
     await expect(curriculum.getByRole('heading', { name: 'Detectivii culorilor' })).toBeVisible()
   }
 })
+
+
+test('supports keyboard access to the skip link and main content', async ({ page }) => {
+  await page.goto('./')
+  await page.keyboard.press('Tab')
+  const skipLink = page.getByRole('link', { name: /Sari la conținut|Skip to content/i })
+  await expect(skipLink).toBeFocused()
+  await expect(skipLink).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#main-content')).toBeFocused()
+})
+
+test('supports keyboard operation of the game selector and quiz answers', async ({ page }) => {
+  await page.goto('jocuri')
+  const logicButton = page.getByRole('button', { name: 'Gândește și descoperă' })
+  await logicButton.focus()
+  await page.keyboard.press('Enter')
+
+  const quiz = page.locator('.logic-card')
+  await expect(quiz.getByRole('heading', { name: 'Gândește și descoperă' })).toBeVisible()
+  const correctAnswer = quiz.getByRole('button', { name: '🔴' })
+  await correctAnswer.focus()
+  await page.keyboard.press('Enter')
+  await expect(quiz.locator('.quiz-feedback')).toContainText('Exact!')
+})
