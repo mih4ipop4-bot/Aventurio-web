@@ -383,3 +383,13 @@
 - Integrated the guided mission selector into the existing drawing studio without removing free drawing, colour selection, undo, clear or SVG export.
 - Completed missions are saved to the active child profile through the existing offline IndexedDB progress repository. Without a profile, completion remains session-only and is clearly labelled.
 - Added automated coverage for all age tracks, bilingual content, age switching, completion persistence and English localization. CI verification is pending.
+
+
+## Stage 36 work log — interactive story choices
+- Added a bilingual story-adventure library with three original stories for children: forest animal care, safe map discovery and rainbow science.
+- Each story offers two meaningful choices, shows the consequence and explains the value or learning point without shaming the child.
+- Added story switching, replay/alternate-choice flow and optional read-aloud support.
+- Saves completed story choices per active child profile using the existing offline IndexedDB progress repository.
+- Integrated the new library into the existing interactive story page while preserving the original seed story.
+- Added automated coverage for bilingual content, story switching, consequence feedback and per-profile persistence.
+- Stage 36 remains pending CI verification and integration approval; final public deployment is intentionally deferred until the planned release.
