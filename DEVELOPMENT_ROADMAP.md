@@ -69,7 +69,8 @@
 - [x] Stage 35 — add guided, age-adaptive creative missions with bilingual briefs, step-by-step prompts and per-child offline completion tracking.
 - [x] Stage 36 — add branching bilingual interactive story adventures with meaningful choices, consequences, narration and per-child progress.
 - [x] Stage 37 — integrate the existing logic quiz into the main game library and verify navigation, answer feedback and localization.
-- [ ] Stage 38 — replace manual adventure checklists with age-adaptive interactive missions, answer feedback and per-child offline progress.
+- [x] Stage 38 — replace manual adventure checklists with age-adaptive interactive missions, answer feedback and per-child offline progress.
+- [ ] Stage 39 — improve the parent progress report with readable activity names, categories, dates and score-based star rewards.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -413,4 +414,14 @@
 - Added age filtering from the active child profile; without a selected profile, all age tracks remain explorable.
 - Added multiple-choice answers, immediate retry feedback, short explanations, completion state and per-child IndexedDB persistence.
 - Added automated coverage for age filtering, correct/incorrect answers, profile-specific persistence and progress restoration.
-- Initial CI run #52801871145 found one unused import binding in the new module; corrected in the follow-up commit. Full verification is running again. Final public deployment remains deferred.
+- Initial CI runs identified an unused binding and two overly strict title-role assertions; both were corrected in follow-up commits.
+- Final PR verification run #52802267828 passed dependency audits, TypeScript, unit tests, production build, PWA checks and Playwright browser tests.
+- PR #8 was squash-merged into main as 598bb4c420987d4a0fc2eafb54924ff91eac45fc. Stable-branch CI runs #52802511527 and #52802523985 passed. Public deployment remains deferred.
+
+
+## Stage 39 work log — parent progress report
+- Replaces raw internal activity identifiers in the parent dashboard with friendly Romanian/English labels and learning-area categories.
+- Adds localized completion dates to recent activity entries.
+- Calculates one to three stars from each completed activity score instead of equating every completion with one star.
+- Adds unit tests for label coverage, category mapping, star thresholds and safe date formatting.
+- CI verification pending; final public deployment remains deferred.
