@@ -1,17 +1,7 @@
-import { useState } from 'react'
-
-export function CountingActivity() {
-  const [answer, setAnswer] = useState<number | null>(null)
-  const [round, setRound] = useState(0)
-  const count = round % 2 === 0 ? 3 : 4
-  const options = count === 3 ? [2, 3, 5] : [3, 4, 6]
-  const correct = answer === count
-  return <section className="learning-card counting-card" aria-labelledby="count-title">
-    <div className="learning-card-heading"><div><span className="eyebrow">NUMERE • EXERCIȚIU 1</span><h2 id="count-title">Câte steluțe vezi?</h2></div><span className="learning-icon">🔢</span></div>
-    <p className="learning-description">Numără cu atenție și alege răspunsul corect.</p>
-    <div className="counting-stars" aria-label={`${count} steluțe`}>{Array.from({ length: count }, (_, index) => <span key={index}>⭐</span>)}</div>
-    <div className="answer-options">{options.map((option) => <button key={option} type="button" className={answer === option ? (correct ? 'correct' : 'incorrect') : ''} onClick={() => setAnswer(option)} aria-pressed={answer === option}>{option}</button>)}</div>
-    <p className="quiz-feedback" aria-live="polite">{answer === null ? 'Alege câte steluțe sunt.' : correct ? '🎉 Corect! Ai numărat foarte bine!' : 'Mai încearcă! Numără fiecare steluță.'}</p>
-    <button type="button" className="learning-action" onClick={() => { setAnswer(null); setRound((value) => value + 1) }}>Alt exercițiu →</button>
-  </section>
-}
+import {useState} from 'react'
+import {progressRepository} from '../data/progressRepository'
+import {useAppStore} from '../state/useAppStore'
+const rounds=[{count:1,options:[1,2,3]},{count:2,options:[1,2,4]},{count:3,options:[2,3,5]},{count:4,options:[3,4,6]},{count:5,options:[3,5,7]},{count:6,options:[4,6,8]},{count:7,options:[5,7,9]},{count:8,options:[6,8,10]},{count:9,options:[7,9,10]},{count:10,options:[8,10,12]}]
+export function CountingActivity(){const[round,setRound]=useState(0),[answer,setAnswer]=useState<number|null>(null),[correctRounds,setCorrectRounds]=useState(0),current=rounds[round%rounds.length],correct=answer===current.count,activeProfileId=useAppStore(s=>s.activeProfileId)
+function choose(value:number){if(answer!==null)return;setAnswer(value);if(value===current.count){const next=correctRounds+1;setCorrectRounds(next);if(next>=10&&activeProfileId)void progressRepository.recordCompletion(activeProfileId,'counting-1-10',100)}}
+return <section className="learning-card counting-card" aria-labelledby="count-title"><div className="learning-card-heading"><div><span className="eyebrow">NUMERE • NIVEL 1–10</span><h2 id="count-title">Câte obiecte vezi?</h2></div><span className="learning-icon">🔢</span></div><p className="learning-description">Numără obiectele și alege răspunsul corect. Ai rezolvat {correctRounds} din 10 exerciții.</p><div className="counting-stars" aria-label={`${current.count} obiecte de numărat`}>{Array.from({length:current.count},(_,i)=><span key={i}>{['⭐','🍎','🦋','🌼','🚀'][round%5]}</span>)}</div><div className="answer-options">{current.options.map(option=><button key={option} type="button" className={answer===option?(correct?'correct':'incorrect'):''} onClick={()=>choose(option)} aria-pressed={answer===option} disabled={answer!==null}>{option}</button>)}</div><p className="quiz-feedback" aria-live="polite">{answer===null?'Alege răspunsul.':correct?'🎉 Corect! Ai numărat foarte bine!':'Mai încearcă! Numără fiecare obiect.'}</p><button type="button" className="learning-action" onClick={()=>{setRound(v=>v+1);setAnswer(null)}}>Alt exercițiu →</button></section>}
