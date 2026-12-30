@@ -74,7 +74,8 @@
 - [x] Stage 40 — extend Playwright accessibility coverage for keyboard navigation, skip-to-content and keyboard-operated game interactions.
 - [x] Stage 41 — verify the adventure module and parent profile dashboard at phone and tablet viewports.
 - [x] Stage 42 — add validated offline family backup and restore for profiles, progress and settings, excluding parent PIN credentials.
-- [ ] Stage 43 — add browser-level backup export/restore round-trip coverage, including PIN exclusion and preservation.
+- [x] Stage 43 — add browser-level backup export/restore round-trip coverage, including PIN exclusion and preservation.
+- [ ] Stage 44 — verify offline activity completion, persistence after reload and progress isolation between multiple child profiles.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -458,4 +459,11 @@
 - Added a browser-level test that creates a family profile, downloads a backup and checks the exported JSON excludes parent PIN credentials.
 - The test deletes the local profile, imports the saved backup, verifies the profile is restored and confirms the existing local PIN still unlocks the parent area.
 - Uses the existing Chromium end-to-end workflow without adding runtime dependencies.
+- PR CI runs #52806756910 and #52806780059 passed all checks, including the backup round-trip E2E test. PR #13 was squash-merged into main as d8364224262d0288f8e5c8dab8bce7a74caae67e. Final public deployment remains deferred.
+
+
+## Stage 44 work log — offline multi-profile progress
+- Adds an end-to-end scenario that creates two child profiles, completes an age-matched adventure mission while offline and reloads the PWA.
+- Verifies that the completion remains attached to the correct child, the other child has no completion, and the parent report restores the correct activity and score-based stars.
+- Uses the existing Chromium workflow without adding runtime dependencies.
 - CI verification pending; final public deployment remains deferred.

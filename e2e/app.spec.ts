@@ -185,3 +185,45 @@ test('exports and restores a validated family backup without exporting the paren
   await page.getByRole('button', { name: 'Deblochează zona părinților' }).click()
   await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
 })
+
+
+test('keeps adventure progress offline and isolated between child profiles', async ({ page, context }) => {
+  await page.goto('parinti')
+  await page.getByLabel('PIN', { exact: true }).fill('1234')
+  await page.getByLabel('Confirmă PIN-ul').fill('1234')
+  await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+
+  await page.getByLabel('Prenumele copilului').fill('David')
+  await page.getByLabel('Vârsta').selectOption('4')
+  await page.getByRole('button', { name: /Creează profil/ }).click()
+  await page.getByLabel('Prenumele copilului').fill('Liana')
+  await page.getByLabel('Vârsta').selectOption('7')
+  await page.getByRole('button', { name: /Creează profil/ }).click()
+
+  await page.locator('.profile-item').filter({ hasText: 'David' }).locator('.profile-select').click()
+  await page.goto('aventuri')
+  await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+  await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) throw new Error('Service workers are unavailable')
+    await navigator.serviceWorker.ready
+  })
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  await context.setOffline(true)
+  await page.getByRole('button', { name: /Culorile pădurii/ }).click()
+  await page.getByRole('button', { name: 'Verde' }).click()
+  await expect(page.getByText(/Iarba sănătoasă este de obicei verde/)).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+
+  await context.setOffline(false)
+  await page.goto('parinti')
+  await page.getByLabel('PIN', { exact: true }).fill('1234')
+  await page.getByRole('button', { name: 'Deblochează zona părinților' }).click()
+  await expect(page.locator('.progress-stats')).toContainText('1')
+  await page.locator('.profile-item').filter({ hasText: 'Liana' }).locator('.profile-select').click()
+  await expect(page.getByText('Progresul va apărea aici după primele activități.')).toBeVisible()
+  await page.locator('.profile-item').filter({ hasText: 'David' }).locator('.profile-select').click()
+  await expect(page.locator('.progress-list')).toContainText('Misiune de explorare')
+  await expect(page.locator('.progress-stats')).toContainText('3 ⭐')
+})
