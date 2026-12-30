@@ -82,7 +82,8 @@
 - [x] Stage 48 — make the daily screen-time alert keyboard-accessible with initial focus, focus containment and Escape protection.
 - [x] Stage 49 — synchronize daily screen-time usage across open tabs and immediately enforce the limit in every tab.
 - [x] Stage 50 — elect a single active tab to account for screen time, preventing duplicate counting across simultaneous tabs.
-- [ ] Stage 51 — recover screen-time state after tab suspension, page restoration and local-day rollover.
+- [x] Stage 51 — recover screen-time state after tab suspension, page restoration and local-day rollover.
+- [ ] Stage 52 — release screen-time leadership when a tab becomes inactive or closes, allowing immediate takeover.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -525,4 +526,11 @@
 - Reconciles the persisted daily usage counter when a suspended tab becomes visible or a page is restored from the browser back-forward cache.
 - Detects a local-day change before acquiring the leadership lease, so the active tab uses the correct day's lease and counter.
 - Adds automated coverage proving that a resumed tab immediately enforces usage already persisted during suspension.
+- PR #21 passed both CI checks and was squash-merged as 7ae77ad60867f32e7ade349d1fffc2391e0ef60a. Main CI run #52825932581 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 52 work log — leadership handoff on tab inactivity
+- Releases the current tab's leadership lease when the document becomes hidden or the page is being unloaded.
+- Releases only a lease owned by the current tab, preserving another tab's leadership.
+- Adds cleanup on component unmount and automated coverage proving the lease is removed on visibility loss.
 - CI and merge verification pending; public deployment remains deferred.
