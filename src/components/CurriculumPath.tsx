@@ -52,6 +52,9 @@ export function CurriculumPath({ ageGroup }: Props) {
     setQuestionIndex(0)
     setSelectedAnswer(null)
     setSelectedSequence([])
+    setSelectedMatchLeft(null)
+    setMatchedPairs([])
+    setMatchError(false)
     setCorrectCount(0)
     setResult(null)
   }
