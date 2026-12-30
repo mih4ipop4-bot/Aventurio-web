@@ -11,7 +11,7 @@
 - Atelier creativ pentru desen și salvarea lucrării în format SVG.
 - Poveste interactivă cu alegeri.
 - Colțul credinței cu rugăciune scurtă și valori.
-- Zonă pentru părinți: PIN local, creare/editare/ștergere profiluri, raport de progres cu activități, date și stele în funcție de scor, preferințe, mișcare redusă și limită zilnică de utilizare.
+- Zonă pentru părinți: PIN local, creare/editare/ștergere profiluri, raport de progres cu activități, date și stele în funcție de scor, backup/restaurare JSON offline, preferințe, mișcare redusă și limită zilnică de utilizare.
 - Interfață responsive, suport română/engleză în modulele principale, feedback sonor offline opțional, lectură vocală prin motorul dispozitivului și bază PWA offline-first.
 
 ## Principii de siguranță și confidențialitate
