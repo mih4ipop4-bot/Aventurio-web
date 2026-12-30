@@ -68,7 +68,7 @@ function AppLayout() {
       <span className="topbar-note">{t('tagline')}</span>
       <div className="header-actions">
         <OfflineIndicator />
-        <div className="language-switch" aria-label="Selectează limba">
+        <div className="language-switch" role="group" aria-label="Selectează limba">
           <button type="button" className={language === 'ro' ? 'selected' : ''} onClick={() => changeLanguage('ro')}>RO</button>
           <button type="button" className={language === 'en' ? 'selected' : ''} onClick={() => changeLanguage('en')}>EN</button>
         </div>
