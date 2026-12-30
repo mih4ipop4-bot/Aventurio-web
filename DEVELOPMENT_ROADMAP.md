@@ -307,3 +307,14 @@
 
 ## Stage 29 verification
 - GitHub Actions run `52774059941` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
+
+
+## Stage 29 verification
+- GitHub Actions run `52774059941` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
+
+## Stage 30 work log
+- Added 28 additional bilingual pair-matching activities, one to each level that did not already have one.
+- Every level now includes a matching challenge with three semantic pairs, shuffled right-column order, retryable wrong choices and scoring only after all pairs are correctly matched.
+- Topics include shapes, counting, habitats, letter cases, emotions, routines, syllables, punctuation, arithmetic, states of matter, geography, fractions, organs, scientific reasoning, online safety, physics and source checking.
+- Added automated coverage for all 32 levels, both languages, complete pair data and valid shuffled order. Total curriculum records: 201.
+- CI verification is pending.
