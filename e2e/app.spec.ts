@@ -1,0 +1,69 @@
+import { expect, test } from '@playwright/test'
+
+test('completes a full age-adapted learning mission', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: /Învățare/i }).click()
+
+  const curriculum = page.locator('.curriculum-path').first()
+  await expect(curriculum.getByRole('heading', { name: 'Misiuni și niveluri' })).toBeVisible()
+  await curriculum.getByRole('button', { name: 'Începe' }).click()
+  await expect(curriculum.getByRole('heading', { name: 'Detectivii culorilor' })).toBeVisible()
+
+  await curriculum.getByRole('button', { name: 'Galben' }).click()
+  await curriculum.getByRole('button', { name: /Următoarea întrebare/ }).click()
+  await curriculum.getByRole('button', { name: 'Portocaliu' }).click()
+  await curriculum.getByRole('button', { name: /Următoarea întrebare/ }).click()
+  await curriculum.getByRole('button', { name: 'Frunza' }).click()
+  await curriculum.getByRole('button', { name: /Următoarea întrebare/ }).click()
+  await curriculum.getByRole('button', { name: 'Fals' }).click()
+  await curriculum.getByRole('button', { name: /Următoarea întrebare/ }).click()
+
+  await curriculum.getByRole('button', { name: 'Umezim mâinile' }).click()
+  await curriculum.getByRole('button', { name: 'Punem săpun' }).click()
+  await curriculum.getByRole('button', { name: 'Clătim mâinile' }).click()
+  await curriculum.getByRole('button', { name: /Următoarea întrebare/ }).click()
+
+  await curriculum.getByRole('button', { name: 'Pisică' }).click()
+  await curriculum.getByRole('button', { name: 'Căsuță' }).click()
+  await curriculum.getByRole('button', { name: 'Pește' }).click()
+  await curriculum.getByRole('button', { name: 'Apă' }).click()
+  await curriculum.getByRole('button', { name: 'Pasăre' }).click()
+  await curriculum.getByRole('button', { name: 'Cuib' }).click()
+  await curriculum.getByRole('button', { name: /Următoarea întrebare/ }).click()
+
+  const letters = curriculum.locator('.curriculum-word-tiles')
+  await letters.getByRole('button', { name: 'M' }).click()
+  await letters.getByRole('button', { name: 'I' }).click()
+  await letters.getByRole('button', { name: 'A' }).click()
+  await letters.getByRole('button', { name: 'U' }).click()
+  await curriculum.getByRole('button', { name: /Verifică/ }).click()
+  await curriculum.getByRole('button', { name: /Următoarea întrebare/ }).click()
+
+  await curriculum.getByRole('spinbutton').fill('3')
+  await curriculum.getByRole('button', { name: /Verifică răspunsul/ }).click()
+  await curriculum.getByRole('button', { name: /Vezi rezultatul/ }).click()
+  await expect(curriculum.getByRole('heading', { name: 'Nivel trecut!' })).toBeVisible()
+})
+
+test('switches the learning path to English', async ({ page }) => {
+  await page.goto('/invatare')
+  await page.getByRole('button', { name: 'EN' }).click()
+  const curriculum = page.locator('.curriculum-path').first()
+  await expect(curriculum.getByRole('heading', { name: 'Missions and levels' })).toBeVisible()
+  await curriculum.getByRole('button', { name: 'Start' }).click()
+  await expect(curriculum.getByText('What color is a ripe banana?')).toBeVisible()
+})
+
+test('keeps the application shell available after the PWA is installed and the browser goes offline', async ({ page, context }) => {
+  await page.goto('/')
+  await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) throw new Error('Service workers are unavailable')
+    await navigator.serviceWorker.ready
+  })
+  await page.reload()
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.locator('.brand')).toBeVisible()
+  await expect(page.getByRole('heading', { name: /aventuri/i }).first()).toBeVisible()
+})
