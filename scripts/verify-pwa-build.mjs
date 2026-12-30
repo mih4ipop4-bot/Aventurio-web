@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 
 const base = process.env.GITHUB_ACTIONS === 'true' ? '/Aventurio-web/' : '/'
 const manifest = JSON.parse(await readFile('dist/manifest.webmanifest', 'utf8'))
+const serviceWorker = await readFile('dist/sw.js', 'utf8')
+assert.ok(serviceWorker.length > 0, 'Production build must include a service worker')
 
 assert.equal(manifest.start_url, base, 'PWA start_url must match the deployment base')
 assert.equal(manifest.scope, base, 'PWA scope must match the deployment base')
