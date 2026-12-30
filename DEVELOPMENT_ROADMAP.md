@@ -68,10 +68,8 @@
 - [x] Stage 34 — add age-adaptive bilingual science and geography discovery, offline completion tracking and responsive learning cards.
 - [x] Stage 35 — add guided, age-adaptive creative missions with bilingual briefs, step-by-step prompts and per-child offline completion tracking.
 - [x] Stage 36 — add branching bilingual interactive story adventures with meaningful choices, consequences, narration and per-child progress.
-- [ ] Stage 37 — integrate the existing logic quiz into the main game library and verify navigation, answer feedback and localization.
-- [x] Stage 35 — add guided, age-adaptive creative missions with bilingual briefs, step-by-step prompts and per-child offline completion tracking.
-
-
+- [x] Stage 37 — integrate the existing logic quiz into the main game library and verify navigation, answer feedback and localization.
+- [ ] Stage 38 — replace manual adventure checklists with age-adaptive interactive missions, answer feedback and per-child offline progress.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -395,7 +393,7 @@
 - Saves completed story choices per active child profile using the existing offline IndexedDB progress repository.
 - Integrated the new library into the existing interactive story page while preserving the original seed story.
 - Added automated coverage for bilingual content, story switching, consequence feedback and per-profile persistence.
-- Stage 36 remains pending CI verification and integration approval; final public deployment is intentionally deferred until the planned release.
+- Stage 36 CI passed and the approved PR #6 was squash-merged into main as da4986119870046d9c61de2504e5901019b8996c. Public deployment remains deferred until the planned release.
 
 
 ## Stage 37 work log — complete game library
@@ -403,4 +401,16 @@
 - Added a third game option using the established Romanian/English logic title and preserved the existing activity feedback, sound preference and per-profile offline completion behavior.
 - Updated the game-library introduction to describe all three activity types.
 - Added an automated browser-component test for opening the logic quiz and receiving correct-answer feedback.
-- Stage 37 CI verification is pending; public deployment remains deferred until the planned final release.
+- Stage 37 CI passed on commit fd26c2eed4bde191235296ccc54709f470dfa1e3; PR #7 was squash-merged into main as da5753ca38500a7a840e3cc7bf9d1e58b250729f. Public deployment remains deferred until the planned final release.
+
+
+## Stage 37 verification
+- PR #7 CI checks passed on commit fd26c2eed4bde191235296ccc54709f470dfa1e3; the change was squash-merged into main as da5753ca38500a7a840e3cc7bf9d1e58b250729f.
+- The development branch was synchronized to the merged main commit. Public deployment remains deferred until the final release.
+
+## Stage 38 work log — age-adaptive adventure missions
+- Replaced the three manually toggled adventure checklist items with 12 interactive, bilingual challenges across the four existing age bands.
+- Added age filtering from the active child profile; without a selected profile, all age tracks remain explorable.
+- Added multiple-choice answers, immediate retry feedback, short explanations, completion state and per-child IndexedDB persistence.
+- Added automated coverage for age filtering, correct/incorrect answers, profile-specific persistence and progress restoration.
+- Initial CI run #52801871145 found one unused import binding in the new module; corrected in the follow-up commit. Full verification is running again. Final public deployment remains deferred.

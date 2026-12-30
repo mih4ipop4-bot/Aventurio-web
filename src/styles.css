@@ -383,3 +383,23 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .creative-complete{margin-top:5px}.creative-complete:disabled{opacity:.72;cursor:default}
 .creative-session-note,.creative-total{color:#9a91a1;font-size:11px;line-height:1.5}.creative-total{text-align:right;font-weight:900}
 @media(max-width:600px){.creative-mission-list{grid-template-columns:1fr}.creative-mission{min-height:48px}.creative-prompt{padding:14px}.creative-prompt h3{font-size:16px}}
+
+.adventure-profile-note{max-width:760px;margin:0 auto 16px;padding:12px 15px;border-radius:13px;background:#fff8e9;color:#8b744a;font-size:12px;line-height:1.6}
+.adventure-tracks{max-width:820px;margin:0 auto;display:grid;gap:22px}
+.adventure-track>h2{margin:0 0 10px;color:#625773;font-size:16px}
+.adventure-mission{display:block;padding:0;overflow:hidden}
+.adventure-mission-open{display:flex;width:100%;align-items:center;gap:12px;padding:15px;border:0;background:transparent;text-align:left;cursor:pointer}
+.adventure-mission-open .mission-copy{display:grid;gap:4px}
+.adventure-mission-open .mission-copy strong{color:#514861;font-size:13px}
+.adventure-mission-open .mission-copy>span{color:#92899b;font-size:11px;line-height:1.5}
+.mission-status{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#f5f0fa;color:#826b9b;font-weight:900}
+.adventure-mission.mission-active{border-color:#e8c9b8;box-shadow:0 5px 18px #56466b0a}
+.adventure-challenge{padding:0 18px 18px 59px}
+.adventure-challenge h3{margin:0 0 12px;color:#514861;font-size:14px;line-height:1.6}
+.adventure-answers{display:grid;gap:8px}
+.adventure-answers button{padding:11px 13px;border:1px solid #eee8e2;border-radius:12px;background:#fff;color:#6b6179;text-align:left;font-size:12px;font-weight:700}
+.adventure-answers button:disabled{opacity:.75}
+.adventure-answers button.answer-correct{border-color:#b9dfc2;background:#f1faf2;color:#438253}
+.adventure-feedback{margin:11px 0 0;color:#b27648;font-size:12px;line-height:1.6}
+.adventure-feedback.correct{color:#438253}
+@media(max-width:620px){.adventure-mission-open{gap:9px;padding:13px}.adventure-challenge{padding:0 13px 15px}.adventure-mission-open .mission-copy>span{font-size:10px}}

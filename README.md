@@ -4,8 +4,8 @@
 
 ## Ce include versiunea curentă
 - Pagina principală cu personajele David, Liana și Gabriel.
-- Lumea Aventurilor cu misiuni și obiective de explorare.
-- Bibliotecă de jocuri: memorie și recunoașterea tiparelor.
+- Lumea Aventurilor cu 12 provocări interactive, adaptate vârstei, și progres separat pentru fiecare profil.
+- Bibliotecă de jocuri: memorie, recunoașterea tiparelor și provocări de logică.
 - Activități educaționale: trasarea întregului alfabet românesc (inclusiv Ă, Â, Î, Ș, Ț), cifre 0–9, numărare 1–10, vocabular română–engleză și logică.
 - Filtrare a lecțiilor pe grupe de vârstă: 3–4, 5–6, 7–10 și 11–12 ani.\n- Bibliotecă de vocabular română–engleză, logică și exerciții de numărare până la 10.
 - Atelier creativ pentru desen și salvarea lucrării în format SVG.
