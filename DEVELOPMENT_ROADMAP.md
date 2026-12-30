@@ -31,7 +31,6 @@
 8. Parent area and safety controls
 
 ## Stages
-- [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
 - [x] Stage 1 — initialize repository, development branch, project structure, dependencies, PWA/CI configuration and starter UI.
 - [x] Stage 1 verification — GitHub Actions passed dependency installation, TypeScript typecheck, unit tests and production build on the final Stage 1 commit (see CI run linked in the project status).
 - [x] Stage 2 — modular foundation, routing, application state, validated data models, IndexedDB schema/repositories and Romanian/English localization scaffold.
@@ -41,13 +40,14 @@
 - [x] Stage 6 — child profiles, progress, rewards and parent area.
 - [x] Stage 7 — offline foundation, accessibility and performance baseline (automated verification; real-device acceptance remains pending).
 - [x] Stage 8 — initial release-candidate documentation and CI baseline; public deployment awaits hosting configuration.
-- [x] Stage 9 — expanded age-aware learning library and tracing lessons (CI verification pending).
-- [x] Stage 10 — parent PIN gate, local settings and profile security wording (CI verification pending).
-- [x] Stage 11 — full Romanian/English localization across child and parent modules (CI verification pending).
-- [x] Stage 12 — expanded games library and configurable offline sound feedback (CI verification pending).
-- [x] Stage 13 — persistent adventure/story progress per child profile (CI verification pending).
-- [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks (CI verification pending).
-- [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9 (CI verification pending).
+- [x] Stage 9 — expanded age-aware learning library and tracing lessons.
+- [x] Stage 10 — parent PIN gate, local settings and profile security wording.
+- [x] Stage 11 — full Romanian/English localization across child and parent modules.
+- [x] Stage 12 — expanded games library and configurable offline sound feedback.
+- [x] Stage 13 — persistent adventure/story progress per child profile.
+- [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks.
+- [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9.
+- [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
 
 ## Stage 16 work log
 - Added a GitHub Pages deployment workflow that runs only after a push to the stable main branch or manual workflow dispatch.
@@ -82,25 +82,25 @@
 - Adventure mission completion is now persisted per child profile in IndexedDB and can be undone.
 - Completing the interactive seed story is recorded in the selected child’s local progress.
 - Added repository support and tests for removing an activity completion.
-- CI verification is pending.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 12 work log
 - Added a second playable game: pattern recognition, with a five-question completion reward.
 - Added a game library selector for memory matching and pattern recognition.
 - Shuffled memory cards on each new game.
 - Added short optional offline sound feedback for correct answers and activity completion; parent preference controls it.
-- CI verification is pending.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 11 work log
 - Expanded Romanian and English translations across the home page, navigation, characters, learning, games, adventure, drawing, stories, faith corner and parent dashboard.
 - Language selection is restored from local preferences on app startup.
-- CI verification is pending.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 10 work log
 - Added a first-use PIN setup and PIN verification for the parent area using PBKDF2 with a random salt.
 - Added local parent-area lock/reset controls and persisted reduced-motion and sound preferences.
 - Documented that the PIN is a casual-access barrier, not encryption of profile/progress data or device-level security.
-- CI verification is pending.
+- GitHub Actions run #236 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 8 work log
 - Added interactive exploration missions with completion tracking.
