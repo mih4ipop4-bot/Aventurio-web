@@ -22,6 +22,12 @@ describe('learning hub',()=>{
   expect(screen.getByRole('button',{name:'M'})).toBeInTheDocument()
   expect(screen.getByRole('button',{name:'S'})).toBeInTheDocument()
  })
+ it('offers the complete Romanian alphabet for primary learners',async()=>{
+  render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
+  await screen.findByRole('heading',{name:/urmărește litera l/i})
+  fireEvent.change(screen.getByLabelText(/alege grupa de vârstă/i),{target:{value:'primary'}})
+  for(const letter of ['A','Ă','Â','Î','Ș','Ț','Z'])expect(screen.getByRole('button',{name:letter})).toBeInTheDocument()
+ })
  it('includes counting, vocabulary and logic activities',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
   expect(await screen.findByRole('heading',{name:/câte obiecte vezi/i})).toBeInTheDocument()
