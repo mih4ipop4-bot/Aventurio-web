@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { profileRepository } from '../data/profileRepository'
 import { progressRepository } from '../data/progressRepository'
 import type { ActivityProgress, ChildProfile } from '../domain/models'
@@ -14,22 +14,30 @@ export function ParentDashboard() {
   const [avatar, setAvatar] = useState(avatars[0])
   const [error, setError] = useState('')
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null)
+  const mounted = useRef(true)
   const activeProfileId = useAppStore((state) => state.activeProfileId)
   const setActiveProfile = useAppStore((state) => state.setActiveProfile)
   const activeProfile = profiles.find((profile) => profile.id === activeProfileId) ?? null
 
   async function refreshProfiles() {
     const items = await profileRepository.list()
+    if (!mounted.current) return
     setProfiles(items)
     if (activeProfileId && !items.some((item) => item.id === activeProfileId)) setActiveProfile(null)
     if (!activeProfileId && items.length > 0) setActiveProfile(items[0].id)
   }
 
-  useEffect(() => { void refreshProfiles() }, [])
+  useEffect(() => {
+    mounted.current = true
+    void refreshProfiles()
+    return () => { mounted.current = false }
+  }, [])
 
   useEffect(() => {
     if (!activeProfileId) { setProgress([]); return }
-    void progressRepository.listForProfile(activeProfileId).then(setProgress)
+    void progressRepository.listForProfile(activeProfileId).then((items) => {
+      if (mounted.current) setProgress(items)
+    })
   }, [activeProfileId, profiles.length])
 
   async function addProfile(event: FormEvent<HTMLFormElement>) {
