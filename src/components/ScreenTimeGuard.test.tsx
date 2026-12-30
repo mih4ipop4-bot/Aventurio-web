@@ -1,5 +1,5 @@
 import {afterEach,beforeEach,describe,expect,it} from 'vitest'
-import {render,screen,waitFor} from '@testing-library/react'
+import {fireEvent,render,screen,waitFor} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import {ScreenTimeGuard} from './ScreenTimeGuard'
 import {settingsRepository} from '../data/settingsRepository'
@@ -41,5 +41,19 @@ describe('daily screen-time guard',()=>{
   await settingsRepository.save({language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:1})
   window.dispatchEvent(new Event('aventurio-settings-changed'))
   await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument(),{timeout:2000})
+ })
+ it('focuses the parent link and keeps keyboard focus inside the screen-time alert',async()=>{
+  localStorage.setItem(todayKey(),'1')
+  render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={60_000}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
+  const dialog=await screen.findByRole('alertdialog')
+  const parentLink=screen.getByRole('link')
+  await waitFor(()=>expect(parentLink).toHaveFocus())
+  fireEvent.keyDown(parentLink,{key:'Tab'})
+  expect(parentLink).toHaveFocus()
+  fireEvent.keyDown(parentLink,{key:'Tab',shiftKey:true})
+  expect(parentLink).toHaveFocus()
+  fireEvent.keyDown(parentLink,{key:'Escape'})
+  expect(dialog).toBeInTheDocument()
+  expect(parentLink).toHaveFocus()
  })
 })

@@ -269,3 +269,36 @@ test('requires confirmation before deleting a child profile', async ({ page }) =
   await expect(page.locator('.profile-list')).toHaveCount(0)
   await expect(page.getByText('Încă nu există profiluri.')).toBeVisible()
 })
+
+
+test('keeps the daily screen-time alert accessible and non-dismissible by keyboard', async ({ page }) => {
+  await page.goto('parinti')
+  await page.getByLabel('PIN', { exact: true }).fill('1234')
+  await page.getByLabel('Confirmă PIN-ul').fill('1234')
+  await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+  await page.locator('.parent-settings select').selectOption('15')
+  await page.getByRole('button', { name: 'Blochează zona părinților' }).click()
+
+  await page.evaluate(() => {
+    const now = new Date()
+    const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    localStorage.setItem(`aventurio-screen-time-${day}`, '15')
+  })
+  await page.goto('./')
+
+  const dialog = page.getByRole('alertdialog')
+  await expect(dialog).toBeVisible()
+  const parentLink = dialog.getByRole('link')
+  await expect(parentLink).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(parentLink).toBeFocused()
+  await page.keyboard.press('Shift+Tab')
+  await expect(parentLink).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeVisible()
+  await expect(parentLink).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/parinti$/)
+  await expect(page.getByRole('alertdialog')).toHaveCount(0)
+})
