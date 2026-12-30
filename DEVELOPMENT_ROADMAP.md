@@ -57,6 +57,7 @@
 - [x] Stage 23 — multi-format curriculum activities: multiple choice, true/false reasoning and ordered-step tasks; display all age paths when no age filter is selected.
 - [x] Stage 24 — expand the curriculum to eight levels per age group, with additional age-appropriate language, mathematics, science, geography, reasoning and life-skills challenges.
 - [x] Stage 25 — add interactive pair-matching challenges with shuffled options, retry on incorrect pairs and score only after all pairs are correctly matched.
+- [x] Stage 26 — add bilingual word-building challenges with shuffled letter tiles, editable attempts and exact-answer scoring.
 
 
 ## Stage 22 work log
@@ -266,4 +267,5 @@
 - Children select letter tiles in sequence, can clear and retry incorrect arrangements, and earn the point only after the exact word is formed.
 - Added responsive, touch-friendly letter-tile and answer-slot styling.
 - Added automated checks for all four bilingual word datasets, letter completeness, incorrect-order retry and successful scoring.
-- GitHub Actions run `52772080135` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+- Corrected the Romanian science term to GRAVITAȚIE.
+- GitHub Actions run `52772080135` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification; final terminology and roadmap verification are pending in run `52772274650`.
