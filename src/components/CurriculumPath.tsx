@@ -23,6 +23,7 @@ export function CurriculumPath({ ageGroup }: Props) {
   const [saving, setSaving] = useState(false)
   const activeLevel = track.levels.find(level => level.id === activeLevelId)
   const question = activeLevel?.questions[questionIndex]
+  const requiredCorrect = activeLevel ? Math.ceil(activeLevel.questions.length * 2 / 3) : 0
   const copy = (ro: string, en: string) => language === 'en' ? en : ro
 
   useEffect(() => {
@@ -75,7 +76,7 @@ export function CurriculumPath({ ageGroup }: Props) {
       return
     }
     const finalScore = Math.round((correctCount / activeLevel.questions.length) * 100)
-    const passed = finalScore >= 67
+    const passed = correctCount >= requiredCorrect
     setResult(passed ? 'passed' : 'retry')
     if (passed) {
       setCompleted(items => items.includes(activeLevel.id) ? items : [...items, activeLevel.id])
@@ -99,7 +100,7 @@ export function CurriculumPath({ ageGroup }: Props) {
         <ReadAloudButton text={language === 'en' ? question.promptEn : question.promptRo} />
         {question.kind === 'sequence' ? <><p className="curriculum-instruction">{copy('Selectează elementele în ordinea corectă.', 'Select the items in the correct order.')}</p><div className="curriculum-options curriculum-sequence">{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null || selectedSequence.includes(index)} className={selectedSequence.includes(index) ? 'selected' : ''} onClick={() => chooseSequenceItem(index)}><span>{selectedSequence.includes(index) ? selectedSequence.indexOf(index) + 1 : '＋'}</span>{option}</button>)}</div><p className="curriculum-sequence-progress">{copy('Pași selectați:', 'Steps selected:')} {selectedSequence.length}/{question.sequenceAnswer?.length ?? 0}</p></> : <div className={'curriculum-options' + (question.kind === 'true-false' ? ' curriculum-true-false' : '')}>{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null} className={selectedAnswer === index ? (isCorrect ? 'correct' : 'incorrect') : ''} onClick={() => chooseAnswer(index)}>{option}</button>)}</div>}
         {selectedAnswer !== null && <div className="curriculum-feedback" role="status"><strong>{isCorrect ? copy('Corect! Bravo!', 'Correct! Well done!') : copy('Mai încearcă data viitoare!', 'Keep practising!')}</strong><span>{language === 'en' ? question.explanationEn : question.explanationRo}</span><button type="button" className="learning-action" onClick={() => void advance()}>{questionIndex === activeLevel.questions.length - 1 ? copy('Vezi rezultatul', 'See result') : copy('Următoarea întrebare', 'Next question')} →</button></div>}
-      </> : <div className="curriculum-result" role="status"><span className="curriculum-result-icon">{result === 'passed' ? '🏆' : '💪'}</span><h3>{result === 'passed' ? copy('Nivel trecut!', 'Level completed!') : copy('Mai exersăm?', 'Try again?')}</h3><p>{copy('Ai răspuns corect la', 'You answered correctly')} {correctCount} {copy('din', 'out of')} {activeLevel.questions.length} {copy('întrebări.', 'questions.')} {result === 'passed' ? copy('Ai câștigat o stea și ai deblocat următorul nivel!', 'You earned a star and unlocked the next level!') : copy('Ai nevoie de cel puțin 2 răspunsuri corecte. Reia misiunea!', 'You need at least 2 correct answers. Try the mission again!')}</p><button type="button" className="learning-action" onClick={() => setActiveLevelId(null)}>{copy('Înapoi la traseu', 'Back to path')} →</button></div>}
+      </> : <div className="curriculum-result" role="status"><span className="curriculum-result-icon">{result === 'passed' ? '🏆' : '💪'}</span><h3>{result === 'passed' ? copy('Nivel trecut!', 'Level completed!') : copy('Mai exersăm?', 'Try again?')}</h3><p>{copy('Ai răspuns corect la', 'You answered correctly')} {correctCount} {copy('din', 'out of')} {activeLevel.questions.length} {copy('întrebări.', 'questions.')} {result === 'passed' ? copy('Ai câștigat o stea și ai deblocat următorul nivel!', 'You earned a star and unlocked the next level!') : copy(`Ai nevoie de cel puțin ${requiredCorrect} răspunsuri corecte. Reia misiunea!`, `You need at least ${requiredCorrect} correct answers. Try the mission again!`)}</p><button type="button" className="learning-action" onClick={() => setActiveLevelId(null)}>{copy('Înapoi la traseu', 'Back to path')} →</button></div>}
       {saving && <p role="status">{copy('Salvăm progresul…', 'Saving progress…')}</p>}
     </section>
   }
