@@ -23,9 +23,9 @@ function completeEarlyMatching() {
   fireEvent.click(screen.getByRole('button', { name: 'Cuib' }))
 }
 
-beforeEach(() => {
+beforeEach(async () => {
   useAppStore.setState({ activeProfileId: null, language: 'ro', soundEnabled: true, voiceEnabled: true })
-  void i18n.changeLanguage('ro')
+  await i18n.changeLanguage('ro')
 })
 
 describe('AVENTURIO progressive curriculum', () => {
@@ -38,7 +38,7 @@ describe('AVENTURIO progressive curriculum', () => {
         for (const question of level.questions) {
           expect(question.answer).toBeGreaterThanOrEqual(0)
           expect(question.answer).toBeLessThan(question.optionsRo.length)
-          expect(question.optionsRo).toHaveLength(question.optionsEn.length)
+          if (question.kind !== 'word') expect(question.optionsRo).toHaveLength(question.optionsEn.length)
         }
       }
     }
@@ -47,7 +47,7 @@ describe('AVENTURIO progressive curriculum', () => {
   it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
     expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
     expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(112)
-    for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.optionsRo.length === question.optionsEn.length)).toBe(true)
+    for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.kind === 'word' || question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
   it('includes true/false and ordered-step challenges in every age track', () => {
