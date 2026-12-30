@@ -42,6 +42,12 @@ export function ParentDashboard() {
   }, [])
 
   useEffect(() => {
+    void settingsRepository.get().then((saved) => {
+      if (mounted.current) { setAppSettings(saved); setSettingsReady(true) }
+    }).catch(() => setSettingsReady(true))
+  }, [])
+
+  useEffect(() => {
     if (!activeProfileId) { setProgress([]); return }
     void progressRepository.listForProfile(activeProfileId).then((items) => {
       if (mounted.current) setProgress(items)
