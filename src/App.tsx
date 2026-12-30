@@ -9,6 +9,7 @@ import { CharacterCard } from './components/CharacterCard'
 import { WorldCard } from './components/WorldCard'
 import { SectionHeading } from './components/SectionHeading'
 import { OfflineIndicator } from './components/OfflineIndicator'
+import { ScreenTimeGuard } from './components/ScreenTimeGuard'
 
 const GamesHub = lazy(() => import('./components/GamesHub').then((module) => ({ default: module.GamesHub })))
 const LearningHub = lazy(() => import('./components/LearningHub').then((module) => ({ default: module.LearningHub })))
@@ -85,7 +86,7 @@ function AppLayout() {
     </header>
     <div id="main-content" tabIndex={-1}>
     <Suspense fallback={<div className="route-loading" role="status">Se pregătește aventura…</div>}>
-    <Routes>
+    <ScreenTimeGuard><Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/aventuri" element={<AdventureWorld />} />
       <Route path="/jocuri" element={<GamesHub />} />
