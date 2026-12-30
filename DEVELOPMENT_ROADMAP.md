@@ -77,7 +77,8 @@
 - [x] Stage 43 — add browser-level backup export/restore round-trip coverage, including PIN exclusion and preservation.
 - [x] Stage 44 — verify offline activity completion, persistence after reload and progress isolation between multiple child profiles.
 - [x] Stage 45 — require explicit parent confirmation before deleting a child profile and its associated progress.
-- [ ] Stage 46 — complete keyboard focus management for the profile-deletion confirmation dialog.
+- [x] Stage 46 — complete keyboard focus management for the profile-deletion confirmation dialog.
+- [ ] Stage 47 — harden daily screen-time enforcement and verify background, unlimited and live-setting-change behavior.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -486,4 +487,10 @@
 - Keeps Escape as a safe cancellation action while deletion is not in progress.
 - Restores focus to the exact delete control that opened the dialog after cancellation.
 - Adds Playwright keyboard-only coverage for initial focus, both Tab directions, Escape cancellation and focus restoration.
-- CI verification pending; final public deployment remains deferred.
+- PR #16 passed both CI checks (#52810715947 and #52810736498) and was squash-merged into main as f8ded95e011a0e83ca5b7326496ee8328cee63ed. Final public deployment remains deferred.
+
+
+## Stage 47 work log — daily screen-time enforcement reliability
+- Expands automated coverage for hidden-tab pause behavior, unlimited mode and immediate application of parent setting changes.
+- Retains the parent-area bypass and daily limit blocking checks.
+- Final stable-branch CI verification and public deployment remain pending/deferred.
