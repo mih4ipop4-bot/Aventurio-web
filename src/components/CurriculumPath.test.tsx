@@ -6,6 +6,14 @@ import { curriculumTracks } from '../domain/curriculum'
 import { CurriculumPath } from './CurriculumPath'
 import { useAppStore } from '../state/useAppStore'
 
+function completeEarlyWord() {
+  fireEvent.click(screen.getByRole('button', { name: 'M' }))
+  fireEvent.click(screen.getByRole('button', { name: 'A' }))
+  fireEvent.click(screen.getByRole('button', { name: 'I' }))
+  fireEvent.click(screen.getByRole('button', { name: 'U' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Verifică' }))
+}
+
 function completeEarlyMatching() {
   fireEvent.click(screen.getByRole('button', { name: 'Pisică' }))
   fireEvent.click(screen.getByRole('button', { name: 'Căsuță' }))
@@ -38,7 +46,7 @@ describe('AVENTURIO progressive curriculum', () => {
 
   it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
     expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
-    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(108)
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(112)
     for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
@@ -60,6 +68,47 @@ describe('AVENTURIO progressive curriculum', () => {
     }
   })
 
+
+  it('includes bilingual word-building challenges with complete letter sets in every age track', () => {
+    for (const track of curriculumTracks) {
+      const challenge = track.levels[0].questions.find(question => question.kind === 'word')
+      expect(challenge?.wordLettersRo?.length).toBeGreaterThan(2)
+      expect(challenge?.wordLettersEn?.length).toBeGreaterThan(2)
+      expect(challenge?.wordLettersRo?.length).toBe(challenge?.wordAnswerRo?.length)
+      expect(challenge?.wordLettersEn?.length).toBe(challenge?.wordAnswerEn?.length)
+      expect([...challenge!.wordLettersRo!].sort()).toEqual([...challenge!.wordAnswerRo!].sort())
+      expect([...challenge!.wordLettersEn!].sort()).toEqual([...challenge!.wordAnswerEn!].sort())
+    }
+  })
+
+  it('scores a word only after the letters are arranged correctly and allows retry', async () => {
+    render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Galben' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Portocaliu' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Frunza' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fals' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Umezim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Punem săpun/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyMatching()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'U' }))
+    fireEvent.click(screen.getByRole('button', { name: 'M' }))
+    fireEvent.click(screen.getByRole('button', { name: 'A' }))
+    fireEvent.click(screen.getByRole('button', { name: 'I' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Verifică' }))
+    expect(screen.getByText('Ordinea nu este corectă. Poți rearanja literele și încerca din nou.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Șterge și încearcă din nou' }))
+    completeEarlyWord()
+    expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
+  })
+
   it('unlocks the next level only after a passing challenge score', async () => {
     render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
     expect(screen.getByRole('button', { name: 'Începe' })).toBeInTheDocument()
@@ -79,6 +128,8 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     completeEarlyMatching()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyWord()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
 
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
@@ -106,6 +157,8 @@ describe('AVENTURIO progressive curriculum', () => {
     expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     completeEarlyMatching()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyWord()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
   })
@@ -137,6 +190,8 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pasăre' }))
     fireEvent.click(screen.getByRole('button', { name: 'Cuib' }))
     expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyWord()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
   })
@@ -157,6 +212,8 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
     fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
     completeEarlyMatching()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyWord()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Mai exersăm?')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
