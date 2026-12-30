@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
 import i18n from '../i18n'
 import { useAppStore } from '../state/useAppStore'
+import { progressRepository } from '../data/progressRepository'
 import { ScienceGeographyDiscovery, scienceGeographyTracks } from './ScienceGeographyDiscovery'
 
 vi.mock('../data/progressRepository', () => ({ progressRepository: { recordCompletion: vi.fn() } }))
@@ -51,6 +52,18 @@ describe('age-adaptive science and geography discovery', () => {
     fireEvent.click(within(card).getByRole('button', { name: 'Un curcubeu' }))
     expect(within(card).getByText(/Ai terminat: 3 din 3/)).toBeInTheDocument()
     expect(within(card).getByRole('button', { name: /Reia exercițiile/ })).toBeInTheDocument()
+  })
+
+  it('saves the completed subject score to the active child profile', () => {
+    useAppStore.setState({ activeProfileId: 'child-1' })
+    render(<I18nextProvider i18n={i18n}><ScienceGeographyDiscovery ageGroup="early" /></I18nextProvider>)
+    const card = screen.getByRole('region', { name: /Exploratori de știință și geografie/ })
+    fireEvent.click(within(card).getByRole('button', { name: 'Rădăcina' }))
+    fireEvent.click(within(card).getByRole('button', { name: /Următorul exercițiu/ }))
+    fireEvent.click(within(card).getByRole('button', { name: 'Câinele' }))
+    fireEvent.click(within(card).getByRole('button', { name: /Următorul exercițiu/ }))
+    fireEvent.click(within(card).getByRole('button', { name: 'Un curcubeu' }))
+    expect(progressRepository.recordCompletion).toHaveBeenCalledWith('child-1', 'discovery-early-science', 100)
   })
 
   it('localizes the discovery activity in English', async () => {
