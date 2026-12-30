@@ -64,8 +64,7 @@ function AppLayout() {
   const setLanguage = useAppStore((state) => state.setLanguage)
   const setSoundEnabled = useAppStore((state) => state.setSoundEnabled)
   useEffect(() => { void i18n.changeLanguage(language) }, [i18n, language])
-  useEffect(() => { void settingsRepository.get().then(settings => { document.documentElement.dataset.reducedMotion = String(settings.reducedMotion); setSoundEnabled(settings.soundEnabled) }) }, [])
-  useEffect(() => { void i18n.changeLanguage(language) }, [i18n, language])
+  useEffect(() => { void settingsRepository.get().then(settings => { document.documentElement.dataset.reducedMotion = String(settings.reducedMotion); setSoundEnabled(settings.soundEnabled) }) }, [setSoundEnabled])
   const changeLanguage = (next: 'ro' | 'en') => {
     setLanguage(next)
     void i18n.changeLanguage(next)
