@@ -87,7 +87,8 @@
 - [x] Stage 53 — expand the games library with a bilingual word-and-category detective challenge.
 - [x] Stage 54 — expand interactive stories with science, nature and environmental responsibility themes.
 - [x] Stage 55 — add locally saved, named creative projects with reopen and delete controls.
-- [ ] Stage 56 — adapt Word Detective challenge length and difficulty to the active child's age group.
+- [x] Stage 56 — adapt Word Detective challenge length and difficulty to the active child's age group.
+- [ ] Stage 57 — add parent progress filtering by learning area, with localized category labels.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -570,4 +571,12 @@
 - Adds higher-level classification questions about vertebrates, renewable energy and polygons.
 - Keeps a separate completion record for each age band and resets the round state when the active profile changes.
 - Adds automated coverage for age-specific challenge selection.
+- PR #26 passed both CI checks after making the age-label assertion wait for asynchronous profile loading; it was squash-merged as cd6a04e5198a12699a4dc202a494bbc97b3e6f65. Main CI run #52830560009 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 57 work log — parent progress filters
+- Adds a localized area filter to the parent progress report, using the existing activity presentation categories.
+- Supports filtering by games, learning, stories, creative work, adventures and other recorded categories as applicable to the child's activity history.
+- Resets the filter when the active child changes and shows a localized empty state when a category has no entries.
+- Adds automated coverage for selecting a category and verifying unrelated activities are hidden.
 - CI and merge verification pending; public deployment remains deferred.
