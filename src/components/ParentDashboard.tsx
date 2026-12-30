@@ -1,167 +1,37 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { profileRepository } from '../data/profileRepository'
-import { settingsRepository } from '../data/settingsRepository'
-import { createParentPin, verifyParentPin } from '../domain/parentPin'
-import { progressRepository } from '../data/progressRepository'
-import type { ActivityProgress, AppSettings, ChildProfile } from '../domain/models'
-import { useAppStore } from '../state/useAppStore'
-
-const avatars = ['🦊', '🐼', '🐻', '🐰', '🦁', '🐸', '🦄', '🐨']
-
-export function ParentDashboard() {
-  const [profiles, setProfiles] = useState<ChildProfile[]>([])
-  const [progress, setProgress] = useState<ActivityProgress[]>([])
-  const [name, setName] = useState('')
-  const [age, setAge] = useState(6)
-  const [avatar, setAvatar] = useState(avatars[0])
-  const [error, setError] = useState('')
-  const [editingProfileId, setEditingProfileId] = useState<string | null>(null)
-  const [appSettings, setAppSettings] = useState<AppSettings>({ language: 'ro', soundEnabled: true, reducedMotion: false })
-  const [settingsReady, setSettingsReady] = useState(false)
-  const [unlocked, setUnlocked] = useState(false)
-  const [pin, setPin] = useState('')
-  const [confirmPin, setConfirmPin] = useState('')
-  const [pinError, setPinError] = useState('')
-  const mounted = useRef(true)
-  const activeProfileId = useAppStore((state) => state.activeProfileId)
-  const setActiveProfile = useAppStore((state) => state.setActiveProfile)
-  const activeProfile = profiles.find((profile) => profile.id === activeProfileId) ?? null
-
-  async function refreshProfiles() {
-    const items = await profileRepository.list()
-    if (!mounted.current) return
-    setProfiles(items)
-    if (activeProfileId && !items.some((item) => item.id === activeProfileId)) setActiveProfile(null)
-    if (!activeProfileId && items.length > 0) setActiveProfile(items[0].id)
-  }
-
-  useEffect(() => {
-    mounted.current = true
-    void refreshProfiles()
-    return () => { mounted.current = false }
-  }, [])
-
-  useEffect(() => {
-    void settingsRepository.get().then((saved) => {
-      if (mounted.current) { setAppSettings(saved); setSettingsReady(true) }
-    }).catch(() => setSettingsReady(true))
-  }, [])
-
-  useEffect(() => {
-    if (!activeProfileId) { setProgress([]); return }
-    void progressRepository.listForProfile(activeProfileId).then((items) => {
-      if (mounted.current) setProgress(items)
-    })
-  }, [activeProfileId, profiles.length])
-
-
-  async function submitParentPin(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setPinError('')
-    try {
-      if (appSettings.parentPinHash && appSettings.parentPinSalt) {
-        const valid = await verifyParentPin(pin, appSettings.parentPinSalt, appSettings.parentPinHash)
-        if (!valid) { setPinError('PIN incorect. Încearcă din nou.'); setPin(''); return }
-        setUnlocked(true)
-        setPin('')
-        return
-      }
-      if (pin !== confirmPin) { setPinError('Cele două coduri PIN nu coincid.'); return }
-      const credentials = await createParentPin(pin)
-      const next = { ...appSettings, ...credentials }
-      await settingsRepository.save(next)
-      setAppSettings(next)
-      setUnlocked(true)
-      setPin('')
-      setConfirmPin('')
-    } catch {
-      setPinError('Nu am putut configura PIN-ul. Folosește 4–8 cifre și încearcă din nou.')
-    }
-  }
-
-  async function updateSetting<K extends keyof AppSettings>(key: K, value: AppSettings[K]) {
-    const next = { ...appSettings, [key]: value }
-    setAppSettings(next)
-    await settingsRepository.save(next)
-  }
-
-  async function addProfile(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const cleanName = name.trim()
-    if (!cleanName) { setError('Scrie prenumele copilului.'); return }
-    const now = new Date().toISOString()
-    const existing = profiles.find((item) => item.id === editingProfileId)
-    const profile: ChildProfile = {
-      id: existing?.id ?? crypto.randomUUID(),
-      name: cleanName,
-      age,
-      avatar,
-      createdAt: existing?.createdAt ?? now,
-      updatedAt: now
-    }
-    try {
-      await profileRepository.save(profile)
-      setName('')
-      setEditingProfileId(null)
-      setError('')
-      setActiveProfile(profile.id)
-      await refreshProfiles()
-    } catch {
-      setError('Profilul nu a putut fi salvat. Verifică datele și încearcă din nou.')
-    }
-  }
-
-  function editProfile(profile: ChildProfile) {
-    setEditingProfileId(profile.id)
-    setName(profile.name)
-    setAge(profile.age)
-    setAvatar(profile.avatar)
-    setError('')
-  }
-
-  async function removeProfile(profile: ChildProfile) {
-    await profileRepository.remove(profile.id)
-    if (activeProfileId === profile.id) setActiveProfile(null)
-    await refreshProfiles()
-  }
-
-  if (!settingsReady) return <main className="app-shell parent-dashboard"><p role="status">Se încarcă setările familiei…</p></main>
-
-  if (!unlocked) return <main className="app-shell parent-dashboard"><section className="parent-gate"><div className="faith-icon">🔐</div><span className="eyebrow">SPAȚIUL FAMILIEI</span><h1>{appSettings.parentPinHash ? 'Acces pentru părinți' : 'Configurează accesul părinților'}</h1><p>{appSettings.parentPinHash ? 'Introdu PIN-ul pentru a deschide zona părinților.' : 'Alege un PIN de 4–8 cifre pentru a împiedica accesul accidental al copiilor la setări.'}</p><form className="pin-form" onSubmit={(event) => void submitParentPin(event)}><label htmlFor="parent-pin">PIN</label><input id="parent-pin" type="password" inputMode="numeric" pattern="[0-9]{4,8}" minLength={4} maxLength={8} autoComplete="off" value={pin} onChange={(event) => setPin(event.target.value.replace(/\\D/g, '').slice(0,8))} required />{!appSettings.parentPinHash && <><label htmlFor="parent-pin-confirm">Confirmă PIN-ul</label><input id="parent-pin-confirm" type="password" inputMode="numeric" pattern="[0-9]{4,8}" minLength={4} maxLength={8} autoComplete="off" value={confirmPin} onChange={(event) => setConfirmPin(event.target.value.replace(/\\D/g, '').slice(0,8))} required /></>}{pinError && <p className="form-error" role="alert">{pinError}</p>}<button type="submit" className="learning-action">{appSettings.parentPinHash ? 'Deblochează zona părinților' : 'Salvează PIN-ul'}</button></form><p className="privacy-note">PIN-ul este derivat cu PBKDF2 și păstrat local. Acesta este un control împotriva accesului accidental, nu o protecție a datelor împotriva accesului tehnic la dispozitiv.</p></section></main>
-
-  return <main className="app-shell parent-dashboard">
-    <div className="parent-intro"><span className="eyebrow">SPAȚIUL FAMILIEI</span><h1>Zona părinților</h1><p>Profilurile și progresul sunt păstrate local pe acest dispozitiv.</p></div>
-    <div className="parent-layout">
-      <section className="parent-panel">
-        <div className="parent-panel-heading"><div><span className="eyebrow">MICII EXPLORATORI</span><h2>Profilurile copiilor</h2></div><span>👨‍👩‍👧‍👦</span></div>
-        {profiles.length === 0 ? <p className="empty-profiles">Încă nu există profiluri. Creează primul profil pentru a începe să salvezi progresul.</p> :
-          <div className="profile-list">{profiles.map((profile) => <article className={`profile-item ${activeProfileId === profile.id ? 'active' : ''}`} key={profile.id}>
-            <button type="button" className="profile-select" onClick={() => setActiveProfile(profile.id)}><span className="profile-avatar">{profile.avatar}</span><span className="profile-copy"><strong>{profile.name}</strong><small>{profile.age} ani {activeProfileId === profile.id ? '• Profil activ' : ''}</small></span></button>
-            <div className="profile-actions"><button type="button" className="profile-edit" onClick={() => editProfile(profile)}>Editează</button><button type="button" className="profile-delete" aria-label={`Șterge profilul ${profile.name}`} onClick={() => void removeProfile(profile)}>Șterge</button></div>
-          </article>)}</div>}
-        <form className="profile-form" onSubmit={(event) => void addProfile(event)}>
-          <h3>{editingProfileId ? 'Editează profilul' : 'Adaugă un profil nou'}</h3>
-          <label htmlFor="child-name">Prenumele copilului</label>
-          <input id="child-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} placeholder="Ex.: Alex" required />
-          <label htmlFor="child-age">Vârsta</label>
-          <select id="child-age" value={age} onChange={(event) => setAge(Number(event.target.value))}>{Array.from({ length: 10 }, (_, index) => index + 3).map((value) => <option value={value} key={value}>{value} ani</option>)}</select>
-          <span className="avatar-label">Alege un avatar</span>
-          <div className="avatar-picker">{avatars.map((item) => <button type="button" key={item} className={avatar === item ? 'chosen' : ''} onClick={() => setAvatar(item)} aria-label={`Avatar ${item}`} aria-pressed={avatar === item}>{item}</button>)}</div>
-          {error && <p className="form-error" role="alert">{error}</p>}
-          <button type="submit" className="learning-action">{editingProfileId ? 'Salvează modificările' : '+ Creează profil'}</button>
-          {editingProfileId && <button type="button" className="profile-cancel" onClick={() => { setEditingProfileId(null); setName(''); setError('') }}>Anulează editarea</button>}
-        </form>
-      </section>
-      <section className="parent-panel progress-panel">
-        <div className="parent-panel-heading"><div><span className="eyebrow">EVOLUȚIE ȘI RECOMPENSE</span><h2>Progresul copilului</h2></div><span>🏆</span></div>
-        {!activeProfile ? <p className="empty-profiles">Selectează sau creează un profil pentru a vedea progresul activităților.</p> : <>
-          <div className="active-child"><span>{activeProfile.avatar}</span><div><strong>{activeProfile.name}</strong><small>{activeProfile.age} ani • profil selectat</small></div></div>
-          <div className="progress-stats"><div><strong>{progress.filter((item) => item.completed).length}</strong><span>activități încheiate</span></div><div><strong>{progress.filter((item) => item.completed).length} ⭐</strong><span>steluțe câștigate</span></div></div>
-          <h3 className="recent-title">Activități recente</h3>
-          {progress.length === 0 ? <p className="empty-profiles">Progresul va apărea aici după primele activități.</p> : <ul className="progress-list">{progress.map((item) => <li key={item.id}><span>🌟</span><span>{item.activityId === 'memory-match' ? 'Găsește perechile' : item.activityId}</span><strong>{item.score}%</strong></li>)}</ul>}
-        </>}
-        <p className="privacy-note">🔒 Date locale pe acest dispozitiv. Zona părinților nu reprezintă autentificare securizată.</p>
-      </section>
-    </div>
-  </main>
+import {useEffect,useRef,useState,type FormEvent} from 'react'
+import {useTranslation} from 'react-i18next'
+import {profileRepository} from '../data/profileRepository'
+import {progressRepository} from '../data/progressRepository'
+import {settingsRepository} from '../data/settingsRepository'
+import {createParentPin,verifyParentPin} from '../domain/parentPin'
+import type {ActivityProgress,AppSettings,ChildProfile} from '../domain/models'
+import {useAppStore} from '../state/useAppStore'
+const avatars=['🦊','🐼','🐻','🐰','🦁','🐸','🦄','🐨']
+export function ParentDashboard(){
+ const{t}=useTranslation()
+ const[profiles,setProfiles]=useState<ChildProfile[]>([]),[progress,setProgress]=useState<ActivityProgress[]>([]),[name,setName]=useState(''),[age,setAge]=useState(6),[avatar,setAvatar]=useState(avatars[0]),[error,setError]=useState(''),[editingProfileId,setEditingProfileId]=useState<string|null>(null)
+ const[appSettings,setAppSettings]=useState<AppSettings>({language:'ro',soundEnabled:true,reducedMotion:false}),[settingsReady,setSettingsReady]=useState(false),[unlocked,setUnlocked]=useState(false),[pin,setPin]=useState(''),[confirmPin,setConfirmPin]=useState(''),[pinError,setPinError]=useState('')
+ const mounted=useRef(true),activeProfileId=useAppStore(s=>s.activeProfileId),setActiveProfile=useAppStore(s=>s.setActiveProfile),activeProfile=profiles.find(profile=>profile.id===activeProfileId)??null
+ async function refreshProfiles(){const items=await profileRepository.list();if(!mounted.current)return;setProfiles(items);if(activeProfileId&&!items.some(item=>item.id===activeProfileId))setActiveProfile(null);if(!activeProfileId&&items.length>0)setActiveProfile(items[0].id)}
+ useEffect(()=>{mounted.current=true;void refreshProfiles();return()=>{mounted.current=false}},[])
+ useEffect(()=>{void settingsRepository.get().then(saved=>{if(mounted.current){setAppSettings(saved);setSettingsReady(true)}}).catch(()=>setSettingsReady(true))},[])
+ useEffect(()=>{if(!activeProfileId){setProgress([]);return}void progressRepository.listForProfile(activeProfileId).then(items=>{if(mounted.current)setProgress(items)})},[activeProfileId,profiles.length])
+ async function submitParentPin(event:FormEvent<HTMLFormElement>){event.preventDefault();setPinError('');try{if(appSettings.parentPinHash&&appSettings.parentPinSalt){const valid=await verifyParentPin(pin,appSettings.parentPinSalt,appSettings.parentPinHash);if(!valid){setPinError(t('parentsPage.pinWrong'));setPin('');return}setUnlocked(true);setPin('');return}if(pin!==confirmPin){setPinError(t('parentsPage.pinMismatch'));return}const credentials=await createParentPin(pin),next={...appSettings,...credentials};await settingsRepository.save(next);setAppSettings(next);setUnlocked(true);setPin('');setConfirmPin('')}catch{setPinError(t('parentsPage.pinError'))}}
+ async function updateSetting<K extends keyof AppSettings>(key:K,value:AppSettings[K]){const next={...appSettings,[key]:value};setAppSettings(next);await settingsRepository.save(next)}
+ async function addProfile(event:FormEvent<HTMLFormElement>){event.preventDefault();const cleanName=name.trim();if(!cleanName){setError(t('parentsPage.nameError'));return}const now=new Date().toISOString(),existing=profiles.find(item=>item.id===editingProfileId),profile:ChildProfile={id:existing?.id??crypto.randomUUID(),name:cleanName,age,avatar,createdAt:existing?.createdAt??now,updatedAt:now};try{await profileRepository.save(profile);setName('');setEditingProfileId(null);setError('');setActiveProfile(profile.id);await refreshProfiles()}catch{setError(t('parentsPage.saveError'))}}
+ function editProfile(profile:ChildProfile){setEditingProfileId(profile.id);setName(profile.name);setAge(profile.age);setAvatar(profile.avatar);setError('')}
+ async function removeProfile(profile:ChildProfile){await profileRepository.remove(profile.id);if(activeProfileId===profile.id)setActiveProfile(null);await refreshProfiles()}
+ async function resetPin(){const next:AppSettings={language:appSettings.language,soundEnabled:appSettings.soundEnabled,reducedMotion:appSettings.reducedMotion};await settingsRepository.save(next);setAppSettings(next);setPin('');setConfirmPin('');setUnlocked(false)}
+ if(!settingsReady)return <main className="app-shell parent-dashboard"><p role="status">{t('parentsPage.loading')}</p></main>
+ if(!unlocked)return <main className="app-shell parent-dashboard"><section className="parent-gate"><div className="faith-icon">🔐</div><span className="eyebrow">{t('parentsPage.eyebrow')}</span><h1>{appSettings.parentPinHash?t('parentsPage.pinEnter'):t('parentsPage.pinTitle')}</h1><p>{appSettings.parentPinHash?t('parentsPage.pinEnterPrompt'):t('parentsPage.pinPrompt')}</p><form className="pin-form" onSubmit={event=>void submitParentPin(event)}><label htmlFor="parent-pin">{t('parentsPage.pinLabel')}</label><input id="parent-pin" type="password" inputMode="numeric" pattern="[0-9]{4,8}" minLength={4} maxLength={8} autoComplete="off" value={pin} onChange={event=>setPin(event.target.value.replace(/\\D/g,'').slice(0,8))} required/>{!appSettings.parentPinHash&&<><label htmlFor="parent-pin-confirm">{t('parentsPage.pinConfirm')}</label><input id="parent-pin-confirm" type="password" inputMode="numeric" pattern="[0-9]{4,8}" minLength={4} maxLength={8} autoComplete="off" value={confirmPin} onChange={event=>setConfirmPin(event.target.value.replace(/\\D/g,'').slice(0,8))} required/></>}{pinError&&<p className="form-error" role="alert">{pinError}</p>}<button type="submit" className="learning-action">{appSettings.parentPinHash?t('parentsPage.pinUnlock'):t('parentsPage.pinSave')}</button></form><p className="privacy-note">{t('parentsPage.pinNote')}</p></section></main>
+ return <main className="app-shell parent-dashboard">
+ <div className="parent-intro"><span className="eyebrow">{t('parentsPage.eyebrow')}</span><h1>{t('parentsPage.title')}</h1><p>{t('parentsPage.subtitle')}</p></div>
+ <div className="parent-layout">
+ <section className="parent-panel"><div className="parent-panel-heading"><div><span className="eyebrow">MICII EXPLORATORI</span><h2>{t('parentsPage.profiles')}</h2></div><span>👨‍👩‍👧‍👦</span></div>
+ {profiles.length===0?<p className="empty-profiles">{t('parentsPage.empty')}</p>:<div className="profile-list">{profiles.map(profile=><article className={`profile-item ${activeProfileId===profile.id?'active':''}`} key={profile.id}><button type="button" className="profile-select" onClick={()=>setActiveProfile(profile.id)}><span className="profile-avatar">{profile.avatar}</span><span className="profile-copy"><strong>{profile.name}</strong><small>{profile.age} {t('characters.years')} {activeProfileId===profile.id?'• '+t('parentsPage.active'):''}</small></span></button><div className="profile-actions"><button type="button" className="profile-edit" onClick={()=>editProfile(profile)}>{t('parentsPage.edit')}</button><button type="button" className="profile-delete" aria-label={t('parentsPage.deleteProfile',{name:profile.name})} onClick={()=>void removeProfile(profile)}>{t('parentsPage.delete')}</button></div></article>)}</div>}
+ <form className="profile-form" onSubmit={event=>void addProfile(event)}><h3>{editingProfileId?t('parentsPage.editProfile'):t('parentsPage.addProfile')}</h3><label htmlFor="child-name">{t('parentsPage.name')}</label><input id="child-name" value={name} onChange={event=>setName(event.target.value)} maxLength={40} placeholder={t('parentsPage.name')} required/><label htmlFor="child-age">{t('parentsPage.age')}</label><select id="child-age" value={age} onChange={event=>setAge(Number(event.target.value))}>{Array.from({length:10},(_,index)=>index+3).map(value=><option value={value} key={value}>{value} {t('characters.years')}</option>)}</select><span className="avatar-label">{t('parentsPage.avatar')}</span><div className="avatar-picker">{avatars.map(item=><button type="button" key={item} className={avatar===item?'chosen':''} onClick={()=>setAvatar(item)} aria-label={`Avatar ${item}`} aria-pressed={avatar===item}>{item}</button>)}</div>{error&&<p className="form-error" role="alert">{error}</p>}<button type="submit" className="learning-action">{editingProfileId?t('parentsPage.save'):'+ '+t('parentsPage.create')}</button>{editingProfileId&&<button type="button" className="profile-cancel" onClick={()=>{setEditingProfileId(null);setName('');setError('')}}>{t('parentsPage.cancel')}</button>}</form></section>
+ <section className="parent-panel progress-panel"><div className="parent-panel-heading"><div><span className="eyebrow">{t('parentsPage.stats')}</span><h2>{t('parentsPage.progress')}</h2></div><span>🏆</span></div>{!activeProfile?<p className="empty-profiles">{t('parentsPage.selectProfile')}</p>:<><div className="active-child"><span>{activeProfile.avatar}</span><div><strong>{activeProfile.name}</strong><small>{activeProfile.age} {t('characters.years')} • {t('parentsPage.selected')}</small></div></div><div className="progress-stats"><div><strong>{progress.filter(item=>item.completed).length}</strong><span>{t('parentsPage.activities')}</span></div><div><strong>{progress.filter(item=>item.completed).length} ⭐</strong><span>{t('parentsPage.stars')}</span></div></div><h3 className="recent-title">{t('parentsPage.recent')}</h3>{progress.length===0?<p className="empty-profiles">{t('parentsPage.noProgress')}</p>:<ul className="progress-list">{progress.map(item=><li key={item.id}><span>🌟</span><span>{item.activityId==='memory-match'?t('games.memoryTitle'):item.activityId}</span><strong>{item.score}%</strong></li>)}</ul>}</>}<p className="privacy-note">🔒 {t('parentsPage.privacy')}</p></section>
+ </div>
+ <section className="parent-panel parent-settings"><div className="parent-panel-heading"><div><span className="eyebrow">{t('parentsPage.settingsEyebrow')}</span><h2>{t('parentsPage.settings')}</h2></div><span>⚙️</span></div><label className="setting-row"><span><strong>{t('parentsPage.sound')}</strong><small>{t('parentsPage.soundHint')}</small></span><input type="checkbox" checked={appSettings.soundEnabled} onChange={event=>void updateSetting('soundEnabled',event.target.checked)}/></label><label className="setting-row"><span><strong>{t('parentsPage.motion')}</strong><small>{t('parentsPage.motionHint')}</small></span><input type="checkbox" checked={appSettings.reducedMotion} onChange={event=>void updateSetting('reducedMotion',event.target.checked)}/></label><div className="parent-security-actions"><button type="button" className="profile-cancel" onClick={()=>{setUnlocked(false);setPin('')}}>{t('parentsPage.lock')}</button><button type="button" className="profile-cancel" onClick={()=>void resetPin()}>{t('parentsPage.resetPin')}</button></div><p className="privacy-note">{t('parentsPage.privacy')}</p></section>
+ </main>
 }
