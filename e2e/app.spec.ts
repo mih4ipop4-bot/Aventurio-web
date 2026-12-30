@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
 test('completes a full age-adapted learning mission', async ({ page }) => {
@@ -146,4 +147,41 @@ test('keeps the parent dashboard and profile form usable on a tablet', async ({ 
   await page.getByRole('button', { name: /Creează profil/ }).click()
   await expect(page.locator('.profile-item.active .profile-select')).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+})
+
+
+test('exports and restores a validated family backup without exporting the parent PIN', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('parinti')
+  await page.getByLabel('PIN', { exact: true }).fill('1234')
+  await page.getByLabel('Confirmă PIN-ul').fill('1234')
+  await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+
+  await page.getByLabel('Prenumele copilului').fill('David')
+  await page.getByLabel('Vârsta').selectOption('4')
+  await page.getByRole('button', { name: /Creează profil/ }).click()
+  await expect(page.locator('.profile-item.active .profile-select')).toContainText('David')
+
+  const downloadPromise = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Descarcă copia de siguranță' }).click()
+  const download = await downloadPromise
+  expect(download.suggestedFilename()).toMatch(/^aventurio-backup-.*\.json$/)
+  const backupPath = await download.path()
+  if (!backupPath) throw new Error('The backup download did not produce a file')
+  const backup = JSON.parse(await readFile(backupPath, 'utf8'))
+  expect(backup.profiles).toHaveLength(1)
+  expect(backup.settings).not.toHaveProperty('parentPinHash')
+  expect(backup.settings).not.toHaveProperty('parentPinSalt')
+
+  await page.getByRole('button', { name: 'Șterge profilul David' }).click()
+  await page.locator('input[type="file"]').setInputFiles(backupPath)
+  await expect(page.getByRole('status')).toContainText('Copie validă: 1 profiluri')
+  await page.getByRole('button', { name: 'Înlocuiește datele locale și restaurează' }).click()
+  await expect(page.locator('.profile-item.active .profile-select')).toContainText('David')
+
+  await page.getByRole('button', { name: 'Blochează zona părinților' }).click()
+  await page.getByLabel('PIN', { exact: true }).fill('1234')
+  await page.getByRole('button', { name: 'Deblochează zona părinților' }).click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
 })
