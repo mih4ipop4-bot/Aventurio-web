@@ -67,7 +67,9 @@
 ## Stage 23 work log
 - Added distinct true/false reasoning challenges and ordered-step tasks to each age track.
 - Ordered-step tasks require the learner to select all items in the correct sequence; scoring is awarded only for the complete correct order.
-- Added automated coverage for the presence and structure of both activity formats.
+- Added automated coverage for the presence and structure of both activity formats, sequence scoring, and visibility of all four age-specific paths when the age filter is set to all.
+- Made the passing threshold proportional to challenge length (at least two-thirds correct) and show the exact number of correct answers required.
+- GitHub Actions run `52768326741` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
 
 ## Public release update
 - GitHub Pages was configured and the user confirmed the public site is available at https://mih4ipop4-bot.github.io/Aventurio-web/.
