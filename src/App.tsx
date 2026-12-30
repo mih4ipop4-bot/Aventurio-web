@@ -72,11 +72,11 @@ function AppLayout() {
   return <div className="site-frame">
     <a className="skip-link" href="#main-content" >{t('homePage.skip')}</a>
     <header className="topbar app-shell">
-      <Link className="brand" to="/" aria-label="Aventurio – Acasă"><span className="brand-mark">✦</span><span>aventurio</span></Link>
+      <Link className="brand" to="/" {/* translated brand label */} aria-label={t('common.brand')}><span className="brand-mark">✦</span><span>aventurio</span></Link>
       <span className="topbar-note">{t('tagline')}</span>
       <div className="header-actions">
         <OfflineIndicator />
-        <div className="language-switch" role="group" aria-label="Selectează limba">
+        <div className="language-switch" role="group" aria-label={t('common.language')}>
           <button type="button" className={language === 'ro' ? 'selected' : ''} onClick={() => changeLanguage('ro')}>RO</button>
           <button type="button" className={language === 'en' ? 'selected' : ''} onClick={() => changeLanguage('en')}>EN</button>
         </div>
@@ -84,7 +84,7 @@ function AppLayout() {
       </div>
     </header>
     <div id="main-content" tabIndex={-1}>
-    <Suspense fallback={<div className="route-loading" role="status">Se pregătește aventura…</div>}>
+    <Suspense fallback={<div className="route-loading" role="status">{t('common.loading')}</div>}>
     <ScreenTimeGuard><Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/aventuri" element={<AdventureWorld />} />
