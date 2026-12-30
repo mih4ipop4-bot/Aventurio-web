@@ -51,7 +51,7 @@ describe('AVENTURIO progressive curriculum', () => {
 
   it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
     expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
-    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(173)
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(201)
     for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.kind === 'word' || question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
@@ -86,6 +86,20 @@ describe('AVENTURIO progressive curriculum', () => {
     }
   })
 
+
+
+  it('provides a bilingual interactive matching activity in every one of the 32 levels', () => {
+    for (const track of curriculumTracks) {
+      for (const level of track.levels) {
+        const challenge = level.questions.find(question => question.kind === 'matching')
+        expect(challenge?.matchingPairsRo).toHaveLength(3)
+        expect(challenge?.matchingPairsEn).toHaveLength(3)
+        expect(challenge?.matchingPairsRo?.every(pair => pair.every(value => value.trim().length > 0))).toBe(true)
+        expect(challenge?.matchingPairsEn?.every(pair => pair.every(value => value.trim().length > 0))).toBe(true)
+        expect([...challenge!.matchingOrder!].sort()).toEqual([0,1,2])
+      }
+    }
+  })
 
   it('includes bilingual word-building challenges with complete letter sets in every age track', () => {
     for (const track of curriculumTracks) {
