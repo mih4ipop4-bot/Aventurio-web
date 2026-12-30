@@ -1,14 +1,25 @@
 # AVENTURIO
 
-**Lumea Aventurilor și a Cunoașterii** — platformă educațională pentru copii cu vârste între 3 și 12 ani.
+**Lumea Aventurilor și a Cunoașterii** — platformă educațională PWA pentru copii cu vârste între 3 și 12 ani.
 
-## Principii
-- Experiență responsive pentru telefon, tabletă și desktop.
-- PWA și funcționare offline ca obiectiv de bază.
-- Interfață în română și engleză.
-- Confidențialitate și siguranța copiilor proiectate de la început.
-- Fără reclame în versiunea inițială.
-- Dezvoltare etapizată, cu aprobarea explicită a fiecărei etape.
+## Ce include versiunea curentă
+- Pagina principală cu personajele David, Liana și Gabriel.
+- Lumea Aventurilor cu misiuni și obiective de explorare.
+- Joc de memorie cu perechi.
+- Activități educaționale: trasarea ghidată a literei L și numărare.
+- Atelier creativ pentru desen și salvarea lucrării în format SVG.
+- Poveste interactivă cu alegeri.
+- Colțul credinței cu rugăciune scurtă și valori.
+- Zonă pentru părinți: creare, editare, selectare și ștergere profiluri; progres și recompense locale.
+- Interfață responsive, suport română/engleză pentru navigarea comună și bază PWA offline-first.
+
+## Principii de siguranță și confidențialitate
+- Profilurile și progresul sunt păstrate local în IndexedDB.
+- Fără chat public, fără publicitate în versiunea inițială și fără sincronizare cloud.
+- Zona părinților nu este autentificare securizată și nu protejează împotriva unei persoane care are deja acces la dispozitiv.
+- Ștergerea datelor browserului poate elimina profilurile și progresul.
+
+Citește [PRIVACY.md](./PRIVACY.md) și [SECURITY.md](./SECURITY.md).
 
 ## Stack
 React, TypeScript, Vite, Tailwind CSS, React Router, Zustand, Dexie/IndexedDB, Zod, i18next, vite-plugin-pwa, Vitest și Testing Library.
@@ -21,19 +32,13 @@ React, TypeScript, Vite, Tailwind CSS, React Router, Zustand, Dexie/IndexedDB, Z
 - `npm install` — instalează dependențele.
 - `npm run dev` — pornește serverul local.
 - `npm run typecheck` — verifică TypeScript.
-- `npm test -- --run` — execută testele.
+- `npm test -- --run` — execută testele automate.
 - `npm run build` — construiește versiunea de producție.
-- `npm run preview` — previzualizează build-ul.
+- `npm run preview` — previzualizează build-ul de producție.
 
 ## Ramuri
 - `main` — bază stabilă.
 - `aventurio-development` — dezvoltare activă.
 
 ## Documentație de dezvoltare
-Consultă [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) și [STAGE1_STATUS.md](./STAGE1_STATUS.md) pentru etape, decizii și verificări.
-
-## Personaje
-David, Liana și Gabriel sunt ghizii universului Aventurio. Ilustrațiile și sistemul lor vizual vor fi dezvoltate în etapele dedicate.
-
----
-Proiect nou, inițializat pentru AVENTURIO v1.0.
+Consultă [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) pentru etape, decizii și verificări.
