@@ -24,7 +24,7 @@ const groups=[{id:'early',label:{ro:'3–4 ani',en:'Ages 3–4'}},{id:'preschool
 function ageGroup(age:number){return age<=4?'early':age<=6?'preschool':age<=10?'primary':'older'}
 
 export function AdventureWorld(){
- const{t,i18n}=useTranslation(),language=i18n.language.startsWith('en')?'en':'ro'
+ const{i18n}=useTranslation(),language=i18n.language.startsWith('en')?'en':'ro'
  const activeProfileId=useAppStore(s=>s.activeProfileId)
  const[profileAge,setProfileAge]=useState<number|null>(null),[completed,setCompleted]=useState<string[]>([]),[selectedId,setSelectedId]=useState(missions[0].id),[feedback,setFeedback]=useState<{id:string;correct:boolean}|null>(null)
  useEffect(()=>{let cancelled=false;setCompleted([]);setFeedback(null);setSelectedId(missions[0].id);if(!activeProfileId){setProfileAge(null);return}void Promise.all([profileRepository.list(),progressRepository.listForProfile(activeProfileId)]).then(([profiles,items])=>{if(cancelled)return;setProfileAge(profiles.find(p=>p.id===activeProfileId)?.age??null);setCompleted(items.filter(item=>item.completed&&item.activityId.startsWith('adventure-mission-')).map(item=>item.activityId.replace('adventure-mission-','')))}).catch(()=>{if(!cancelled)setProfileAge(null)});return()=>{cancelled=true}},[activeProfileId])
