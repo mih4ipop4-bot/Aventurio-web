@@ -17,9 +17,9 @@ describe('guided creative workshop',()=>{
  })
  it('changes the age track and displays the selected creative brief',()=>{
   render(<I18nextProvider i18n={i18n}><GuidedCreativeWorkshop/></I18nextProvider>)
-  expect(screen.getByText('Colajul din grădină')).toBeInTheDocument()
+  expect(screen.getAllByText('Colajul din grădină')).toHaveLength(2)
   fireEvent.change(screen.getByLabelText('Grupa de vârstă'),{target:{value:'primary'}})
-  expect(screen.getByText('O bandă desenată')).toBeInTheDocument()
+  expect(screen.getAllByText('O bandă desenată')).toHaveLength(2)
   expect(screen.getByText(/Creează o bandă desenată în trei cadre/)).toBeInTheDocument()
  })
  it('records a completed mission for the active child profile',async()=>{
@@ -32,7 +32,7 @@ describe('guided creative workshop',()=>{
  it('localizes creative missions in English',async()=>{
   await i18n.changeLanguage('en')
   render(<I18nextProvider i18n={i18n}><GuidedCreativeWorkshop/></I18nextProvider>)
-  expect(screen.getByText('Garden collage')).toBeInTheDocument()
+  expect(screen.getAllByText('Garden collage')).toHaveLength(2)
   expect(screen.getByRole('button',{name:'I finished my creation'})).toBeInTheDocument()
  })
 })
