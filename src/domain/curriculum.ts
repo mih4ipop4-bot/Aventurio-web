@@ -1,4 +1,4 @@
-export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string; kind?: 'choice'|'true-false'|'sequence'; sequenceAnswer?: number[] }
+export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string; kind?: 'choice'|'true-false'|'sequence'|'matching'; sequenceAnswer?: number[]; matchingPairsRo?: [string,string][]; matchingPairsEn?: [string,string][]; matchingOrder?: number[] }
 export type CurriculumLevel = { id: string; titleRo: string; titleEn: string; subjectRo: string; subjectEn: string; icon: string; questions: CurriculumQuestion[] }
 export type CurriculumTrack = { id: 'early'|'preschool'|'primary'|'older'; ageRo: string; ageEn: string; minAge: number; maxAge: number; levels: CurriculumLevel[] }
 const q=(promptRo:string,promptEn:string,optionsRo:string[],optionsEn:string[],answer:number,explanationRo:string,explanationEn:string,kind:CurriculumQuestion['kind']='choice',sequenceAnswer?:number[]):CurriculumQuestion=>({promptRo,promptEn,optionsRo,optionsEn,answer,explanationRo,explanationEn,kind,sequenceAnswer})
@@ -184,3 +184,34 @@ curriculumTracks[3].levels.push(
     q('De ce este util să comparăm mai multe surse?','Why is it useful to compare multiple sources?',['Pentru a verifica dacă informația este corectă','Pentru a găsi cea mai colorată pagină','Pentru a termina mai repede'],['To check whether information is accurate','To find the most colorful page','To finish faster'],0,'Compararea surselor ajută la identificarea erorilor și a informațiilor înșelătoare.','Comparing sources helps identify errors and misleading information.')
   ]}
 );
+
+
+// Stage 25: pair-matching challenges. The right column is intentionally shuffled.
+const match=(ro:string,en:string,pairsRo:[string,string][],pairsEn:[string,string][],order:number[],explRo:string,explEn:string):CurriculumQuestion=>({
+  promptRo:ro,promptEn:en,optionsRo:pairsRo.map(pair=>pair[0]),optionsEn:pairsEn.map(pair=>pair[0]),answer:0,
+  explanationRo:explRo,explanationEn:explEn,kind:'matching',matchingPairsRo:pairsRo,matchingPairsEn:pairsEn,matchingOrder:order
+})
+curriculumTracks[0].levels[0].questions.push(
+  match('Potrivește fiecare animal cu locul potrivit.','Match each animal with its home.',
+    [['Pisică','Căsuță'],['Pește','Apă'],['Pasăre','Cuib']],
+    [['Cat','Home'],['Fish','Water'],['Bird','Nest']],
+    [2,0,1],'Fiecare animal are nevoie de un loc potrivit pentru a trăi.','Each animal needs a suitable place to live.')
+)
+curriculumTracks[1].levels[0].questions.push(
+  match('Potrivește litera cu un cuvânt care începe cu ea.','Match each letter with a word that begins with it.',
+    [['M','Măr'],['S','Soare'],['P','Pește']],
+    [['M','Apple (Măr)'],['S','Sun (Soare)'],['P','Fish (Pește)']],
+    [1,2,0],'Măr începe cu M, soare cu S, iar pește cu P.','Măr starts with M, soare with S, and pește with P.')
+)
+curriculumTracks[2].levels[0].questions.push(
+  match('Potrivește partea plantei cu rolul ei.','Match each plant part with its role.',
+    [['Rădăcină','Absoarbe apa'],['Frunză','Captează lumina'],['Floare','Ajută la formarea semințelor']],
+    [['Root','Absorbs water'],['Leaf','Captures light'],['Flower','Helps form seeds']],
+    [1,2,0],'Rădăcina absoarbe apa, frunza captează lumina, iar floarea participă la reproducere.','Roots absorb water, leaves capture light, and flowers help with reproduction.')
+)
+curriculumTracks[3].levels[0].questions.push(
+  match('Potrivește mărimea fizică cu unitatea potrivită.','Match each physical quantity with its unit.',
+    [['Distanță','Metru'],['Timp','Secundă'],['Masă','Kilogram']],
+    [['Distance','Metre'],['Time','Second'],['Mass','Kilogram']],
+    [2,0,1],'Distanța se măsoară în metri, timpul în secunde, iar masa în kilograme.','Distance is measured in metres, time in seconds, and mass in kilograms.')
+)
