@@ -54,15 +54,16 @@ export function CurriculumPath({ ageGroup }: Props) {
       setSelectedAnswer(null)
       return
     }
-    const finalScore = Math.round(((correctCount + (selectedAnswer === question?.answer ? 1 : 0)) / activeLevel.questions.length) * 100)
+    const finalScore = Math.round((correctCount / activeLevel.questions.length) * 100)
     const passed = finalScore >= 67
     setResult(passed ? 'passed' : 'retry')
-    if (passed && profileId) {
-      setSaving(true)
-      try {
-        await progressRepository.recordCompletion(profileId, 'curriculum-' + track.id + '-' + activeLevel.id, finalScore)
-        setCompleted(items => items.includes(activeLevel.id) ? items : [...items, activeLevel.id])
-      } finally { setSaving(false) }
+    if (passed) {
+      setCompleted(items => items.includes(activeLevel.id) ? items : [...items, activeLevel.id])
+      if (profileId) {
+        setSaving(true)
+        try { await progressRepository.recordCompletion(profileId, 'curriculum-' + track.id + '-' + activeLevel.id, finalScore) }
+        finally { setSaving(false) }
+      }
     }
   }
 
