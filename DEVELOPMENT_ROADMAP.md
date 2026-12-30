@@ -58,7 +58,8 @@
 - [x] Stage 24 — expand the curriculum to eight levels per age group, with additional age-appropriate language, mathematics, science, geography, reasoning and life-skills challenges.
 - [x] Stage 25 — add interactive pair-matching challenges with shuffled options, retry on incorrect pairs and score only after all pairs are correctly matched.
 - [x] Stage 26 — add bilingual word-building challenges with shuffled letter tiles, editable attempts and exact-answer scoring.
-- [ ] Stage 27 — add practical numeric-response challenges with age-adapted arithmetic, input validation and retryable feedback.
+- [x] Stage 27 — add practical numeric-response challenges with age-adapted arithmetic, input validation and retryable feedback.
+- [ ] Stage 28 — extend practical problem-solving across the remaining 28 levels, with age-appropriate real-life arithmetic and reasoning tasks.
 
 
 ## Stage 22 work log
@@ -276,4 +277,7 @@
 - Added one practical numeric-response task to the first level of each age track: simple addition, addition of quantities, multiplication and percentage discount.
 - Added a number-entry field with keyboard Enter support, answer validation, retry feedback and score only after a correct response.
 - Added responsive styling and automated coverage for all four answer datasets, incorrect-answer retry and correct scoring.
-- CI verification is pending.
+- GitHub Actions run `52772675893` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 27 verification
+- GitHub Actions run `52772675893` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
