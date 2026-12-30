@@ -86,7 +86,8 @@
 - [x] Stage 52 — release screen-time leadership when a tab becomes inactive or closes, allowing immediate takeover.
 - [x] Stage 53 — expand the games library with a bilingual word-and-category detective challenge.
 - [x] Stage 54 — expand interactive stories with science, nature and environmental responsibility themes.
-- [ ] Stage 55 — add locally saved, named creative projects with reopen and delete controls.
+- [x] Stage 55 — add locally saved, named creative projects with reopen and delete controls.
+- [ ] Stage 56 — adapt Word Detective challenge length and difficulty to the active child's age group.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -560,4 +561,13 @@
 - Supports reopening and deleting saved drawings without sending artwork to a server.
 - Preserves SVG export, undo, clear, colour and brush controls.
 - Adds component-level coverage for saving, reopening and deleting a drawing project.
+- PR #25 passed both CI checks and was squash-merged as b9f4fc8e3a0148770a996a3ac6f1f3957d0f6a19. Main CI run #52829398900 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 56 work log — age-adaptive Word Detective
+- Personalizes the number and difficulty of category-discovery rounds using the active child's saved age.
+- Provides 3 rounds for ages 3–4, 5 rounds for ages 5–6, 7 rounds for ages 7–10 and all 9 rounds for ages 11–12.
+- Adds higher-level classification questions about vertebrates, renewable energy and polygons.
+- Keeps a separate completion record for each age band and resets the round state when the active profile changes.
+- Adds automated coverage for age-specific challenge selection.
 - CI and merge verification pending; public deployment remains deferred.
