@@ -12,11 +12,11 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return
-          if (/\\/(react|react-dom|scheduler)\\//.test(id)) return 'vendor-react'
-          if (/\\/(react-router|react-router-dom|@remix-run)\\//.test(id)) return 'vendor-router'
-          if (/\\/(i18next|react-i18next)\\//.test(id)) return 'vendor-i18n'
-          if (/\\/dexie\\//.test(id)) return 'vendor-storage'
-          if (/\\/(zod|zustand)\\//.test(id)) return 'vendor-data'
+          if (/\/(react|react-dom|scheduler)\//.test(id)) return 'vendor-react'
+          if (/\/(react-router|react-router-dom|@remix-run)\//.test(id)) return 'vendor-router'
+          if (/\/(i18next|react-i18next)\//.test(id)) return 'vendor-i18n'
+          if (/\/dexie\//.test(id)) return 'vendor-storage'
+          if (/\/(zod|zustand)\//.test(id)) return 'vendor-data'
         }
       }
     }
