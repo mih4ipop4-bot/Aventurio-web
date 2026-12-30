@@ -35,11 +35,19 @@
 - [x] Stage 1 verification — GitHub Actions passed dependency installation, TypeScript typecheck, unit tests and production build on the final Stage 1 commit (see CI run linked in the project status).
 - [x] Stage 2 — modular foundation, routing, application state, validated data models, IndexedDB schema/repositories and Romanian/English localization scaffold.
 - [x] Stage 3 — Aventurio world, character system and reusable visual components.
-- [ ] Stage 4 — shared activity/game engine.
+- [x] Stage 4 — shared activity/game engine.
 - [ ] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [ ] Stage 6 — child profiles, progress, rewards and parent area.
 - [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
+
+## Stage 5 work log
+- Added a guided letter L tracing activity with pointer tracking and visible path progress.
+- Added geometric validation: touch points must stay near the ordered guide, progress cannot move backwards, and a single jump cannot skip to the endpoint.
+- Added automated tests for on-path points, off-path swipes, endpoint skipping and ordered completion.
+- Added an interactive counting exercise with feedback and rotating question counts.
+- Integrated the learning hub into the Învățare route and added responsive/mobile touch styling.
+- Stage 5 CI verification is pending.
 
 ## Stage 4 work log
 - Added typed activity definitions and reusable memory-pair deck generation.
@@ -47,7 +55,7 @@
 - Added a playable six-pair memory game with move count, match feedback and restart control.
 - Integrated the game into the Games route and added responsive/reduced-motion styling.
 - Added unit tests for pair generation, match validation and age-range eligibility.
-- Stage 4 CI verification is pending.
+- Stage 4 GitHub Actions run #39 passed: dependency installation, TypeScript typecheck, unit tests and production build.
 
 ## Stage 3 work log
 - Added structured character data for David (6), Liana (7) and Gabriel (3).
