@@ -361,7 +361,7 @@ test('checks accessible control names and responsive layout across every main mo
           .filter(element => visible(element) && element.getAttribute('aria-hidden') !== 'true')
         return controls.filter(element => {
           const labelledBy = element.getAttribute('aria-labelledby')
-          const referenced = labelledBy ? labelledBy.split(/\\s+/).map(id => document.getElementById(id)?.textContent ?? '').join(' ').trim() : ''
+          const referenced = labelledBy ? labelledBy.split(/\s+/).map(id => document.getElementById(id)?.textContent ?? '').join(' ').trim() : ''
           if (element.matches('input, select, textarea')) {
             const input = element as HTMLInputElement
             return !(input.getAttribute('aria-label') || referenced || input.labels?.length)
