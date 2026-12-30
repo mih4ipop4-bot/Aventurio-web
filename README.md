@@ -12,7 +12,7 @@
 - Poveste interactivă cu alegeri.
 - Colțul credinței cu rugăciune scurtă și valori.
 - Zonă pentru părinți: PIN local, creare/editare/ștergere profiluri, progres, preferințe, mișcare redusă și limită zilnică de utilizare.
-- Interfață responsive, suport română/engleză în modulele principale, feedback sonor offline opțional și bază PWA offline-first.
+- Interfață responsive, suport română/engleză în modulele principale, feedback sonor offline opțional, lectură vocală prin motorul dispozitivului și bază PWA offline-first.
 
 ## Principii de siguranță și confidențialitate
 - Profilurile și progresul sunt păstrate local în IndexedDB.
