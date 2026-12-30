@@ -10,7 +10,7 @@ describe('learning hub',()=>{
   expect(await screen.findByRole('heading',{name:/urmărește litera l/i})).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button',{name:'V'}))
   expect(screen.getByRole('heading',{name:/urmărește litera v/i})).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button',{name:'1'}))
+  fireEvent.click(screen.getAllByRole('button',{name:'1'})[0])
   expect(screen.getByRole('heading',{name:/urmărește cifra 1/i})).toBeInTheDocument()
  })
  it('filters tracing content by the selected age group',async()=>{
