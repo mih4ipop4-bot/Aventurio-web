@@ -13,6 +13,7 @@ export function ParentDashboard() {
   const [age, setAge] = useState(6)
   const [avatar, setAvatar] = useState(avatars[0])
   const [error, setError] = useState('')
+  const [editingProfileId, setEditingProfileId] = useState<string | null>(null)
   const activeProfileId = useAppStore((state) => state.activeProfileId)
   const setActiveProfile = useAppStore((state) => state.setActiveProfile)
   const activeProfile = profiles.find((profile) => profile.id === activeProfileId) ?? null
@@ -36,23 +37,33 @@ export function ParentDashboard() {
     const cleanName = name.trim()
     if (!cleanName) { setError('Scrie prenumele copilului.'); return }
     const now = new Date().toISOString()
+    const existing = profiles.find((item) => item.id === editingProfileId)
     const profile: ChildProfile = {
-      id: crypto.randomUUID(),
+      id: existing?.id ?? crypto.randomUUID(),
       name: cleanName,
       age,
       avatar,
-      createdAt: now,
+      createdAt: existing?.createdAt ?? now,
       updatedAt: now
     }
     try {
       await profileRepository.save(profile)
       setName('')
+      setEditingProfileId(null)
       setError('')
       setActiveProfile(profile.id)
       await refreshProfiles()
     } catch {
       setError('Profilul nu a putut fi salvat. Verifică datele și încearcă din nou.')
     }
+  }
+
+  function editProfile(profile: ChildProfile) {
+    setEditingProfileId(profile.id)
+    setName(profile.name)
+    setAge(profile.age)
+    setAvatar(profile.avatar)
+    setError('')
   }
 
   async function removeProfile(profile: ChildProfile) {
@@ -69,10 +80,10 @@ export function ParentDashboard() {
         {profiles.length === 0 ? <p className="empty-profiles">Încă nu există profiluri. Creează primul profil pentru a începe să salvezi progresul.</p> :
           <div className="profile-list">{profiles.map((profile) => <article className={`profile-item ${activeProfileId === profile.id ? 'active' : ''}`} key={profile.id}>
             <button type="button" className="profile-select" onClick={() => setActiveProfile(profile.id)}><span className="profile-avatar">{profile.avatar}</span><span className="profile-copy"><strong>{profile.name}</strong><small>{profile.age} ani {activeProfileId === profile.id ? '• Profil activ' : ''}</small></span></button>
-            <button type="button" className="profile-delete" aria-label={`Șterge profilul ${profile.name}`} onClick={() => void removeProfile(profile)}>Șterge</button>
+            <div className="profile-actions"><button type="button" className="profile-edit" onClick={() => editProfile(profile)}>Editează</button><button type="button" className="profile-delete" aria-label={`Șterge profilul ${profile.name}`} onClick={() => void removeProfile(profile)}>Șterge</button></div>
           </article>)}</div>}
         <form className="profile-form" onSubmit={(event) => void addProfile(event)}>
-          <h3>Adaugă un profil nou</h3>
+          <h3>{editingProfileId ? 'Editează profilul' : 'Adaugă un profil nou'}</h3>
           <label htmlFor="child-name">Prenumele copilului</label>
           <input id="child-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} placeholder="Ex.: Alex" required />
           <label htmlFor="child-age">Vârsta</label>
@@ -80,7 +91,8 @@ export function ParentDashboard() {
           <span className="avatar-label">Alege un avatar</span>
           <div className="avatar-picker">{avatars.map((item) => <button type="button" key={item} className={avatar === item ? 'chosen' : ''} onClick={() => setAvatar(item)} aria-label={`Avatar ${item}`} aria-pressed={avatar === item}>{item}</button>)}</div>
           {error && <p className="form-error" role="alert">{error}</p>}
-          <button type="submit" className="learning-action">+ Creează profil</button>
+          <button type="submit" className="learning-action">{editingProfileId ? 'Salvează modificările' : '+ Creează profil'}</button>
+          {editingProfileId && <button type="button" className="profile-cancel" onClick={() => { setEditingProfileId(null); setName(''); setError('') }}>Anulează editarea</button>}
         </form>
       </section>
       <section className="parent-panel progress-panel">
