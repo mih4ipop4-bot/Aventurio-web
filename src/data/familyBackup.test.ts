@@ -1,0 +1,41 @@
+import {afterEach,beforeEach,describe,expect,it} from 'vitest'
+import {db} from './db'
+import {profileRepository} from './profileRepository'
+import {progressRepository} from './progressRepository'
+import {settingsRepository} from './settingsRepository'
+import {createFamilyBackup,parseFamilyBackup,restoreFamilyBackup} from './familyBackup'
+const stamp='2026-12-30T12:00:00.000Z'
+const child={id:'child-new',name:'David',age:4,avatar:'🦊',createdAt:stamp,updatedAt:stamp}
+beforeEach(async()=>{await db.profiles.clear();await db.progress.clear();await db.settings.clear()})
+afterEach(async()=>{await db.profiles.clear();await db.progress.clear();await db.settings.clear()})
+describe('offline family backup',()=>{
+ it('exports profiles, progress and settings without exporting the parent PIN',async()=>{
+  await profileRepository.save(child)
+  await progressRepository.recordCompletion('child-new','adventure-mission-forest-colours',100)
+  await settingsRepository.save({language:'en',soundEnabled:false,voiceEnabled:true,reducedMotion:true,dailyLimitMinutes:45,parentPinHash:'secret-hash',parentPinSalt:'secret-salt'})
+  const backup=await createFamilyBackup()
+  expect(backup.format).toBe('aventurio-family-backup')
+  expect(backup.profiles).toHaveLength(1)
+  expect(backup.progress).toHaveLength(1)
+  expect(backup.settings.language).toBe('en')
+  expect(backup.settings).not.toHaveProperty('parentPinHash')
+  expect(backup.settings).not.toHaveProperty('parentPinSalt')
+ })
+ it('rejects progress entries that reference a missing profile',()=>{
+  expect(()=>parseFamilyBackup({format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[],progress:[{id:'missing:activity',profileId:'missing',activityId:'activity',completed:true,score:100,updatedAt:stamp}],settings:{language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}})).toThrow()
+ })
+ it('replaces local records atomically and preserves the current device PIN',async()=>{
+  await profileRepository.save({...child,id:'old-child',name:'Old'})
+  await progressRepository.recordCompletion('old-child','memory-match',100)
+  await settingsRepository.save({language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60,parentPinHash:'local-hash',parentPinSalt:'local-salt'})
+  const backup={format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[child],progress:[{id:'child-new:adventure-mission-forest-colours',profileId:'child-new',activityId:'adventure-mission-forest-colours',completed:true,score:85,updatedAt:stamp}],settings:{language:'en',soundEnabled:false,voiceEnabled:false,reducedMotion:true,dailyLimitMinutes:30}}
+  const result=await restoreFamilyBackup(backup)
+  expect(result).toEqual({profileCount:1,activityCount:1})
+  expect((await profileRepository.list()).map(profile=>profile.id)).toEqual(['child-new'])
+  expect((await progressRepository.listForProfile('child-new'))[0].score).toBe(85)
+  const settings=await settingsRepository.get()
+  expect(settings.language).toBe('en')
+  expect(settings.parentPinHash).toBe('local-hash')
+  expect(settings.parentPinSalt).toBe('local-salt')
+ })
+})
