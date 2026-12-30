@@ -41,6 +41,13 @@
 - [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
 
+## Stage 3 work log
+- Added structured character data for David (6), Liana (7) and Gabriel (3).
+- Added reusable CharacterCard, WorldCard and SectionHeading components.
+- Integrated the character team into the home page and improved responsive character layouts.
+- Added tests for the three characters and their home-page presentation.
+- Stage 3 CI verification is pending.
+
 ## Stage 2 work log
 - Added route handling for the six child-facing areas, parent area and not-found route.
 - Added shared application shell, responsive navigation and Romanian/English language switch.
