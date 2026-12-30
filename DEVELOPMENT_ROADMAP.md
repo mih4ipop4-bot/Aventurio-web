@@ -59,7 +59,8 @@
 - [x] Stage 25 — add interactive pair-matching challenges with shuffled options, retry on incorrect pairs and score only after all pairs are correctly matched.
 - [x] Stage 26 — add bilingual word-building challenges with shuffled letter tiles, editable attempts and exact-answer scoring.
 - [x] Stage 27 — add practical numeric-response challenges with age-adapted arithmetic, input validation and retryable feedback.
-- [ ] Stage 28 — extend practical problem-solving across the remaining 28 levels, with age-appropriate real-life arithmetic and reasoning tasks.
+- [x] Stage 28 — extend practical problem-solving across the remaining 28 levels, with age-appropriate real-life arithmetic and reasoning tasks.
+- [ ] Stage 29 — add age-adapted ordered-process challenges throughout the remaining levels to deepen sequencing and procedural reasoning.
 
 
 ## Stage 22 work log
@@ -290,4 +291,7 @@
 - Primary learners practise fractions, multiplication, measurement, map scale and everyday calculations.
 - Older learners practise proportions, percentages, average speed, number patterns and binary conversion.
 - Added automated coverage requiring at least one numeric problem in every level and updated the total challenge count to 144.
-- CI verification is pending.
+- GitHub Actions run `52773120406` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+## Stage 28 verification
+- GitHub Actions run `52773120406` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA manifest/deployment-path verification.
