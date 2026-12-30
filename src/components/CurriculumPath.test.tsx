@@ -29,7 +29,7 @@ describe('AVENTURIO progressive curriculum', () => {
 
   it('provides 32 age-specific levels and more than 100 bilingual challenges', () => {
     expect(curriculumTracks.reduce((total, track) => total + track.levels.length, 0)).toBe(32)
-    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(104)
+    expect(curriculumTracks.reduce((total, track) => total + track.levels.reduce((sum, level) => sum + level.questions.length, 0), 0)).toBe(108)
     for (const track of curriculumTracks) for (const level of track.levels) expect(level.questions.every(question => question.optionsRo.length === question.optionsEn.length)).toBe(true)
   })
 
@@ -39,6 +39,15 @@ describe('AVENTURIO progressive curriculum', () => {
       const sequence = track.levels[0].questions.find(question => question.kind === 'sequence')
       expect(sequence?.sequenceAnswer).toHaveLength(3)
       expect([...sequence!.sequenceAnswer!].sort()).toEqual([0, 1, 2])
+    }
+  })
+
+  it('includes matching-pair challenges in every age track', () => {
+    for (const track of curriculumTracks) {
+      const matching = track.levels[0].questions.find(question => question.kind === 'matching')
+      expect(matching?.matchingPairsRo).toHaveLength(3)
+      expect(matching?.matchingPairsEn).toHaveLength(3)
+      expect(matching?.matchingOrder).toEqual([2, 0, 1])
     }
   })
 
@@ -83,6 +92,37 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /Umezim mâinile/ }))
     fireEvent.click(screen.getByRole('button', { name: /Punem săpun/ }))
     fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
+    expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
+    expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
+  })
+
+
+  it('scores matching pairs only after every pair is matched correctly', async () => {
+    render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Galben' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Portocaliu' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Frunza' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fals' }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: /Umezim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Punem săpun/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pisică' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apă' }))
+    expect(screen.getByText('Nu se potrivesc. Mai încearcă!')).toBeInTheDocument()
+    expect(screen.getByText('Perechi găsite: 0/3')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Pisică' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Căsuță' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pește' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apă' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pasăre' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Cuib' }))
     expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
