@@ -11,7 +11,7 @@ export const ChildProfileSchema = z.object({
 export type ChildProfile = z.infer<typeof ChildProfileSchema>
 
 export const ActivityProgressSchema = z.object({
-  id: z.string().min(1).max(256),
+  id: z.string().min(1).max(289),
   profileId: z.string().min(1).max(128),
   activityId: z.string().min(1).max(160),
   completed: z.boolean().default(false),

@@ -43,6 +43,7 @@ describe('offline family backup',()=>{
   expect(()=>parseFamilyBackup(valid)).toThrow()
   expect(()=>parseFamilyBackup({...valid,progress:[],profiles:[{...child,id:'x'.repeat(129)}]})).toThrow()
   expect(()=>parseFamilyBackup({...valid,progress:[],profiles:[{...child,avatar:'🌟'.repeat(20)}]})).toThrow()
+  expect(()=>parseFamilyBackup({...valid,progress:[{id:'child-new:'+('a'.repeat(161)),profileId:'child-new',activityId:'a'.repeat(161),completed:true,score:80,updatedAt:stamp}]})).toThrow()
  })
 
 })

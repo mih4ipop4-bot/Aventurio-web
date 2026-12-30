@@ -595,5 +595,5 @@
 - Tightens schema limits for child-profile IDs, avatars, progress IDs and activity IDs to reject oversized imported values.
 - Validates that each restored progress record uses the canonical profile/activity composite key, preventing inconsistent or duplicate logical activity records.
 - Adds automated negative tests for oversized fields and mismatched progress keys.
-- Documents the security boundary accurately: local PIN is an accidental-access deterrent, not encryption; backups remain unencrypted and local-only.
+- Confirms the documented security boundary: the local PIN is an accidental-access deterrent, not encryption; backups remain unencrypted and local-only.
 - CI and merge verification pending; public deployment remains deferred.
