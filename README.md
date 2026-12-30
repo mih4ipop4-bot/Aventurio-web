@@ -5,14 +5,14 @@
 ## Ce include versiunea curentă
 - Pagina principală cu personajele David, Liana și Gabriel.
 - Lumea Aventurilor cu misiuni și obiective de explorare.
-- Joc de memorie cu perechi.
+- Bibliotecă de jocuri: memorie și recunoașterea tiparelor.
 - Activități educaționale: trasare ghidată pentru mai multe litere și cifre, numărare 1–10, vocabular română–engleză și logică.
-- Filtrare a lecțiilor pe grupe de vârstă: 3–4, 5–6, 7–10 și 11–12 ani.
+- Filtrare a lecțiilor pe grupe de vârstă: 3–4, 5–6, 7–10 și 11–12 ani.\n- Bibliotecă de vocabular română–engleză, logică și exerciții de numărare până la 10.
 - Atelier creativ pentru desen și salvarea lucrării în format SVG.
 - Poveste interactivă cu alegeri.
 - Colțul credinței cu rugăciune scurtă și valori.
-- Zonă pentru părinți: creare, editare, selectare și ștergere profiluri; progres și recompense locale.
-- Interfață responsive, suport română/engleză pentru navigarea comună și bază PWA offline-first.
+- Zonă pentru părinți: PIN local, creare/editare/ștergere profiluri, progres, preferințe, mișcare redusă și limită zilnică de utilizare.
+- Interfață responsive, suport română/engleză în modulele principale, feedback sonor offline opțional și bază PWA offline-first.
 
 ## Principii de siguranță și confidențialitate
 - Profilurile și progresul sunt păstrate local în IndexedDB.
