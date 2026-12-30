@@ -351,3 +351,131 @@ addProcess(3,'proportions',seq('Așază pașii pentru a calcula prețul a 5 caie
 addProcess(3,'language',seq('Așază pașii pentru a construi un argument clar.','Put the steps for building a clear argument in order.',['Formulez concluzia','Prezint ideea principală','Ofer dovezi'],['State the conclusion','Present the main claim','Give evidence'],[1,2,0],'Prezentăm ideea, o susținem cu dovezi și formulăm concluzia.','Present the claim, support it with evidence and state the conclusion.'))
 addProcess(3,'physics',seq('Așază pașii pentru a calcula viteza medie.','Put the steps for calculating average speed in order.',['Împart distanța la timp','Măsor distanța','Măsor timpul'],['Divide distance by time','Measure the distance','Measure the time'],[1,2,0],'Măsurăm distanța și timpul, apoi împărțim distanța la timp.','Measure distance and time, then divide distance by time.'))
 addProcess(3,'digital-reasoning',seq('Așază pașii pentru a verifica o informație găsită online.','Put the steps for checking information found online in order.',['Compar cu o altă sursă','Verific autorul','Verific data publicării'],['Compare with another source','Check the author','Check the publication date'],[1,2,0],'Verificăm autorul și data, apoi comparăm cu alte surse credibile.','Check the author and date, then compare with other reliable sources.'))
+
+
+// Stage 30: extend interactive pair matching across all remaining curriculum levels.
+const addMatching=(trackIndex:number,levelId:string,question:CurriculumQuestion)=>{
+  const level=curriculumTracks[trackIndex].levels.find(item=>item.id===levelId)
+  if(!level) throw new Error('Missing curriculum level: '+levelId)
+  level.questions.push(question)
+}
+addMatching(0,'shapes',match('Potrivește forma cu obiectul asemănător.','Match each shape with a similar object.',
+  [['Cerc','Farfurie'],['Triunghi','Indicator'],['Pătrat','Fereastră']],
+  [['Circle','Plate'],['Triangle','Road sign'],['Square','Window']],[1,2,0],
+  'Formele pot fi recunoscute în obiectele din jurul nostru.','Shapes can be recognised in everyday objects.'))
+addMatching(0,'numbers',match('Potrivește numărul cu mulțimea potrivită.','Match each number with the correct group.',
+  [['1','Un soare'],['2','Doi pantofi'],['3','Trei mere']],
+  [['1','One sun'],['2','Two shoes'],['3','Three apples']],[2,0,1],
+  'Numărăm obiectele pentru a găsi cifra potrivită.','Count the objects to find the matching number.'))
+addMatching(0,'nature',match('Potrivește viețuitoarea cu mediul ei.','Match each living thing with its environment.',
+  [['Pește','Apă'],['Pasăre','Aer și cuib'],['Iepure','Vizuină']],
+  [['Fish','Water'],['Bird','Air and nest'],['Rabbit','Burrow']],[1,2,0],
+  'Viețuitoarele folosesc medii diferite pentru hrană și adăpost.','Living things use different environments for food and shelter.'))
+addMatching(0,'letters',match('Potrivește litera mare cu litera mică.','Match each uppercase letter with its lowercase form.',
+  [['A','a'],['M','m'],['S','s']],[['A','a'],['M','m'],['S','s']],[2,0,1],
+  'Fiecare literă are o formă mare și una mică.','Each letter has an uppercase and a lowercase form.'))
+addMatching(0,'feelings',match('Potrivește emoția cu o reacție potrivită.','Match each feeling with a helpful response.',
+  [['Tristețe','Vorbesc cu cineva'],['Furie','Respir încet'],['Bucurie','O împărtășesc']],
+  [['Sadness','Talk to someone'],['Anger','Breathe slowly'],['Joy','Share it']],[1,2,0],
+  'Putem recunoaște emoțiile și alege reacții blânde și sigure.','We can recognise feelings and choose gentle, safe responses.'))
+addMatching(0,'routines',match('Potrivește activitatea cu momentul zilei.','Match each activity with a time of day.',
+  [['Mic dejun','Dimineața'],['Prânz','La mijlocul zilei'],['Somn','Noaptea']],
+  [['Breakfast','Morning'],['Lunch','Midday'],['Sleep','Night']],[2,0,1],
+  'Rutinele ne ajută să organizăm ziua.','Routines help us organise the day.'))
+addMatching(0,'habitats',match('Potrivește animalul cu adăpostul său.','Match each animal with its shelter.',
+  [['Urs','Bârlog'],['Pasăre','Cuib'],['Vulpe','Vizuină']],
+  [['Bear','Den'],['Bird','Nest'],['Fox','Burrow']],[1,2,0],
+  'Animalele folosesc adăposturi diferite.','Animals use different kinds of shelter.'))
+addMatching(0,'patterns',match('Potrivește modelul cu elementul care îl continuă.','Match each pattern with the item that continues it.',
+  [['Roșu, albastru, roșu','Albastru'],['Cerc, pătrat, cerc','Pătrat'],['1, 2, 1','2']],
+  [['Red, blue, red','Blue'],['Circle, square, circle','Square'],['1, 2, 1','2']],[2,0,1],
+  'Observăm ce se repetă pentru a continua modelul.','Notice what repeats to continue the pattern.'))
+
+addMatching(1,'syllables',match('Potrivește cuvântul cu numărul de silabe.','Match each word with its number of syllables.',
+  [['Ma-mă','2 silabe'],['Ba-na-nă','3 silabe'],['Soa-re','2 silabe']],
+  [['Ma-mă','2 syllables'],['Ba-na-nă','3 syllables'],['Soa-re','2 syllables']],[1,2,0],
+  'Despărțim cuvintele în silabe rostite.','We divide words into spoken syllables.'))
+addMatching(1,'add',match('Potrivește adunarea cu rezultatul.','Match each addition with its result.',
+  [['2 + 3','5'],['4 + 4','8'],['6 + 1','7']],[['2 + 3','5'],['4 + 4','8'],['6 + 1','7']],[2,0,1],
+  'Adunarea unește cantități.','Addition combines quantities.'))
+addMatching(1,'world',match('Potrivește anotimpul cu o caracteristică.','Match each season with a characteristic.',
+  [['Iarna','Ninge'],['Vara','Este cald'],['Primăvara','Înfloresc plantele']],
+  [['Winter','It snows'],['Summer','It is warm'],['Spring','Plants bloom']],[1,2,0],
+  'Fiecare anotimp are schimbări specifice.','Each season has characteristic changes.'))
+addMatching(1,'reading',match('Potrivește semnul de punctuație cu rolul său.','Match each punctuation mark with its role.',
+  [['.','Încheie o propoziție'],['?','Marchează o întrebare'],['!','Exprimă o emoție puternică']],
+  [['.','Ends a sentence'],['?','Marks a question'],['!','Shows strong emotion']],[2,0,1],
+  'Semnele de punctuație ne ajută să citim cu sens.','Punctuation marks help us read with meaning.'))
+addMatching(1,'math',match('Potrivește operația cu rezultatul.','Match each operation with its result.',
+  [['9 − 4','5'],['3 × 2','6'],['12 ÷ 3','4']],[['9 − 4','5'],['3 × 2','6'],['12 ÷ 3','4']],[1,2,0],
+  'Operațiile matematice rezolvă situații diferite.','Mathematical operations solve different kinds of problems.'))
+addMatching(1,'science',match('Potrivește starea apei cu exemplul.','Match the state of water with its example.',
+  [['Solidă','Gheață'],['Lichidă','Apă în pahar'],['Gazoasă','Vapori']],
+  [['Solid','Ice'],['Liquid','Water in a glass'],['Gas','Water vapour']],[2,0,1],
+  'Apa se poate găsi în stare solidă, lichidă sau gazoasă.','Water can be solid, liquid or gas.'))
+addMatching(1,'geography',match('Potrivește punctul cardinal cu direcția.','Match each compass point with its direction.',
+  [['Nord','Sus pe harta obișnuită'],['Sud','Jos pe harta obișnuită'],['Est','Dreapta pe harta obișnuită']],
+  [['North','Top of a standard map'],['South','Bottom of a standard map'],['East','Right on a standard map']],[1,2,0],
+  'Pe hărțile obișnuite, nordul este sus, sudul jos și estul la dreapta.','On standard maps, north is up, south is down and east is right.'))
+addMatching(1,'letters',match('Potrivește grupul de litere cu sunetul inițial.','Match each letter group with its starting sound.',
+  [['Ș','Șarpe'],['Ț','Țestoasă'],['Ce','Cer']],
+  [['Ș','Șarpe'],['Ț','Țestoasă'],['Ce','Cer']],[2,0,1],
+  'Grupurile de litere ne ajută să recunoaștem sunetele din cuvinte.','Letter groups help us recognise sounds in words.'))
+
+addMatching(2,'math',match('Potrivește fracția cu reprezentarea ei.','Match each fraction with its representation.',
+  [['1/2','O parte din două egale'],['1/3','O parte din trei egale'],['3/4','Trei părți din patru']],
+  [['1/2','One of two equal parts'],['1/3','One of three equal parts'],['3/4','Three of four equal parts']],[1,2,0],
+  'Numitorul arată în câte părți egale împărțim întregul.','The denominator shows how many equal parts make the whole.'))
+addMatching(2,'science',match('Potrivește organul cu rolul său.','Match each organ with its function.',
+  [['Inimă','Pompează sângele'],['Plămâni','Ajută la respirație'],['Creier','Coordonează corpul']],
+  [['Heart','Pumps blood'],['Lungs','Help us breathe'],['Brain','Coordinates the body']],[2,0,1],
+  'Organele au roluri diferite și lucrează împreună.','Organs have different roles and work together.'))
+addMatching(2,'geography',match('Potrivește forma de relief cu descrierea.','Match each landform with its description.',
+  [['Munte','Altitudine mare'],['Câmpie','Teren întins și neted'],['Vale','Teren între înălțimi']],
+  [['Mountain','High elevation'],['Plain','Wide, level land'],['Valley','Land between higher areas']],[1,2,0],
+  'Relieful descrie formele suprafeței Pământului.','Landforms describe the shapes of Earth’s surface.'))
+addMatching(2,'fractions',match('Potrivește fracția cu valoarea zecimală.','Match each fraction with its decimal value.',
+  [['1/2','0,5'],['1/4','0,25'],['3/4','0,75']],
+  [['1/2','0.5'],['1/4','0.25'],['3/4','0.75']],[2,0,1],
+  'Fracțiile pot fi scrise și ca numere zecimale.','Fractions can also be written as decimals.'))
+addMatching(2,'logic',match('Potrivește afirmația cu tipul de raționament.','Match each statement with its reasoning type.',
+  [['Toți oamenii respiră','Afirmație generală'],['Ana este om','Caz particular'],['Ana respiră','Concluzie']],
+  [['All humans breathe','General statement'],['Ana is human','Specific case'],['Ana breathes','Conclusion']],[1,2,0],
+  'O concluzie poate rezulta dintr-o regulă generală și un caz particular.','A conclusion can follow from a general rule and a specific case.'))
+addMatching(2,'science',match('Potrivește resursa naturală cu utilizarea ei.','Match each natural resource with its use.',
+  [['Soare','Energie solară'],['Vânt','Energie eoliană'],['Apă','Energie hidroelectrică']],
+  [['Sun','Solar energy'],['Wind','Wind energy'],['Water','Hydroelectric energy']],[2,0,1],
+  'Soarele, vântul și apa pot furniza energie regenerabilă.','Sun, wind and water can provide renewable energy.'))
+addMatching(2,'digital',match('Potrivește riscul online cu reacția sigură.','Match each online risk with a safe response.',
+  [['Mesaj necunoscut','Cer sfatul unui adult'],['Parolă cerută','Nu o divulg'],['Link suspect','Nu îl deschid']],
+  [['Unknown message','Ask a trusted adult'],['Password request','Do not share it'],['Suspicious link','Do not open it']],[1,2,0],
+  'Protejăm datele și cerem ajutor când ceva online pare suspect.','Protect personal data and ask for help when something online seems suspicious.'))
+
+addMatching(3,'logic',match('Potrivește tipul de argument cu exemplul.','Match each type of argument with its example.',
+  [['Dovadă','Date măsurate'],['Opinie','Preferință personală'],['Concluzie','Idee susținută de argumente']],
+  [['Evidence','Measured data'],['Opinion','Personal preference'],['Conclusion','Claim supported by reasons']],[2,0,1],
+  'Separăm dovezile verificabile de opinii și concluzii.','We distinguish verifiable evidence from opinions and conclusions.'))
+addMatching(3,'science',match('Potrivește mărimea fizică cu unitatea potrivită.','Match each physical quantity with its unit.',
+  [['Distanță','Metru'],['Timp','Secundă'],['Masă','Kilogram']],
+  [['Distance','Metre'],['Time','Second'],['Mass','Kilogram']],[1,2,0],
+  'Unitățile standard permit măsurători comparabile.','Standard units allow measurements to be compared.'))
+addMatching(3,'digital',match('Potrivește reprezentarea digitală cu descrierea.','Match each digital representation with its description.',
+  [['Bit','0 sau 1'],['Byte','8 biți'],['Parolă puternică','Lungă și greu de ghicit']],
+  [['Bit','0 or 1'],['Byte','8 bits'],['Strong password','Long and hard to guess']],[2,0,1],
+  'Datele digitale sunt reprezentate în biți și grupuri de biți.','Digital data is represented using bits and groups of bits.'))
+addMatching(3,'proportions',match('Potrivește raportul cu forma echivalentă.','Match each ratio with its equivalent form.',
+  [['1:2','2:4'],['2:3','4:6'],['3:5','6:10']],
+  [['1:2','2:4'],['2:3','4:6'],['3:5','6:10']],[1,2,0],
+  'Un raport echivalent se obține înmulțind ambii termeni cu același număr.','An equivalent ratio is made by multiplying both terms by the same number.'))
+addMatching(3,'language',match('Potrivește partea de vorbire cu exemplul.','Match each part of speech with an example.',
+  [['Substantiv','carte'],['Verb','aleargă'],['Adjectiv','vesel']],
+  [['Noun','book'],['Verb','runs'],['Adjective','cheerful']],[2,0,1],
+  'Substantivele denumesc, verbele exprimă acțiuni, iar adjectivele descriu.','Nouns name, verbs express actions and adjectives describe.'))
+addMatching(3,'physics',match('Potrivește fenomenul cu explicația.','Match each phenomenon with its explanation.',
+  [['Frecare','Se opune mișcării'],['Gravitație','Atrage corpurile'],['Inerție','Tendința de a păstra starea de mișcare']],
+  [['Friction','Opposes motion'],['Gravity','Attracts objects'],['Inertia','Tendency to maintain motion state']],[1,2,0],
+  'Frecarea, gravitația și inerția descriu efecte fizice diferite.','Friction, gravity and inertia describe different physical effects.'))
+addMatching(3,'digital-reasoning',match('Potrivește informația cu verificarea potrivită.','Match each information clue with the right verification.',
+  [['Autor','Cine a publicat?'],['Dată','Când a fost publicată?'],['Sursă','Unde mai apare informația?']],
+  [['Author','Who published it?'],['Date','When was it published?'],['Source','Where else does it appear?']],[2,0,1],
+  'Verificăm autorul, data și sursele independente înainte de a distribui informații.','Check the author, date and independent sources before sharing information.'))
