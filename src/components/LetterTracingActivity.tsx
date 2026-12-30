@@ -21,6 +21,10 @@ export function LetterTracingActivity() {
     if (complete) return
     const point = localPoint(event)
     if (!point) return
+    if (Math.hypot(point.x - LETTER_L_PATH[0].x, point.y - LETTER_L_PATH[0].y) > 28) {
+      setHint('Începe chiar de la punctul verde, în partea de sus.')
+      return
+    }
     drawing.current = true
     event.currentTarget.setPointerCapture(event.pointerId)
     setPoints([point])
