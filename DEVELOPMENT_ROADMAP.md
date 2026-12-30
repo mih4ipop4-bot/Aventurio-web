@@ -90,7 +90,8 @@
 - [x] Stage 56 — adapt Word Detective challenge length and difficulty to the active child's age group.
 - [x] Stage 57 — add parent progress filtering by learning area, with localized category labels.
 - [x] Stage 58 — complete responsive acceptance for expanded games and creative studio on phone, tablet and desktop.
-- [ ] Stage 59 — audit privacy, security boundaries and imported local data integrity.
+- [x] Stage 59 — audit privacy, security boundaries and imported local data integrity.
+- [ ] Stage 60 — validate and bound locally saved creative projects, including malformed browser storage.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -588,7 +589,7 @@
 - Adds browser-level acceptance coverage for the Word Detective game and saved-drawing interface at phone, tablet and desktop viewports.
 - Verifies key headings and drawing project controls remain visible and that neither route introduces horizontal page overflow.
 - Uses the existing Chromium end-to-end pipeline without adding runtime dependencies.
-- CI and merge verification pending; public deployment remains deferred.
+- PR #28 passed both CI checks and was squash-merged as 1e5d909ad702784a85f39c8ace16496aef4c1634. Main CI run #52832318487 passed the full pipeline. Public deployment remains deferred.
 
 
 ## Stage 59 work log — privacy and local-data integrity hardening
@@ -596,4 +597,13 @@
 - Validates that each restored progress record uses the canonical profile/activity composite key, preventing inconsistent or duplicate logical activity records.
 - Adds automated negative tests for oversized fields and mismatched progress keys.
 - Confirms the documented security boundary: the local PIN is an accidental-access deterrent, not encryption; backups remain unencrypted and local-only.
+- PR #29 passed both CI checks and was squash-merged as ed0e9911946c4380b16c92474a8f23e040034f0e. Main CI run #52832994180 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 60 work log — saved drawing storage validation
+- Adds a shared Zod schema for locally saved drawings, including approved palette colours, finite canvas coordinates, brush-size bounds, project/stroke limits and unique identifiers.
+- Caps saved project data at 30 drawings and 20,000 total points, and refuses to parse or write oversized local-storage payloads.
+- Treats malformed or unavailable browser storage safely and surfaces a localized warning instead of trusting arbitrary stored objects.
+- Bounds live stroke collection so a single drawing cannot grow without limit.
+- Adds automated tests for malformed data, invalid geometry/colours, excessive project counts and total point budgets.
 - CI and merge verification pending; public deployment remains deferred.
