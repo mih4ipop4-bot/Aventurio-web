@@ -48,6 +48,7 @@
 - [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks.
 - [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9.
 - [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
+- [ ] Stage 17 — optional device voice narration and parent voice preference (CI verification pending).
 
 ## Stage 17 work log
 - Added optional read-aloud controls to stories, the faith-corner prayer and vocabulary cards.
