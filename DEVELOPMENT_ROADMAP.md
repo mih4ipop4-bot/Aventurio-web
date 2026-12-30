@@ -89,7 +89,8 @@
 - [x] Stage 55 — add locally saved, named creative projects with reopen and delete controls.
 - [x] Stage 56 — adapt Word Detective challenge length and difficulty to the active child's age group.
 - [x] Stage 57 — add parent progress filtering by learning area, with localized category labels.
-- [ ] Stage 58 — complete responsive acceptance for expanded games and creative studio on phone, tablet and desktop.
+- [x] Stage 58 — complete responsive acceptance for expanded games and creative studio on phone, tablet and desktop.
+- [ ] Stage 59 — audit privacy, security boundaries and imported local data integrity.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -587,4 +588,12 @@
 - Adds browser-level acceptance coverage for the Word Detective game and saved-drawing interface at phone, tablet and desktop viewports.
 - Verifies key headings and drawing project controls remain visible and that neither route introduces horizontal page overflow.
 - Uses the existing Chromium end-to-end pipeline without adding runtime dependencies.
+- CI and merge verification pending; public deployment remains deferred.
+
+
+## Stage 59 work log — privacy and local-data integrity hardening
+- Tightens schema limits for child-profile IDs, avatars, progress IDs and activity IDs to reject oversized imported values.
+- Validates that each restored progress record uses the canonical profile/activity composite key, preventing inconsistent or duplicate logical activity records.
+- Adds automated negative tests for oversized fields and mismatched progress keys.
+- Confirms the documented security boundary: the local PIN is an accidental-access deterrent, not encryption; backups remain unencrypted and local-only.
 - CI and merge verification pending; public deployment remains deferred.
