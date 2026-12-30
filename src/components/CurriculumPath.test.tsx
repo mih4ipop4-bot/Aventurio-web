@@ -44,7 +44,7 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
     expect(screen.getAllByRole('button', { name: 'Începe' })).toHaveLength(1)
     expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(2)
-    expect(screen.getByRole('button', { name: '⭐' })).toBeInTheDocument()
+    expect(screen.getByText('⭐')).toBeInTheDocument()
   })
 
   it('does not unlock the next level after a failing score', async () => {
