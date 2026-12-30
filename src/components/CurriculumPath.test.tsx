@@ -17,13 +17,22 @@ describe('AVENTURIO progressive curriculum', () => {
     for (const track of curriculumTracks) {
       expect(track.levels).toHaveLength(4)
       for (const level of track.levels) {
-        expect(level.questions).toHaveLength(3)
+        expect(level.questions.length).toBeGreaterThanOrEqual(3)
         for (const question of level.questions) {
           expect(question.answer).toBeGreaterThanOrEqual(0)
           expect(question.answer).toBeLessThan(question.optionsRo.length)
           expect(question.optionsRo).toHaveLength(question.optionsEn.length)
         }
       }
+    }
+  })
+
+  it('includes true/false and ordered-step challenges in every age track', () => {
+    for (const track of curriculumTracks) {
+      expect(track.levels[0].questions.some(question => question.kind === 'true-false')).toBe(true)
+      const sequence = track.levels[0].questions.find(question => question.kind === 'sequence')
+      expect(sequence?.sequenceAnswer).toHaveLength(3)
+      expect([...sequence!.sequenceAnswer!].sort()).toEqual([0, 1, 2])
     }
   })
 
