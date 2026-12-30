@@ -13,7 +13,7 @@ const rounds=[
  {question:{ro:'Care dintre acestea nu este un obiect școlar?',en:'Which of these is not a school item?'},options:[{ro:'📚 Cărți',en:'📚 Books'},{ro:'✏️ Creion',en:'✏️ Pencil'},{ro:'🍓 Căpșună',en:'🍓 Strawberry'}],answer:2}
 ]
 export function WordDetectiveGame(){
- const{t,i18n}=useTranslation(),english=i18n.resolvedLanguage?.startsWith('en')??false
+ const{i18n}=useTranslation(),english=i18n.resolvedLanguage?.startsWith('en')??false
  const[round,setRound]=useState(0),[choice,setChoice]=useState<number|null>(null),[score,setScore]=useState(0),[finished,setFinished]=useState(false)
  const activeProfileId=useAppStore(s=>s.activeProfileId),soundEnabled=useAppStore(s=>s.soundEnabled)
  const current=rounds[round],correct=choice===current.answer
