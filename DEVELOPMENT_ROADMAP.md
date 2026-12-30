@@ -73,7 +73,8 @@
 - [x] Stage 39 — improve the parent progress report with readable activity names, categories, dates and score-based star rewards.
 - [x] Stage 40 — extend Playwright accessibility coverage for keyboard navigation, skip-to-content and keyboard-operated game interactions.
 - [x] Stage 41 — verify the adventure module and parent profile dashboard at phone and tablet viewports.
-- [ ] Stage 42 — add validated offline family backup and restore for profiles, progress and settings, excluding parent PIN credentials.
+- [x] Stage 42 — add validated offline family backup and restore for profiles, progress and settings, excluding parent PIN credentials.
+- [ ] Stage 43 — add browser-level backup export/restore round-trip coverage, including PIN exclusion and preservation.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -450,4 +451,11 @@
 - Restores all local tables in one IndexedDB transaction and preserves the current device’s parent PIN; PIN credentials are never exported.
 - Adds a 5 MB import limit, a preview of backup contents and explicit replacement action.
 - Documents that exported JSON is not encrypted and may contain children’s names, ages and progress.
+- PR CI runs #52806281068 and #52806314534 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright. PR #12 was squash-merged into main as 6463f6cf6770e9fb698c619fc6ba3fc76cb864f6. Final public deployment remains deferred.
+
+
+## Stage 43 work log — backup round-trip acceptance
+- Added a browser-level test that creates a family profile, downloads a backup and checks the exported JSON excludes parent PIN credentials.
+- The test deletes the local profile, imports the saved backup, verifies the profile is restored and confirms the existing local PIN still unlocks the parent area.
+- Uses the existing Chromium end-to-end workflow without adding runtime dependencies.
 - CI verification pending; final public deployment remains deferred.
