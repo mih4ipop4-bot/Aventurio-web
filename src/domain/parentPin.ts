@@ -13,7 +13,9 @@ function fromBase64(value: string): Uint8Array {
 
 async function derivePinHash(pin: string, salt: Uint8Array): Promise<Uint8Array> {
   const key = await crypto.subtle.importKey('raw', encoder.encode(pin), 'PBKDF2', false, ['deriveBits'])
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' }, key, 256)
+  const saltBuffer = new ArrayBuffer(salt.byteLength)
+  new Uint8Array(saltBuffer).set(salt)
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: saltBuffer, iterations: ITERATIONS, hash: 'SHA-256' }, key, 256)
   return new Uint8Array(bits)
 }
 
