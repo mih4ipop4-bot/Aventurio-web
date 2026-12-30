@@ -24,6 +24,7 @@ export const AppSettingsSchema = z.object({
   language: z.enum(['ro', 'en']).default('ro'),
   soundEnabled: z.boolean().default(true),
   reducedMotion: z.boolean().default(false),
+  dailyLimitMinutes: z.number().int().min(0).max(240).default(60),
   parentPinSalt: z.string().optional(),
   parentPinHash: z.string().optional()
 })
