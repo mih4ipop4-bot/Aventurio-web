@@ -12,7 +12,7 @@ beforeEach(() => {
 })
 
 describe('AVENTURIO progressive curriculum', () => {
-  it('provides four age tracks with four multi-question levels each', () => {
+  it('provides four age tracks with eight multi-question levels each', () => {
     expect(curriculumTracks.map(track => track.id)).toEqual(['early', 'preschool', 'primary', 'older'])
     for (const track of curriculumTracks) {
       expect(track.levels).toHaveLength(8)
@@ -45,7 +45,7 @@ describe('AVENTURIO progressive curriculum', () => {
   it('unlocks the next level only after a passing challenge score', async () => {
     render(<I18nextProvider i18n={i18n}><CurriculumPath ageGroup="early" /></I18nextProvider>)
     expect(screen.getByRole('button', { name: 'Începe' })).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(3)
+    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(7)
 
     fireEvent.click(screen.getByRole('button', { name: 'Începe' }))
     fireEvent.click(screen.getByRole('button', { name: 'Galben' }))
@@ -64,7 +64,7 @@ describe('AVENTURIO progressive curriculum', () => {
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
     expect(screen.getAllByRole('button', { name: 'Începe' })).toHaveLength(1)
-    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(6)
     expect(screen.getByText('⭐')).toBeInTheDocument()
   })
 
@@ -105,6 +105,6 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Mai exersăm?')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
-    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(3)
+    expect(screen.getAllByRole('button', { name: 'Blocat' })).toHaveLength(7)
   })
 })
