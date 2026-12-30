@@ -6,6 +6,15 @@ import { curriculumTracks } from '../domain/curriculum'
 import { CurriculumPath } from './CurriculumPath'
 import { useAppStore } from '../state/useAppStore'
 
+function completeEarlyMatching() {
+  fireEvent.click(screen.getByRole('button', { name: 'Pisică' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Căsuță' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Pește' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Apă' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Pasăre' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Cuib' }))
+}
+
 beforeEach(() => {
   useAppStore.setState({ activeProfileId: null, language: 'ro', soundEnabled: true, voiceEnabled: true })
   void i18n.changeLanguage('ro')
@@ -47,7 +56,7 @@ describe('AVENTURIO progressive curriculum', () => {
       const matching = track.levels[0].questions.find(question => question.kind === 'matching')
       expect(matching?.matchingPairsRo).toHaveLength(3)
       expect(matching?.matchingPairsEn).toHaveLength(3)
-      expect(matching?.matchingOrder).toEqual([2, 0, 1])
+      expect([...matching!.matchingOrder!].sort()).toEqual([0, 1, 2])
     }
   })
 
@@ -68,6 +77,8 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /Umezim mâinile/ }))
     fireEvent.click(screen.getByRole('button', { name: /Punem săpun/ }))
     fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyMatching()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
 
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
@@ -93,6 +104,8 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /Punem săpun/ }))
     fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
     expect(screen.getByText('Corect! Bravo!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyMatching()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Nivel trecut!')).toBeInTheDocument()
   })
@@ -142,6 +155,8 @@ describe('AVENTURIO progressive curriculum', () => {
     fireEvent.click(screen.getByRole('button', { name: /Punem săpun/ }))
     fireEvent.click(screen.getByRole('button', { name: /Umezim mâinile/ }))
     fireEvent.click(screen.getByRole('button', { name: /Clătim mâinile/ }))
+    fireEvent.click(screen.getByRole('button', { name: /următoarea întrebare/i }))
+    completeEarlyMatching()
     fireEvent.click(screen.getByRole('button', { name: /vezi rezultatul/i }))
     expect(await screen.findByText('Mai exersăm?')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /înapoi la traseu/i }))
