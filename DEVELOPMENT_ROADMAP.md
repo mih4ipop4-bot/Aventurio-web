@@ -48,16 +48,21 @@
 - [x] Stage 14 — parent-configurable daily screen-time enforcement and final PWA checks.
 - [x] Stage 15 — complete Romanian alphabet (including Ă, Â, Î, Ș, Ț), multi-stroke tracing and digits 0–9.
 - [ ] Stage 16 — activate GitHub Pages and perform approved stable-branch release (awaits repository Pages setting and main-branch approval).
-- [ ] Stage 17 — optional device voice narration and parent voice preference (CI verification pending).
-- [ ] Stage 18 — arithmetic and reading comprehension expansion (CI verification pending).
+- [x] Stage 17 — optional device voice narration and parent voice preference.
+- [x] Stage 18 — arithmetic and reading comprehension expansion.
 
+
+## Stage 18 work log
+- Added six guided addition/subtraction questions with per-profile completion scores.
+- Added three short reading-comprehension passages in Romanian and English, with multiple-choice questions and optional device narration.
+- Integrated both activities into the learning hub and added automated interaction tests, including final-question handling.
 - GitHub Actions PR run #285 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 17 work log
 - Added optional read-aloud controls to stories, the faith-corner prayer and vocabulary cards.
 - Uses the device's speech synthesis voices in Romanian or English, with a parent-controlled on/off preference and graceful fallback when unavailable.
 - Documented that offline voice availability depends on the device's installed speech engine.
-- CI verification is pending.
+- GitHub Actions PR run #285 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests and production build.
 
 ## Stage 16 work log
 - Added a GitHub Pages deployment workflow that runs only after a push to the stable main branch or manual workflow dispatch.
