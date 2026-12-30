@@ -51,7 +51,12 @@
 - [x] Stage 17 — optional device voice narration and parent voice preference.
 - [x] Stage 18 — arithmetic and reading comprehension expansion.
 - [x] Stage 19 — PWA deployment-path hardening, service-worker manifest verification and vendor bundle splitting.
+- [x] Stage 20 — GitHub Actions runtime maintenance and CI re-verification.
 
+
+## Stage 20 work log
+- Updated checkout and setup-node actions to maintained v5 releases, removing the Node.js 20 deprecation warning from CI.
+- GitHub Actions run #308 passed dependency installation, dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
 
 ## Stage 19 work log
 - Corrected the maskable PWA icon path so both icons respect the GitHub Pages project base path.
