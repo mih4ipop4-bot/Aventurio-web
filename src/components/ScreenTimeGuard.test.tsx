@@ -6,7 +6,7 @@ import {settingsRepository} from '../data/settingsRepository'
 import {db} from '../data/db'
 import '../i18n'
 function todayKey(){const now=new Date();return `aventurio-screen-time-${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}
-beforeEach(async()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});localStorage.clear();await db.settings.clear();await settingsRepository.save({language:'ro',soundEnabled:true,reducedMotion:false,dailyLimitMinutes:1})})
+beforeEach(async()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});localStorage.clear();await db.settings.clear();await settingsRepository.save({language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:1})})
 afterEach(async()=>{await db.settings.clear()})
 describe('daily screen-time guard',()=>{
  it('blocks child activities when the configured daily limit is reached',async()=>{
