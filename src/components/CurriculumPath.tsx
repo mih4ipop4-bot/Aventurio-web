@@ -17,6 +17,7 @@ export function CurriculumPath({ ageGroup }: Props) {
   const [activeLevelId, setActiveLevelId] = useState<string | null>(null)
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
+  const [selectedSequence, setSelectedSequence] = useState<number[]>([])
   const [correctCount, setCorrectCount] = useState(0)
   const [result, setResult] = useState<'passed' | 'retry' | null>(null)
   const [saving, setSaving] = useState(false)
@@ -29,6 +30,7 @@ export function CurriculumPath({ ageGroup }: Props) {
     setActiveLevelId(null)
     setQuestionIndex(0)
     setSelectedAnswer(null)
+    setSelectedSequence([])
     setCorrectCount(0)
     setResult(null)
     if (!profileId) { setCompleted([]); return }
@@ -42,6 +44,7 @@ export function CurriculumPath({ ageGroup }: Props) {
     setActiveLevelId(id)
     setQuestionIndex(0)
     setSelectedAnswer(null)
+    setSelectedSequence([])
     setCorrectCount(0)
     setResult(null)
   }
@@ -51,6 +54,17 @@ export function CurriculumPath({ ageGroup }: Props) {
     const isCorrect = answer === question.answer
     playUiSound(soundEnabled, isCorrect ? 'success' : 'tap')
     if (isCorrect) setCorrectCount(value => value + 1)
+  }
+  const chooseSequenceItem = (item: number) => {
+    if (!question || selectedAnswer !== null || selectedSequence.includes(item)) return
+    const next = [...selectedSequence, item]
+    setSelectedSequence(next)
+    if (next.length === (question.sequenceAnswer?.length ?? 0)) {
+      const correct = next.every((value, index) => value === question.sequenceAnswer?.[index])
+      setSelectedAnswer(-2)
+      if (correct) setCorrectCount(value => value + 1)
+      playUiSound(soundEnabled, correct ? 'success' : 'tap')
+    }
   }
   const advance = async () => {
     if (!activeLevel || selectedAnswer === null) return
@@ -73,7 +87,7 @@ export function CurriculumPath({ ageGroup }: Props) {
   }
 
   if (activeLevel && question) {
-    const isCorrect = selectedAnswer === question.answer
+    const isCorrect = question.kind === 'sequence' ? selectedSequence.every((value, index) => value === question.sequenceAnswer?.[index]) && selectedSequence.length === (question.sequenceAnswer?.length ?? 0) : selectedAnswer === question.answer
     return <section className="curriculum-path learning-card" aria-label={copy('Nivel în desfășurare', 'Level in progress')}>
       <div className="curriculum-topline"><span className="eyebrow">{copy('MISIUNE DE ÎNVĂȚARE', 'LEARNING MISSION')}</span><button type="button" className="curriculum-back" onClick={() => setActiveLevelId(null)}>{copy('← Înapoi la niveluri', '← Back to levels')}</button></div>
       <h2>{language === 'en' ? activeLevel.titleEn : activeLevel.titleRo}</h2>
@@ -82,7 +96,7 @@ export function CurriculumPath({ ageGroup }: Props) {
       {result === null ? <>
         <h3 className="curriculum-question">{language === 'en' ? question.promptEn : question.promptRo}</h3>
         <ReadAloudButton text={language === 'en' ? question.promptEn : question.promptRo} />
-        <div className="curriculum-options">{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null} className={selectedAnswer === index ? (isCorrect ? 'correct' : 'incorrect') : ''} onClick={() => chooseAnswer(index)}>{option}</button>)}</div>
+        {question.kind === 'sequence' ? <><p className="curriculum-instruction">{copy('Selectează elementele în ordinea corectă.', 'Select the items in the correct order.')}</p><div className="curriculum-options curriculum-sequence">{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null || selectedSequence.includes(index)} className={selectedSequence.includes(index) ? 'selected' : ''} onClick={() => chooseSequenceItem(index)}><span>{selectedSequence.includes(index) ? selectedSequence.indexOf(index) + 1 : '＋'}</span>{option}</button>)}</div><p className="curriculum-sequence-progress">{copy('Pași selectați:', 'Steps selected:')} {selectedSequence.length}/{question.sequenceAnswer?.length ?? 0}</p></> : <div className={'curriculum-options' + (question.kind === 'true-false' ? ' curriculum-true-false' : '')}>{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null} className={selectedAnswer === index ? (isCorrect ? 'correct' : 'incorrect') : ''} onClick={() => chooseAnswer(index)}>{option}</button>)}</div>}
         {selectedAnswer !== null && <div className="curriculum-feedback" role="status"><strong>{isCorrect ? copy('Corect! Bravo!', 'Correct! Well done!') : copy('Mai încearcă data viitoare!', 'Keep practising!')}</strong><span>{language === 'en' ? question.explanationEn : question.explanationRo}</span><button type="button" className="learning-action" onClick={() => void advance()}>{questionIndex === activeLevel.questions.length - 1 ? copy('Vezi rezultatul', 'See result') : copy('Următoarea întrebare', 'Next question')} →</button></div>}
       </> : <div className="curriculum-result" role="status"><span className="curriculum-result-icon">{result === 'passed' ? '🏆' : '💪'}</span><h3>{result === 'passed' ? copy('Nivel trecut!', 'Level completed!') : copy('Mai exersăm?', 'Try again?')}</h3><p>{copy('Ai răspuns corect la', 'You answered correctly')} {correctCount} {copy('din', 'out of')} {activeLevel.questions.length} {copy('întrebări.', 'questions.')} {result === 'passed' ? copy('Ai câștigat o stea și ai deblocat următorul nivel!', 'You earned a star and unlocked the next level!') : copy('Ai nevoie de cel puțin 2 răspunsuri corecte. Reia misiunea!', 'You need at least 2 correct answers. Try the mission again!')}</p><button type="button" className="learning-action" onClick={() => setActiveLevelId(null)}>{copy('Înapoi la traseu', 'Back to path')} →</button></div>}
       {saving && <p role="status">{copy('Salvăm progresul…', 'Saving progress…')}</p>}
