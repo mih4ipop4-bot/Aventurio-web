@@ -11,6 +11,10 @@ describe('Aventurio application foundation', () => {
     expect(screen.getByRole('heading', { name: /unde mergem astăzi/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /jocuri istețe/i })).toHaveAttribute('href', '/jocuri')
     expect(screen.getByRole('link', { name: /atelier creativ/i })).toHaveAttribute('href', '/atelier')
+    expect(screen.getByRole('heading', { name: /cunoaște echipa aventurio/i })).toBeInTheDocument()
+    expect(screen.getByText('David')).toBeInTheDocument()
+    expect(screen.getByText('Liana')).toBeInTheDocument()
+    expect(screen.getByText('Gabriel')).toBeInTheDocument()
   })
 
   it('renders the parent area on its own route', () => {
