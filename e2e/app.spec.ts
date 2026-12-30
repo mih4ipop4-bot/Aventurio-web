@@ -318,3 +318,34 @@ test('keeps the expanded games and creative studio usable across phone, tablet a
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   }
 })
+
+test('restores a saved creative project after an offline PWA reload', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('atelier')
+  await expect(page.getByRole('heading', { name: 'Desenează o lume minunată!' })).toBeVisible()
+
+  await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) throw new Error('Service workers are unavailable')
+    await navigator.serviceWorker.ready
+  })
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+
+  const canvas = page.getByRole('img', { name: /planșă de desen/i })
+  const bounds = await canvas.boundingBox()
+  if (!bounds) throw new Error('The drawing canvas is not visible')
+  await page.mouse.move(bounds.x + 30, bounds.y + 30)
+  await page.mouse.down()
+  await page.mouse.move(bounds.x + 100, bounds.y + 80)
+  await page.mouse.up()
+  await page.getByLabel('Numele desenului').fill('Desen offline')
+  await page.getByRole('button', { name: 'Salvează proiectul' }).click()
+  await expect(page.getByText('Desen offline')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('aventurio-drawing-projects-v1') ?? '[]').length)).toBe(1)
+
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Desenele mele salvate' })).toBeVisible()
+  await expect(page.getByText('Desen offline')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Deschide' })).toBeVisible()
+  await context.setOffline(false)
+})

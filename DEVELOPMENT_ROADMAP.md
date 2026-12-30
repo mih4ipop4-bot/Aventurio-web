@@ -91,7 +91,8 @@
 - [x] Stage 57 — add parent progress filtering by learning area, with localized category labels.
 - [x] Stage 58 — complete responsive acceptance for expanded games and creative studio on phone, tablet and desktop.
 - [x] Stage 59 — audit privacy, security boundaries and imported local data integrity.
-- [ ] Stage 60 — validate and bound locally saved creative projects, including malformed browser storage.
+- [x] Stage 60 — validate and bound locally saved creative projects, including malformed browser storage.
+- [ ] Stage 61 — verify creative-project persistence after offline PWA reload on a mobile viewport.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -606,4 +607,11 @@
 - Treats malformed or unavailable browser storage safely and surfaces a localized warning instead of trusting arbitrary stored objects.
 - Bounds live stroke collection so a single drawing cannot grow without limit.
 - Adds automated tests for malformed data, invalid geometry/colours, excessive project counts and total point budgets.
+- PR #30 passed both CI checks after fixing the palette state type and was squash-merged as 74af1b7983870788ce916ba50b37e53210d5dc20. Main CI run #52834039401 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 61 work log — offline creative-project recovery
+- Adds a Playwright mobile-viewport scenario that creates and saves a named drawing, waits for the PWA service worker to control the page, then reloads while offline.
+- Verifies the saved project remains visible and can be reopened after the offline reload.
+- Uses the existing service-worker cache and local browser storage without adding network services or dependencies.
 - CI and merge verification pending; public deployment remains deferred.
