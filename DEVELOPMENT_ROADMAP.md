@@ -48,7 +48,7 @@
 - Added Dexie IndexedDB database schema and local repositories for profiles/settings.
 - Added Zustand application state for active profile and language.
 - Added application foundation tests for home navigation and parent route.
-- Stage 2 CI verification is pending; do not mark the stage fully verified until the workflow passes.
+- Stage 2 GitHub Actions run #23 passed: dependency installation, TypeScript typecheck, unit tests and production build (commit `2987a07221cb8282613b11fd45051bf66c3c9fc2`).
 
 ## Stage 1 work log
 - Repository confirmed empty before initialization.
