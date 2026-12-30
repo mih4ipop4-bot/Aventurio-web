@@ -24,8 +24,9 @@
 - [x] Cross-module responsive and accessible-name acceptance.
 
 ## Final publication
-- [ ] Merge the final release PR into `main` with commit message `AVENTURIO RELEASE 2.0`.
-- [ ] Wait for the release workflow's audits, tests, build and PWA verification.
-- [ ] Confirm GitHub Pages deployment succeeds.
-- [ ] Verify https://mih4ipop4-bot.github.io/Aventurio-web/ serves the final release.
-- [ ] Verify the PWA can be installed and reopened offline on a supported device.
+- [x] Merge the final release PR into `main` with commit message `AVENTURIO RELEASE 2.0`.
+- [x] Wait for the release workflow's audits, tests, build, PWA verification and Playwright checks — all passed.
+- [x] Confirm GitHub Pages deployment succeeds; workflow reported success and published the environment URL.
+- [x] Publish the final release at https://mih4ipop4-bot.github.io/Aventurio-web/.
+- [x] Verify offline reload and saved creative-project recovery in automated Chromium tests.
+- [ ] Physical Android/desktop PWA installation check — not independently performed by the cloud CI environment.
