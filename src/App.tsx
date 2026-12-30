@@ -9,6 +9,7 @@ import { WorldCard } from './components/WorldCard'
 import { SectionHeading } from './components/SectionHeading'
 import { MemoryMatchGame } from './components/MemoryMatchGame'
 import { LearningHub } from './components/LearningHub'
+import { ParentDashboard } from './components/ParentDashboard'
 
 const worlds = [
   { path: '/aventuri', icon: '🌈', title: 'Lumea Aventurilor', detail: 'Explorează tărâmuri noi', tone: 'peach' },
@@ -77,7 +78,7 @@ function AppLayout() {
       <Route path="/atelier" element={<SectionPage icon="🎨" title="Atelier creativ" description="Un spațiu pentru desen, culoare și imaginație." />} />
       <Route path="/povesti" element={<SectionPage icon="✨" title="Povești" description="Povești interactive în care copiii descoperă și aleg ce se întâmplă mai departe." />} />
       <Route path="/credinta" element={<SectionPage icon="🌟" title="Colțul credinței" description="Povești, rugăciuni și valori prezentate cu blândețe pentru cei mici." />} />
-      <Route path="/parinti" element={<SectionPage icon="👨‍👩‍👧‍👦" title="Zona părinților" description="Aici vor fi gestionate profilurile copiilor, progresul și setările familiei." ageNote="Zona va păstra datele local pe dispozitiv și va evita colectarea informațiilor inutile." />} />
+      <Route path="/parinti" element={<ParentDashboard />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
     <footer className="footer app-shell"><span>Făcut cu grijă pentru curiozitatea celor mici</span><span>AVENTURIO <span aria-hidden="true">✦</span></span></footer>
