@@ -43,7 +43,7 @@
 
 ## Stage 6 work log
 - Added local progress repository with per-profile completion records and scores.
-- Added a family dashboard to create child profiles with age and avatar, select an active profile and remove profiles with their stored progress.
+- Added a family dashboard to create, edit and delete child profiles with age and avatar, select an active profile and remove profiles with their stored progress.
 - Connected completed memory games to the active child's local progress record.
 - Added IndexedDB test support and a persistence test isolating progress by child profile.
 - Added clear privacy wording: profile data stays on this device and the parent area is not represented as secure authentication.
