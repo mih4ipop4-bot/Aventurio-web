@@ -50,6 +50,13 @@ describe('daily screen-time guard',()=>{
   await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument())
   expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
  })
+ it('counts shared screen time only once when two tabs are open',async()=>{
+  render(<MemoryRouter initialEntries={['/']}><><ScreenTimeGuard tickIntervalMs={20}><p>First tab</p></ScreenTimeGuard><ScreenTimeGuard tickIntervalMs={20}><p>Second tab</p></ScreenTimeGuard></></MemoryRouter>)
+  await new Promise(resolve=>window.setTimeout(resolve,110))
+  const usage=Number(localStorage.getItem(todayKey())??0)
+  expect(usage).toBeGreaterThan(0)
+  expect(usage).toBeLessThanOrEqual(7)
+ })
  it('focuses the parent link and keeps keyboard focus inside the screen-time alert',async()=>{
   localStorage.setItem(todayKey(),'1')
   render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={60_000}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)

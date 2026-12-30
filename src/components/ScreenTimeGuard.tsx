@@ -6,10 +6,13 @@ function localDayKey(){const now=new Date();return `${now.getFullYear()}-${Strin
 export function ScreenTimeGuard({children,tickIntervalMs=60_000}:{children:ReactNode;tickIntervalMs?:number}){
  const{t}=useTranslation(),location=useLocation(),[limit,setLimit]=useState(60),[minutes,setMinutes]=useState(0),parentLinkRef=useRef<HTMLAnchorElement>(null)
  const isParentArea=location.pathname.startsWith('/parinti')
+ const tabId=useRef(`tab-${Math.random().toString(36).slice(2)}`)
  const isBlocked=!isParentArea&&limit>0&&minutes>=limit
  useEffect(()=>{
   let day=localDayKey(),cancelled=false
   const key=()=>`aventurio-screen-time-${day}`
+  const leaseKey=()=>`${key()}-leader`
+  const leaseDuration=Math.max(tickIntervalMs*2,1000)
   const load=async()=>{const settings=await settingsRepository.get();if(!cancelled)setLimit(settings.dailyLimitMinutes)}
   setMinutes(Number(localStorage.getItem(key())??0))
   void load()
@@ -22,6 +25,11 @@ export function ScreenTimeGuard({children,tickIntervalMs=60_000}:{children:React
   window.addEventListener('storage',syncUsage)
   const interval=window.setInterval(()=>{
    if(isParentArea||document.visibilityState==='hidden')return
+   const now=Date.now()
+   let lease:{owner:string;expiresAt:number}|null=null
+   try{lease=JSON.parse(localStorage.getItem(leaseKey())??'null')}catch{lease=null}
+   if(lease&&lease.owner!==tabId.current&&lease.expiresAt>now)return
+   localStorage.setItem(leaseKey(),JSON.stringify({owner:tabId.current,expiresAt:now+leaseDuration}))
    const currentDay=localDayKey()
    if(currentDay!==day){day=currentDay;setMinutes(0);localStorage.setItem(key(),'0')}
    setMinutes(current=>{const next=current+1;localStorage.setItem(key(),String(next));return next})
