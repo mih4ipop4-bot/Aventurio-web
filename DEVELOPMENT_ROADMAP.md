@@ -70,7 +70,8 @@
 - [x] Stage 36 — add branching bilingual interactive story adventures with meaningful choices, consequences, narration and per-child progress.
 - [x] Stage 37 — integrate the existing logic quiz into the main game library and verify navigation, answer feedback and localization.
 - [x] Stage 38 — replace manual adventure checklists with age-adaptive interactive missions, answer feedback and per-child offline progress.
-- [ ] Stage 39 — improve the parent progress report with readable activity names, categories, dates and score-based star rewards.
+- [x] Stage 39 — improve the parent progress report with readable activity names, categories, dates and score-based star rewards.
+- [ ] Stage 40 — extend Playwright accessibility coverage for keyboard navigation, skip-to-content and keyboard-operated game interactions.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -424,4 +425,11 @@
 - Adds localized completion dates to recent activity entries.
 - Calculates one to three stars from each completed activity score instead of equating every completion with one star.
 - Adds unit tests for label coverage, category mapping, star thresholds and safe date formatting.
+- CI verification pending; final public deployment remains deferred.
+
+
+## Stage 40 work log — keyboard accessibility
+- Added Playwright coverage proving the skip-to-content link is the first keyboard stop and transfers focus to the main content.
+- Added keyboard-only activation coverage for the game-library logic selector and a quiz answer, including accessible live feedback.
+- Keeps the tests in the existing Chromium end-to-end CI workflow; no runtime dependencies added.
 - CI verification pending; final public deployment remains deferred.
