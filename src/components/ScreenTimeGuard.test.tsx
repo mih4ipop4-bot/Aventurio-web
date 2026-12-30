@@ -42,6 +42,14 @@ describe('daily screen-time guard',()=>{
   window.dispatchEvent(new Event('aventurio-settings-changed'))
   await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument(),{timeout:2000})
  })
+
+ it('synchronizes the daily usage limit when another tab updates local storage',async()=>{
+  render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={60_000}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
+  expect(screen.getByText('Child activities')).toBeInTheDocument()
+  window.dispatchEvent(new StorageEvent('storage',{key:todayKey(),newValue:'1'}))
+  await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument())
+  expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
+ })
  it('focuses the parent link and keeps keyboard focus inside the screen-time alert',async()=>{
   localStorage.setItem(todayKey(),'1')
   render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={60_000}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)

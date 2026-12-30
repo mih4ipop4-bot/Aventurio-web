@@ -79,7 +79,8 @@
 - [x] Stage 45 — require explicit parent confirmation before deleting a child profile and its associated progress.
 - [x] Stage 46 — complete keyboard focus management for the profile-deletion confirmation dialog.
 - [x] Stage 47 — harden daily screen-time enforcement and verify background, unlimited and live-setting-change behavior.
-- [ ] Stage 48 — make the daily screen-time alert keyboard-accessible with initial focus, focus containment and Escape protection.
+- [x] Stage 48 — make the daily screen-time alert keyboard-accessible with initial focus, focus containment and Escape protection.
+- [ ] Stage 49 — synchronize daily screen-time usage across open tabs and immediately enforce the limit in every tab.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -501,4 +502,11 @@
 - Moves initial keyboard focus to the parent-area link when the daily limit alert appears.
 - Keeps Tab and Shift+Tab within the alert's only actionable control and prevents Escape from dismissing the safety block.
 - Adds unit and Playwright coverage for focus, keyboard navigation, Escape protection and Enter activation of the parent link.
-- CI verification and merge are pending; public deployment remains deferred.
+- PR #18 passed both checks (#52815680850 and #52815689066) and was squash-merged into main as eea4bf81f2f7b4c8dc520cb20e6aaa86110d925f. Main CI run #52819081494 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright. Public deployment remains deferred.
+
+## Stage 49 work log — cross-tab screen-time enforcement
+- Listens for same-origin local-storage updates to the current day's usage and immediately updates the guard in every open tab.
+- Handles a cross-tab local-storage clear by resetting the in-memory usage counter; ignores keys for other days.
+- Removes the storage listener on unmount to avoid stale subscriptions.
+- Adds automated coverage simulating another tab reaching the configured daily limit and verifies the alert appears without a reload.
+- CI and merge verification pending; public deployment remains deferred.
