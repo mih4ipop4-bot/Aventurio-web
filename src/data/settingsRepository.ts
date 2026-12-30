@@ -1,7 +1,7 @@
 import { AppSettingsSchema, type AppSettings } from '../domain/models'
 import { db } from './db'
 
-const DEFAULT_SETTINGS: AppSettings = { language: 'ro', soundEnabled: true, reducedMotion: false, dailyLimitMinutes: 60 }
+const DEFAULT_SETTINGS: AppSettings = { language: 'ro', soundEnabled: true, voiceEnabled: true, reducedMotion: false, dailyLimitMinutes: 60 }
 
 export const settingsRepository = {
   async get(): Promise<AppSettings> {
