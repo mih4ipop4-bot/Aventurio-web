@@ -301,5 +301,5 @@
 - Added 28 additional ordered-process activities so every one of the 32 levels now includes both a practical numeric problem and a procedural reasoning challenge.
 - Activities cover everyday routines, emotion regulation, plant and animal life cycles, number patterns, reading strategies, arithmetic methods, the water cycle, map use, grammar, experiments, binary conversion, proportions, argument construction, average speed and online information checking.
 - Each sequence uses a complete set of selectable steps and awards credit only for the full correct order.
-- Added automated coverage for sequence completeness and answer-index validity in every level; updated the curriculum total to 172 challenge records.
+- Added automated coverage for sequence completeness and answer-index validity in every level; updated the curriculum total to 173 challenge records.
 - CI verification is pending.
