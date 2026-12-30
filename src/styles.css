@@ -360,3 +360,9 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .adaptive-options{grid-template-columns:repeat(3,minmax(0,1fr))}
 .adaptive-explanation{display:block;margin-top:8px;color:#716481;font-weight:650}
 @media(max-width:620px){.adaptive-options{grid-template-columns:1fr}.adaptive-options button{min-height:48px}.adaptive-passage{font-size:14px;padding:13px}}
+
+/* Stage 34: age-adaptive science and geography discovery */
+.discovery-practice{grid-column:1/-1}
+.discovery-practice .adaptive-prompt{max-width:900px}
+.discovery-practice .adaptive-options button{min-height:48px}
+@media(max-width:620px){.discovery-practice .adaptive-options{grid-template-columns:1fr}}

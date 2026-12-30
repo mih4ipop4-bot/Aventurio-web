@@ -34,6 +34,11 @@ describe('learning hub',()=>{
   fireEvent.change(screen.getByLabelText(/alege grupa de vârstă/i),{target:{value:'primary'}})
   for(const letter of ['A','Ă','Â','Î','Ș','Ț','Z'])expect(screen.getByRole('button',{name:letter})).toBeInTheDocument()
  })
+ it('includes age-adaptive science and geography discovery',async()=>{
+  render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
+  expect(await screen.findAllByRole('heading',{name:/exploratori de știință și geografie/i})).toHaveLength(4)
+  expect(screen.getAllByRole('button',{name:'Geografie'})).toHaveLength(4)
+ })
  it('includes counting, vocabulary and logic activities',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
   expect(await screen.findByRole('heading',{name:/câte obiecte vezi/i})).toBeInTheDocument()

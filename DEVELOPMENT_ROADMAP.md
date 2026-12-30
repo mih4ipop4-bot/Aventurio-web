@@ -65,6 +65,7 @@
 - [x] Stage 31 — add browser-level end-to-end smoke tests for navigation, curriculum interactions and offline reload.
 - [x] Stage 32 — verify curriculum layout and interaction at phone and tablet viewport sizes.
 - [x] Stage 33 — add age-adaptive bilingual reading comprehension and practical mathematics for all four age bands, with explanations, scoring, progress persistence and mobile-friendly controls.
+- [ ] Stage 34 — add age-adaptive bilingual science and geography discovery, offline completion tracking and responsive learning cards.
 
 
 ## Stage 22 work log
@@ -351,3 +352,22 @@
 - Added Romanian/English prompts, answer choices and explanations, immediate feedback, score tracking, replay and per-profile offline completion records.
 - Integrated the practice cards into the learning hub and added responsive layouts plus automated coverage for all age tracks, language switching and a complete exercise run.
 - GitHub Actions run `52779463289` passed dependency audits, TypeScript typecheck, unit tests, production build, PWA verification, Playwright browser tests and responsive checks.
+
+
+## Audit — 2026-12-30
+- Confirmed stable branch `main` at `2ddb713546bcae94f7012ed6fda7f53284811488`.
+- Confirmed the Stage 33 public-release code is integrated into `main`; no open pull requests were present at audit time.
+- Found `aventurio-development` had diverged from `main`: it contained the pre-squash Stage 33 commit and lacked the eight commits represented by the stable branch history.
+- Confirmed the development branch had no independent feature work beyond the already-integrated Stage 33 diff. Reset it to the exact `main` commit before starting Stage 34, preserving the stable branch.
+- Reviewed the learning hub, current age-adaptive reading/math activities, IndexedDB progress repository, test coverage and PWA/CI setup.
+- Audit opportunity: add dedicated science and geography activities to broaden learning beyond reading and mathematics.
+
+## Stage 34 work log
+- Added 24 original bilingual discovery questions: three science and three geography questions for each age band (3–4, 5–6, 7–10 and 11–12).
+- Topics progress from plants, animals, water and local places to ecosystems, experiments, climate, latitude and environmental change.
+- Added age-specific subject switching, immediate answer feedback, explanations, score tracking and replay. Correct-answer positions vary between questions.
+- Completed subject runs are saved per active child profile in the existing offline IndexedDB progress repository.
+- Integrated discovery cards into the learning hub and retained the selected age filter across curriculum, reading/math practice and discovery.
+- Added automated coverage for all four age tracks, bilingual data integrity, subject switching, scoring, feedback, replay, per-child persistence and learning-hub integration.
+- Responsive layout reuses the established mobile-friendly learning card system.
+- CI run 52783037387 caught a formatting error in the new learning-hub integration test; corrected in commit 0562c8473a88b21aa762841d70799f0213f2d900. Re-verification is running in CI run 52783217153.
