@@ -7,7 +7,7 @@ afterEach(async () => {
 })
 
 describe('local activity progress', () => {
-  it('stores completed activities per child profile', async () => {
+  it('can remove an activity completion for a profile', async () => {\n    await progressRepository.recordCompletion('child-1', 'adventure-observe', 100)\n    await progressRepository.removeCompletion('child-1', 'adventure-observe')\n    expect(await progressRepository.listForProfile('child-1')).toHaveLength(0)\n  })\n\n  it('stores completed activities per child profile', async () => {
     await progressRepository.recordCompletion('child-1', 'memory-match', 100)
     const items = await progressRepository.listForProfile('child-1')
     expect(items).toHaveLength(1)
