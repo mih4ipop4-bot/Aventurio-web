@@ -15,6 +15,13 @@ describe('learning hub',()=>{
   fireEvent.click(screen.getAllByRole('button',{name:'1'})[0])
   expect(screen.getByRole('heading',{name:/urmărește cifra 1/i})).toBeInTheDocument()
  })
+ it('shows all four age-specific curriculum paths when all ages are selected',async()=>{
+  render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
+  expect(await screen.findByText(/3–4 ani/)).toBeInTheDocument()
+  expect(screen.getByText(/5–6 ani/)).toBeInTheDocument()
+  expect(screen.getByText(/7–10 ani/)).toBeInTheDocument()
+  expect(screen.getByText(/11–12 ani/)).toBeInTheDocument()
+ })
  it('filters tracing content by the selected age group',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
   await screen.findByRole('heading',{name:/urmărește litera l/i})
