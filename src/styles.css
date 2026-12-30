@@ -328,3 +328,15 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .curriculum-match-column button:disabled{opacity:1}
 .curriculum-match-error{margin:8px 0;color:#b76a59;font-size:12px;font-weight:800}
 @media(max-width:520px){.curriculum-matching{gap:8px}.curriculum-match-column button{padding:9px 7px;font-size:11px}}
+
+
+/* Stage 26: tactile letter-tile word builder */
+.curriculum-word-answer{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;min-height:54px;margin:16px 0;padding:10px;border:1px dashed #cbb9dc;border-radius:14px;background:#faf7fd}
+.curriculum-word-answer span{display:grid;place-items:center;min-width:34px;height:38px;padding:0 6px;border-radius:9px;background:#eee5f8;color:#5e4778;font-size:18px;font-weight:900}
+.curriculum-word-answer span.empty{background:#fff;border:1px dashed #d8ccdf;color:#b9a9c5}
+.curriculum-word-tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:14px 0}
+.curriculum-word-tiles button{display:grid;place-items:center;min-width:44px;min-height:48px;padding:8px 12px;border:1px solid #e3d8ed;border-radius:12px;background:#fff;color:#5b4b69;font-size:17px;font-weight:900;box-shadow:0 2px 0 #e9e0ef}
+.curriculum-word-tiles button:disabled{opacity:.42;box-shadow:none}
+.curriculum-word-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.curriculum-word-reset{padding:10px 14px;border:1px solid #e3d8ed;border-radius:999px;background:#fff;color:#685875;font-size:12px;font-weight:800}
+@media(max-width:520px){.curriculum-word-tiles{gap:7px}.curriculum-word-tiles button{min-width:40px;min-height:44px;padding:7px 10px}}
