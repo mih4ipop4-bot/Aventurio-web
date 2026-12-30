@@ -56,6 +56,7 @@
 - [x] Stage 22 — AVENTURIO 2.0 curriculum engine: four age tracks, scored challenges, sequential unlocks and per-child offline progress.
 - [x] Stage 23 — multi-format curriculum activities: multiple choice, true/false reasoning and ordered-step tasks; display all age paths when no age filter is selected.
 - [x] Stage 24 — expand the curriculum to eight levels per age group, with additional age-appropriate language, mathematics, science, geography, reasoning and life-skills challenges.
+- [x] Stage 25 — add interactive pair-matching challenges with shuffled options, retry on incorrect pairs and score only after all pairs are correctly matched.
 
 
 ## Stage 22 work log
@@ -250,3 +251,11 @@
 - New content covers emotions, routines, habitats, phonics, time, grammar, fractions, the water cycle, maps, proportions, physics and digital safety.
 - Automated tests verify all 32 levels and all 104 bilingual challenge records.
 - GitHub Actions run `52769122224` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+
+## Stage 25 work log
+- Added one pair-matching activity to the first level of each age track, with three pairs per activity and shuffled right-hand choices.
+- Wrong pair selections do not increase the score; the child can retry until every pair is matched correctly.
+- Added touch-friendly two-column layout and responsive styling.
+- Added automated tests for all four matching datasets, shuffled pair order, retry behavior and full-completion scoring.
+- GitHub Actions run `52770052691` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
