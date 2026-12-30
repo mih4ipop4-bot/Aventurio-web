@@ -2,7 +2,9 @@ import {beforeEach,describe,expect,it} from 'vitest'
 import {fireEvent,render,screen} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import App from '../App'
-import i18n from '../i18n'\nimport {useAppStore} from '../state/useAppStore'\nbeforeEach(()=>{localStorage.clear();useAppStore.setState({activeProfileId:null,language:'ro',soundEnabled:true});void i18n.changeLanguage('ro')})
+import i18n from '../i18n'
+import {useAppStore} from '../state/useAppStore'
+beforeEach(()=>{localStorage.clear();useAppStore.setState({activeProfileId:null,language:'ro',soundEnabled:true});void i18n.changeLanguage('ro')})
 
 describe('learning hub',()=>{
  it('shows selectable letter and number tracing lessons',async()=>{
