@@ -36,10 +36,19 @@
 - [x] Stage 2 — modular foundation, routing, application state, validated data models, IndexedDB schema/repositories and Romanian/English localization scaffold.
 - [x] Stage 3 — Aventurio world, character system and reusable visual components.
 - [x] Stage 4 — shared activity/game engine.
-- [ ] Stage 5 — age-adapted educational activities and validated tracing interactions.
+- [x] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [x] Stage 6 — child profiles, progress, rewards and parent area.
 - [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
+
+## Stage 7 work log
+- Added dedicated SVG app and favicon assets and connected them to the PWA manifest.
+- Configured Workbox precaching for application assets, navigation fallback to the app shell and outdated cache cleanup.
+- Added online/offline awareness for users, with a clear local-data availability message.
+- Added route-level lazy loading for the game, learning hub and parent dashboard.
+- Added a keyboard skip link, visible focus styles and accessible language-selector grouping.
+- Added tests for offline-state announcement and adapted route tests for lazy-loaded screens.
+- Stage 7 CI verification is pending.
 
 ## Stage 6 work log
 - Added local progress repository with per-profile completion records and scores.
