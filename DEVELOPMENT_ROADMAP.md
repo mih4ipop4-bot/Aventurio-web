@@ -259,3 +259,11 @@
 - Added touch-friendly two-column layout and responsive styling.
 - Added automated tests for all four matching datasets, shuffled pair order, retry behavior and full-completion scoring.
 - GitHub Actions run `52770052691` passed dependency audits, TypeScript typecheck, all unit tests, production build and PWA verification.
+
+
+## Stage 26 work log
+- Added one word-building challenge to the first level of each age track, with shuffled letter tiles and distinct Romanian and English target words.
+- Children select letter tiles in sequence, can clear and retry incorrect arrangements, and earn the point only after the exact word is formed.
+- Added responsive, touch-friendly letter-tile and answer-slot styling.
+- Added automated checks for all four bilingual word datasets, letter completeness, incorrect-order retry and successful scoring.
+- CI verification for Stage 26 is pending.
