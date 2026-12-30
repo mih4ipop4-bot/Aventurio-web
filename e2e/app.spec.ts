@@ -302,3 +302,19 @@ test('keeps the daily screen-time alert accessible and non-dismissible by keyboa
   await expect(page).toHaveURL(/parinti$/)
   await expect(page.getByRole('alertdialog')).toHaveCount(0)
 })
+
+test('keeps the expanded games and creative studio usable across phone, tablet and desktop', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 900 }]) {
+    await page.setViewportSize(viewport)
+    await page.goto('jocuri')
+    await page.getByRole('button', { name: /Detectivul de cuvinte/ }).click()
+    await expect(page.getByRole('heading', { name: 'Detectivul de cuvinte' })).toBeVisible()
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+
+    await page.goto('atelier')
+    await expect(page.getByRole('heading', { name: 'Desenează o lume minunată!' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Desenele mele salvate' })).toBeVisible()
+    await expect(page.getByLabel('Numele desenului')).toBeVisible()
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+})
