@@ -1,21 +1,8 @@
-import { useState } from 'react'
-
-const story = {
-  start: { title: 'Misterul seminței strălucitoare', text: 'David, Liana și Gabriel găsesc în grădină o sămânță care luminează ușor. Din pământ se aude un foșnet blând. Ce fac prietenii?', choices: [{ label: 'O plantează cu grijă', next: 'plant' }, { label: 'Caută un loc însorit', next: 'sun' }] },
-  plant: { title: 'Un început minunat', text: 'Cei trei prieteni pun sămânța în pământ moale și o udă. În fiecare zi au grijă de ea. Curând apare o tulpină mică, iar pe ea crește o floare care luminează grădina.', choices: [{ label: 'Continuă povestea', next: 'ending' }] },
-  sun: { title: 'Locul potrivit', text: 'Prietenii găsesc un colț cald, lângă o rază de soare. Acolo pregătesc pământul și așază sămânța. Gabriel o udă cu stropitoarea lui mică.', choices: [{ label: 'Vezi ce se întâmplă', next: 'ending' }] },
-  ending: { title: 'Grădina prieteniei', text: 'Din sămânță crește o floare mare, cu trei petale colorate. Prietenii înțeleg că lucrurile frumoase cresc atunci când avem răbdare, grijă și lucrăm împreună. Sfârșit fericit!', choices: [] }
-}
-
-export function InteractiveStory() {
-  const [step, setStep] = useState<keyof typeof story>('start')
-  const current = story[step]
-  return <main className="app-shell story-page">
-    <div className="module-intro"><span className="eyebrow">POVEȘTI CU ALEGERI</span><h1>O poveste prinde viață</h1><p>Alege ce fac personajele și descoperă cum se schimbă aventura.</p></div>
-    <article className="story-book">
-      <div className="story-art" aria-hidden="true">{step === 'ending' ? '🌸' : step === 'plant' ? '🌱' : step === 'sun' ? '☀️' : '🌰'}</div>
-      <span className="eyebrow">AVENTURIO • POVESTE INTERACTIVĂ</span><h2>{current.title}</h2><p>{current.text}</p>
-      <div className="story-choices">{current.choices.length ? current.choices.map((choice) => <button type="button" key={choice.next} className="story-choice" onClick={() => setStep(choice.next as keyof typeof story)}>{choice.label} <span>→</span></button>) : <button type="button" className="learning-action" onClick={() => setStep('start')}>↻ Citește din nou</button>}</div>
-    </article>
-  </main>
+import {useState} from 'react'
+import {useTranslation} from 'react-i18next'
+export function InteractiveStory(){
+ const{t}=useTranslation(),[step,setStep]=useState<'start'|'plant'|'sun'|'ending'>('start')
+ const story={start:{title:t('story.startTitle'),text:t('story.startText'),choices:[{label:t('story.plantChoice'),next:'plant' as const},{label:t('story.sunChoice'),next:'sun' as const}]},plant:{title:t('story.plantTitle'),text:t('story.plantText'),choices:[{label:t('story.continue'),next:'ending' as const}]},sun:{title:t('story.sunTitle'),text:t('story.sunText'),choices:[{label:t('story.see'),next:'ending' as const}]},ending:{title:t('story.endTitle'),text:t('story.endText'),choices:[]}}
+ const current=story[step]
+ return <main className="app-shell story-page"><div className="module-intro"><span className="eyebrow">{t('story.eyebrow')}</span><h1>{t('story.title')}</h1><p>{t('story.description')}</p></div><article className="story-book"><div className="story-art" aria-hidden="true">{step==='ending'?'🌸':step==='plant'?'🌱':step==='sun'?'☀️':'🌰'}</div><span className="eyebrow">{t('story.tag')}</span><h2>{current.title}</h2><p>{current.text}</p><div className="story-choices">{current.choices.length?current.choices.map(choice=><button type="button" key={choice.next} className="story-choice" onClick={()=>setStep(choice.next)}>{choice.label}<span>→</span></button>):<button type="button" className="learning-action" onClick={()=>setStep('start')}>↻ {t('story.restart')}</button>}</div></article></main>
 }
