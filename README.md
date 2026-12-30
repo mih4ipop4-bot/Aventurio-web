@@ -1,48 +1,59 @@
-# AVENTURIO
+# AVENTURIO 2.0
 
-**Lumea Aventurilor și a Cunoașterii** — platformă educațională PWA pentru copii cu vârste între 3 și 12 ani.
+**Lumea Aventurilor și a Cunoașterii** — platformă educațională PWA, bilingvă română–engleză, pentru copii cu vârste între 3 și 12 ani.
 
-## Ce include versiunea curentă
-- Pagina principală cu personajele David, Liana și Gabriel.
-- Lumea Aventurilor cu 12 provocări interactive, adaptate vârstei, și progres separat pentru fiecare profil.
-- Bibliotecă de jocuri: memorie, recunoașterea tiparelor și provocări de logică.
-- Activități educaționale: trasarea întregului alfabet românesc (inclusiv Ă, Â, Î, Ș, Ț), cifre 0–9, numărare 1–10, vocabular română–engleză și logică.
-- Filtrare a lecțiilor pe grupe de vârstă: 3–4, 5–6, 7–10 și 11–12 ani.\n- Bibliotecă de vocabular română–engleză, logică și exerciții de numărare până la 10.
-- Atelier creativ pentru desen și salvarea lucrării în format SVG.
-- Poveste interactivă cu alegeri.
-- Colțul credinței cu rugăciune scurtă și valori.
-- Zonă pentru părinți: PIN local, creare/editare/ștergere profiluri, raport de progres cu activități, date și stele în funcție de scor, backup/restaurare JSON offline, preferințe, mișcare redusă și limită zilnică de utilizare.
-- Interfață responsive, suport română/engleză în modulele principale, feedback sonor offline opțional, lectură vocală prin motorul dispozitivului și bază PWA offline-first.
+## Ce include
 
-## Principii de siguranță și confidențialitate
-- Profilurile și progresul sunt păstrate local în IndexedDB.
-- Fără chat public, fără publicitate în versiunea inițială și fără sincronizare cloud.
-- Zona părinților nu este autentificare securizată și nu protejează împotriva unei persoane care are deja acces la dispozitiv.
-- Ștergerea datelor browserului poate elimina profilurile și progresul.
+- **Patru trasee pe vârste:** 3–4, 5–6, 7–10 și 11–12 ani, cu 32 de niveluri și provocări educaționale bilingve.
+- **Învățare:** alfabet românesc complet (Ă, Â, Î, Ș, Ț), trasare cu verificarea traseului, cifre, numărare, vocabular, matematică, citire și înțelegerea textului, științe și geografie.
+- **Jocuri:** memorie, recunoașterea tiparelor, logică și Detectivul de cuvinte, cu dificultate adaptată vârstei.
+- **Lumea Aventurilor:** misiuni interactive cu răspunsuri, feedback, reluare și progres separat pentru fiecare copil.
+- **Povești interactive:** alegeri cu consecințe și teme despre natură, știință și responsabilitate.
+- **Atelier creativ:** desen liber, misiuni ghidate, proiecte salvate local și export SVG.
+- **Colțul Credinței:** conținut pentru copii.
+- **Zona părinților:** profiluri multiple, raport de progres pe categorii, scoruri și stele, PIN local, limită zilnică de utilizare și backup/restaurare JSON.
+
+## Offline și confidențialitate
+
+- Aplicația este proiectată offline-first; după instalarea cache-ului PWA, modulele și resursele cache-uite pot fi folosite fără conexiune.
+- Profilurile și progresul sunt păstrate local în IndexedDB; preferințele și proiectele creative folosesc stocare locală în browser.
+- Nu sunt incluse conturi, sincronizare cloud, chat public sau publicitate.
+- Nu se transmit profilurile sau progresul către un serviciu cloud în această versiune.
+- PIN-ul parental este o barieră împotriva accesului accidental, nu autentificare securizată și nu criptează datele locale.
+- Backup-ul JSON nu este criptat și poate conține prenumele, vârstele și progresul copiilor. Păstrează fișierul într-un loc sigur.
+- Ștergerea datelor browserului, resetarea dispozitivului sau pierderea profilului browserului poate elimina datele locale.
+- Limita de timp este aplicată în aplicație și nu înlocuiește controalele parentale ale sistemului de operare.
+- Lectura vocală folosește motorul de sinteză al dispozitivului; disponibilitatea offline depinde de vocile instalate.
 
 Citește [PRIVACY.md](./PRIVACY.md) și [SECURITY.md](./SECURITY.md).
 
-## Stack
-React, TypeScript, Vite, Tailwind CSS, React Router, Zustand, Dexie/IndexedDB, Zod, i18next, vite-plugin-pwa, Vitest și Testing Library.
+## Tehnologii
+
+React 19, TypeScript, Vite, Tailwind CSS, React Router, Zustand, Dexie/IndexedDB, Zod, i18next, vite-plugin-pwa, Vitest, Testing Library și Playwright.
 
 ## Cerințe
+
 - Node.js 22
 - npm
 
 ## Comenzi
+
 - `npm install` — instalează dependențele.
 - `npm run dev` — pornește serverul local.
 - `npm run typecheck` — verifică TypeScript.
-- `npm test -- --run` — execută testele automate.
+- `npm test -- --run` — execută testele unitare.
+- `npm run test:e2e` — execută testele browser Playwright.
 - `npm run build` — construiește versiunea de producție.
+- `npm run verify:pwa` — verifică manifestul, iconurile și căile PWA.
 - `npm run preview` — previzualizează build-ul de producție.
 
 ## Ramuri
-- `main` — bază stabilă.
-- `aventurio-development` — dezvoltare activă.
 
-## Documentație de dezvoltare
-Consultă [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) pentru etape, decizii și verificări.
+- `main` — cod stabil și integrat.
+- `aventurio-development` — ramură de dezvoltare.
 
+## Documentație
 
-Recent learning expansion: arithmetic practice and short bilingual reading-comprehension passages with optional device narration are included in the learning hub.
+- [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) — etape, decizii și verificări.
+- [DEPLOYMENT.md](./DEPLOYMENT.md) — publicare GitHub Pages.
+- [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md) — verificările lansării 2.0.

@@ -1,17 +1,22 @@
-# Publicare AVENTURIO
+# Publicare AVENTURIO 2.0
 
-## Țintă implicită
-GitHub Pages, cu URL-ul de proiect:
-`https://mih4ipop4-bot.github.io/Aventurio-web/`
+## Adresa GitHub Pages
+https://mih4ipop4-bot.github.io/Aventurio-web/
 
-Build-ul folosește automat baza `/Aventurio-web/` în GitHub Actions și `/` în dezvoltarea locală. Routerul, manifestul PWA și iconurile folosesc aceeași bază.
+Versiunea publică anterioară a fost publicată la această adresă. Lansarea AVENTURIO 2.0 actualizează același site; nu creează o adresă separată.
 
-## Activare necesară în GitHub
-1. Deschide repository-ul și intră în **Settings → Pages**.
-2. La **Build and deployment**, alege **GitHub Actions** ca sursă.
-3. Păstrează ramura `main` ca ramură stabilă.
-4. Publicarea este intenționat manuală: după aprobarea explicită a lansării, intră în **Actions → Deploy AVENTURIO to GitHub Pages → Run workflow** și selectează `main`. Workflow-ul refuză publicarea din ramura de dezvoltare.
-5. Verifică URL-ul public și instalarea PWA pe Android și desktop.
+## Configurația necesară
+În repository, **Settings → Pages → Build and deployment**, sursa trebuie să fie **GitHub Actions**. Workflow-ul folosește ramura stabilă `main`, baza `/Aventurio-web/`, manifestul PWA și iconurile cu aceeași cale.
 
-## Stare
-Codul este integrat în `main`. Workflow-ul de publicare este pregătit pentru pornire manuală, după aprobarea explicită a lansării. Setarea Pages trebuie activată din interfața repository-ului. Nu există încă o adresă publică verificată.
+## Regula lansării finale
+- Workflow-ul de publicare rămâne manual pentru declanșările obișnuite.
+- Publicarea automată este permisă numai pentru commitul de lansare cu mesajul exact `AVENTURIO RELEASE 2.0`.
+- Înainte de deploy, workflow-ul de release execută auditul dependențelor, TypeScript, testele unitare, build-ul de producție, verificarea PWA și testele Playwright.
+- Deploy-ul rulează numai dacă toate verificările din jobul de build au trecut și commitul este pe `main`.
+- Nu se publică modificări din `aventurio-development` și nu se publică versiuni intermediare.
+
+## Verificare după lansare
+1. Deschide adresa publică și verifică pagina principală și modulele principale.
+2. Verifică instalarea PWA pe Android și desktop.
+3. Verifică încărcarea offline după prima instalare și cache.
+4. Consultă [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md).

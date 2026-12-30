@@ -93,7 +93,8 @@
 - [x] Stage 59 — audit privacy, security boundaries and imported local data integrity.
 - [x] Stage 60 — validate and bound locally saved creative projects, including malformed browser storage.
 - [x] Stage 61 — verify creative-project persistence after offline PWA reload on a mobile viewport.
-- [ ] Stage 62 — run a cross-module accessibility and responsive acceptance sweep before release.
+- [x] Stage 62 — run a cross-module accessibility and responsive acceptance sweep before release.
+- [ ] Stage 63 — prepare and publish the AVENTURIO 2.0 final release after all release checks pass.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -623,4 +624,12 @@
 - Adds Playwright coverage for all eight main routes at mobile and desktop widths.
 - Checks for horizontal overflow and ensures every visible button, link, input, select and textarea exposes an accessible name or associated label.
 - Uses the existing Chromium CI pipeline and introduces no runtime dependencies.
-- CI and merge verification pending; public deployment remains deferred.
+- PR #32 passed both CI checks and was squash-merged as c51554d95f78bec918b9a57f9b31026841de9278. Main CI run #52836522927 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 63 work log — AVENTURIO 2.0 final release
+- Refreshes the README to describe the delivered learning tracks, games, adventures, interactive stories, creative studio, parent dashboard and offline-first model.
+- Updates package version to 2.0.0 and adds a release checklist.
+- Restricts automatic GitHub Pages deployment to the explicit final release commit message `AVENTURIO RELEASE 2.0`; ordinary main pushes do not publish.
+- The release workflow repeats dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright before deployment.
+- Final release CI, Pages deployment and public URL verification pending.

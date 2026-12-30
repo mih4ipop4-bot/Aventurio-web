@@ -1,5 +1,7 @@
 name: Deploy AVENTURIO to GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'AVENTURIO RELEASE 2.0')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,6 +25,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm install
+      - name: Audit all dependencies
+        run: npm audit --audit-level=high
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
       - name: Type check
         run: npm run typecheck
       - name: Unit tests
@@ -31,12 +37,16 @@ jobs:
         run: npm run build
       - name: Verify PWA manifest and deployment paths
         run: npm run verify:pwa
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end browser tests
+        run: npm run test:e2e
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'AVENTURIO RELEASE 2.0')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
