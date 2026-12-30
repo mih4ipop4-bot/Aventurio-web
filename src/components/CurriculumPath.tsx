@@ -1,0 +1,99 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { curriculumTracks } from '../domain/curriculum'
+import { progressRepository } from '../data/progressRepository'
+import { useAppStore } from '../state/useAppStore'
+
+type Props = { ageGroup: string }
+export function CurriculumPath({ ageGroup }: Props) {
+  const { i18n } = useTranslation()
+  const language = i18n.language.startsWith('en') ? 'en' : 'ro'
+  const profileId = useAppStore(state => state.activeProfileId)
+  const track = useMemo(() => curriculumTracks.find(item => item.id === ageGroup) ?? curriculumTracks[0], [ageGroup])
+  const [completed, setCompleted] = useState<string[]>([])
+  const [activeLevelId, setActiveLevelId] = useState<string | null>(null)
+  const [questionIndex, setQuestionIndex] = useState(0)
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
+  const [correctCount, setCorrectCount] = useState(0)
+  const [result, setResult] = useState<'passed' | 'retry' | null>(null)
+  const [saving, setSaving] = useState(false)
+  const activeLevel = track.levels.find(level => level.id === activeLevelId)
+  const question = activeLevel?.questions[questionIndex]
+  const copy = (ro: string, en: string) => language === 'en' ? en : ro
+
+  useEffect(() => {
+    let cancelled = false
+    setActiveLevelId(null)
+    setQuestionIndex(0)
+    setSelectedAnswer(null)
+    setCorrectCount(0)
+    setResult(null)
+    if (!profileId) { setCompleted([]); return }
+    void progressRepository.listForProfile(profileId).then(items => {
+      if (!cancelled) setCompleted(items.filter(item => item.completed && item.score >= 67 && item.activityId.startsWith('curriculum-' + track.id + '-')).map(item => item.activityId.replace('curriculum-' + track.id + '-', '')))
+    })
+    return () => { cancelled = true }
+  }, [profileId, track])
+
+  const startLevel = (id: string) => {
+    setActiveLevelId(id)
+    setQuestionIndex(0)
+    setSelectedAnswer(null)
+    setCorrectCount(0)
+    setResult(null)
+  }
+  const chooseAnswer = (answer: number) => {
+    if (selectedAnswer !== null || result !== null || !question) return
+    setSelectedAnswer(answer)
+    if (answer === question.answer) setCorrectCount(value => value + 1)
+  }
+  const advance = async () => {
+    if (!activeLevel || selectedAnswer === null) return
+    if (questionIndex < activeLevel.questions.length - 1) {
+      setQuestionIndex(value => value + 1)
+      setSelectedAnswer(null)
+      return
+    }
+    const finalScore = Math.round(((correctCount + (selectedAnswer === question?.answer ? 1 : 0)) / activeLevel.questions.length) * 100)
+    const passed = finalScore >= 67
+    setResult(passed ? 'passed' : 'retry')
+    if (passed && profileId) {
+      setSaving(true)
+      try {
+        await progressRepository.recordCompletion(profileId, 'curriculum-' + track.id + '-' + activeLevel.id, finalScore)
+        setCompleted(items => items.includes(activeLevel.id) ? items : [...items, activeLevel.id])
+      } finally { setSaving(false) }
+    }
+  }
+
+  if (activeLevel && question) {
+    const isCorrect = selectedAnswer === question.answer
+    return <section className="curriculum-path learning-card" aria-label={copy('Nivel în desfășurare', 'Level in progress')}>
+      <div className="curriculum-topline"><span className="eyebrow">{copy('MISIUNE DE ÎNVĂȚARE', 'LEARNING MISSION')}</span><button type="button" className="curriculum-back" onClick={() => setActiveLevelId(null)}>{copy('← Înapoi la niveluri', '← Back to levels')}</button></div>
+      <h2>{language === 'en' ? activeLevel.titleEn : activeLevel.titleRo}</h2>
+      <p className="curriculum-subject">{language === 'en' ? activeLevel.subjectEn : activeLevel.subjectRo} · {copy('Întrebarea', 'Question')} {questionIndex + 1}/{activeLevel.questions.length}</p>
+      <div className="curriculum-progress"><span style={{ width: ((questionIndex + (selectedAnswer === null ? 0 : 1)) / activeLevel.questions.length * 100) + '%' }} /></div>
+      {result === null ? <>
+        <h3 className="curriculum-question">{language === 'en' ? question.promptEn : question.promptRo}</h3>
+        <div className="curriculum-options">{(language === 'en' ? question.optionsEn : question.optionsRo).map((option, index) => <button type="button" key={option} disabled={selectedAnswer !== null} className={selectedAnswer === index ? (isCorrect ? 'correct' : 'incorrect') : ''} onClick={() => chooseAnswer(index)}>{option}</button>)}</div>
+        {selectedAnswer !== null && <div className="curriculum-feedback" role="status"><strong>{isCorrect ? copy('Corect! Bravo!', 'Correct! Well done!') : copy('Mai încearcă data viitoare!', 'Keep practising!')}</strong><span>{language === 'en' ? question.explanationEn : question.explanationRo}</span><button type="button" className="learning-action" onClick={() => void advance()}>{questionIndex === activeLevel.questions.length - 1 ? copy('Vezi rezultatul', 'See result') : copy('Următoarea întrebare', 'Next question')} →</button></div>}
+      </> : <div className="curriculum-result" role="status"><span className="curriculum-result-icon">{result === 'passed' ? '🏆' : '💪'}</span><h3>{result === 'passed' ? copy('Nivel trecut!', 'Level completed!') : copy('Mai exersăm?', 'Try again?')}</h3><p>{copy('Ai răspuns corect la', 'You answered correctly')} {correctCount} {copy('din', 'out of')} {activeLevel.questions.length} {copy('întrebări.', 'questions.')} {result === 'passed' ? copy('Ai câștigat o stea și ai deblocat următorul nivel!', 'You earned a star and unlocked the next level!') : copy('Ai nevoie de cel puțin 2 răspunsuri corecte. Reia misiunea!', 'You need at least 2 correct answers. Try the mission again!')}</p><button type="button" className="learning-action" onClick={() => setActiveLevelId(null)}>{copy('Înapoi la traseu', 'Back to path')} →</button></div>}
+      {saving && <p role="status">{copy('Salvăm progresul…', 'Saving progress…')}</p>}
+    </section>
+  }
+
+  const unlockedCount = track.levels.filter((level, index) => index === 0 || completed.includes(track.levels[index - 1].id)).length
+  return <section className="curriculum-path" aria-labelledby="curriculum-heading">
+    <div className="curriculum-heading"><div><span className="eyebrow">{copy('TRASEUL TĂU DE ÎNVĂȚARE', 'YOUR LEARNING PATH')}</span><h2 id="curriculum-heading">{copy('Misiuni și niveluri', 'Missions and levels')}</h2><p>{copy('Învață pas cu pas. Rezolvă provocările pentru a câștiga stele și a deschide următoarea misiune.', 'Learn step by step. Solve challenges to earn stars and unlock the next mission.')}</p></div><div className="curriculum-score"><strong>{completed.length}/{track.levels.length}</strong><span>{copy('niveluri', 'levels')}</span></div></div>
+    {!profileId && <p className="curriculum-profile-note">{copy('Poți explora primul nivel fără profil. Pentru salvarea stelelor și deblocarea traseului, un părinte trebuie să selecteze profilul copilului din zona Părinți.', 'You can try the first level without a profile. To save stars and unlock the path, a parent must select the child profile in the Parents area.')}</p>}
+    <div className="curriculum-levels">{track.levels.map((level, index) => {
+      const isDone = completed.includes(level.id)
+      const unlocked = index === 0 || completed.includes(track.levels[index - 1].id)
+      return <article className={'curriculum-level' + (isDone ? ' is-complete' : '') + (!unlocked ? ' is-locked' : '')} key={level.id}>
+        <div className="curriculum-level-icon">{unlocked ? level.icon : '🔒'}</div><div className="curriculum-level-copy"><span>{copy('NIVELUL', 'LEVEL')} {index + 1} · {language === 'en' ? level.subjectEn : level.subjectRo}</span><h3>{language === 'en' ? level.titleEn : level.titleRo}</h3><small>{level.questions.length} {copy('provocări', 'challenges')}</small></div>
+        <div className="curriculum-level-action">{isDone ? <span className="curriculum-star" aria-label={copy('Nivel finalizat', 'Level completed')}>⭐</span> : <button type="button" disabled={!unlocked} onClick={() => startLevel(level.id)}>{unlocked ? copy('Începe', 'Start') : copy('Blocat', 'Locked')}</button>}</div>
+      </article>
+    })}</div>
+    <p className="curriculum-unlocked">{copy('Niveluri disponibile:', 'Available levels:')} {unlockedCount} / {track.levels.length}</p>
+  </section>
+}
