@@ -34,19 +34,27 @@
 - [x] Stage 1 — initialize repository, development branch, project structure, dependencies, PWA/CI configuration and starter UI.
 - [x] Stage 1 verification — GitHub Actions passed dependency installation, TypeScript typecheck, unit tests and production build on the final Stage 1 commit (see CI run linked in the project status).
 - [x] Stage 2 — modular foundation, routing, application state, validated data models, IndexedDB schema/repositories and Romanian/English localization scaffold.
-- [ ] Stage 3 — Aventurio world, character system and reusable visual components.
+- [x] Stage 3 — Aventurio world, character system and reusable visual components.
 - [ ] Stage 4 — shared activity/game engine.
 - [ ] Stage 5 — age-adapted educational activities and validated tracing interactions.
 - [ ] Stage 6 — child profiles, progress, rewards and parent area.
 - [ ] Stage 7 — offline hardening, accessibility, performance and device testing.
 - [ ] Stage 8 — release preparation and final verification.
 
+## Stage 4 work log
+- Added typed activity definitions and reusable memory-pair deck generation.
+- Added age-range eligibility helper and matching-pair validation.
+- Added a playable six-pair memory game with move count, match feedback and restart control.
+- Integrated the game into the Games route and added responsive/reduced-motion styling.
+- Added unit tests for pair generation, match validation and age-range eligibility.
+- Stage 4 CI verification is pending.
+
 ## Stage 3 work log
 - Added structured character data for David (6), Liana (7) and Gabriel (3).
 - Added reusable CharacterCard, WorldCard and SectionHeading components.
 - Integrated the character team into the home page and improved responsive character layouts.
 - Added tests for the three characters and their home-page presentation.
-- Stage 3 CI verification is pending.
+- Stage 3 GitHub Actions run #33 passed: dependency installation, TypeScript typecheck, unit tests and production build.
 
 ## Stage 2 work log
 - Added route handling for the six child-facing areas, parent area and not-found route.
