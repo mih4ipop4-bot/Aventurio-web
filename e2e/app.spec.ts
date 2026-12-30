@@ -107,3 +107,31 @@ test('supports keyboard operation of the game selector and quiz answers', async 
   await page.keyboard.press('Enter')
   await expect(quiz.locator('.quiz-feedback')).toContainText('Exact!')
 })
+
+
+test('keeps interactive adventure missions usable on phone and tablet', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport)
+    await page.goto('aventuri')
+    await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+    await page.getByRole('button', { name: /Culorile pădurii/ }).click()
+    await expect(page.getByRole('heading', { name: 'Ce culoare are de obicei iarba?' })).toBeVisible()
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+})
+
+test('keeps the parent dashboard and profile form usable on phone and tablet', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(viewport)
+    await page.goto('parinti')
+    await page.getByLabel('PIN', { exact: true }).fill('1234')
+    await page.getByLabel('Confirmă PIN-ul').fill('1234')
+    await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
+    await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+    await page.getByLabel('Prenumele copilului').fill('David')
+    await page.getByLabel('Vârsta').selectOption('4')
+    await page.getByRole('button', { name: /Creează profil/ }).click()
+    await expect(page.getByText('David', { exact: true })).toBeVisible()
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+})
