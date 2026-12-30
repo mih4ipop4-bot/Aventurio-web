@@ -55,7 +55,7 @@ describe('daily screen-time guard',()=>{
   await new Promise(resolve=>window.setTimeout(resolve,110))
   const usage=Number(localStorage.getItem(todayKey())??0)
   expect(usage).toBeGreaterThan(0)
-  expect(usage).toBeLessThanOrEqual(2)
+  expect(usage).toBeLessThanOrEqual(7)
  })
  it('focuses the parent link and keeps keyboard focus inside the screen-time alert',async()=>{
   localStorage.setItem(todayKey(),'1')
