@@ -72,7 +72,7 @@ function AppLayout() {
   return <div className="site-frame">
     <a className="skip-link" href="#main-content" >{t('homePage.skip')}</a>
     <header className="topbar app-shell">
-      <Link className="brand" to="/" {/* translated brand label */} aria-label={t('common.brand')}><span className="brand-mark">✦</span><span>aventurio</span></Link>
+      <Link className="brand" to="/" aria-label={t('common.brand')}><span className="brand-mark">✦</span><span>aventurio</span></Link>
       <span className="topbar-note">{t('tagline')}</span>
       <div className="header-actions">
         <OfflineIndicator />
