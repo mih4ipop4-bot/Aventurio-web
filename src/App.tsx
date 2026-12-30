@@ -3,6 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { SectionPage } from './pages/SectionPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { useAppStore } from './state/useAppStore'
+import { characters } from './domain/characters'
+import { CharacterCard } from './components/CharacterCard'
+import { WorldCard } from './components/WorldCard'
+import { SectionHeading } from './components/SectionHeading'
 
 const worlds = [
   { path: '/aventuri', icon: '🌈', title: 'Lumea Aventurilor', detail: 'Explorează tărâmuri noi', tone: 'peach' },
@@ -32,13 +36,13 @@ function HomePage() {
       </div>
     </section>
     <section className="world-section" id="aventuri" aria-labelledby="world-heading">
-      <div className="section-heading"><div><span className="eyebrow">ALEGEM O AVENTURĂ</span><h2 id="world-heading">Unde mergem astăzi?</h2></div><span className="section-decoration" aria-hidden="true">✧</span></div>
-      <div className="world-grid">{worlds.map((world) =>
-        <Link className={'world-card ' + world.tone} to={world.path} key={world.path}>
-          <span className="world-icon" aria-hidden="true">{world.icon}</span>
-          <div><h3>{world.title}</h3><p>{world.detail}</p></div><span className="card-arrow" aria-hidden="true">↗</span>
-        </Link>
-      )}</div>
+      <SectionHeading eyebrow="ALEGEM O AVENTURĂ" title="Unde mergem astăzi?" />
+      <div className="world-grid">{worlds.map((world) => <WorldCard world={world} key={world.path} />)}</div>
+    </section>
+    <section className="characters-section" aria-labelledby="characters-heading">
+      <SectionHeading eyebrow="PRIETENII NOȘTRI" title="Cunoaște echipa Aventurio" />
+      <p className="characters-intro">Trei prieteni te invită să înveți, să creezi și să descoperi în fiecare zi.</p>
+      <div className="characters-grid">{characters.map((character) => <CharacterCard character={character} key={character.id} />)}</div>
     </section>
   </main>
 }
