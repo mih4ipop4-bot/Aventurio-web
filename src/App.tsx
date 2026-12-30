@@ -96,7 +96,7 @@ function AppLayout() {
       <Route path="/credinta" element={<FaithCorner />} />
       <Route path="/parinti" element={<ParentDashboard />} />
       <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    </Routes></ScreenTimeGuard>
     </Suspense>
     </div>
     <footer className="footer app-shell"><span>{t('homePage.footnote')}</span><span>AVENTURIO <span aria-hidden="true">✦</span></span></footer>
