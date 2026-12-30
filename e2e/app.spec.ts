@@ -346,3 +346,31 @@ test('restores a saved creative project after an offline PWA reload', async ({ p
   await expect(page.getByRole('button', { name: 'Deschide' })).toBeVisible()
   await context.setOffline(false)
 })
+
+test('checks accessible control names and responsive layout across every main module', async ({ page }) => {
+  const routes = ['./', 'aventuri', 'jocuri', 'invatare', 'atelier', 'povesti', 'credinta', 'parinti']
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+    for (const route of routes) {
+      await page.goto(route)
+      await expect(page.locator('main').first()).toBeVisible()
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+      const unnamedControls = await page.evaluate(() => {
+        const visible = (element: Element) => (element as HTMLElement).getClientRects().length > 0
+        const controls = [...document.querySelectorAll('button, a, input, select, textarea')]
+          .filter(element => visible(element) && element.getAttribute('aria-hidden') !== 'true')
+        return controls.filter(element => {
+          const labelledBy = element.getAttribute('aria-labelledby')
+          const referenced = labelledBy ? labelledBy.split(/\s+/).map(id => document.getElementById(id)?.textContent ?? '').join(' ').trim() : ''
+          if (element.matches('input, select, textarea')) {
+            const input = element as HTMLInputElement
+            return !(input.getAttribute('aria-label') || referenced || input.labels?.length)
+          }
+          const html = element as HTMLElement
+          return !(html.getAttribute('aria-label') || referenced || html.innerText?.trim() || html.getAttribute('title'))
+        }).map(element => element.tagName.toLowerCase() + (element.id ? '#' + element.id : ''))
+      })
+      expect(unnamedControls, 'Visible controls should have accessible names on ' + route).toEqual([])
+    }
+  }
+})
