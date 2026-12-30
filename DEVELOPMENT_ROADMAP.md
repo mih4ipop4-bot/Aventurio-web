@@ -71,7 +71,8 @@
 - [x] Stage 37 — integrate the existing logic quiz into the main game library and verify navigation, answer feedback and localization.
 - [x] Stage 38 — replace manual adventure checklists with age-adaptive interactive missions, answer feedback and per-child offline progress.
 - [x] Stage 39 — improve the parent progress report with readable activity names, categories, dates and score-based star rewards.
-- [ ] Stage 40 — extend Playwright accessibility coverage for keyboard navigation, skip-to-content and keyboard-operated game interactions.
+- [x] Stage 40 — extend Playwright accessibility coverage for keyboard navigation, skip-to-content and keyboard-operated game interactions.
+- [ ] Stage 41 — verify the adventure module and parent profile dashboard at phone and tablet viewports.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -432,4 +433,11 @@
 - Added Playwright coverage proving the skip-to-content link is the first keyboard stop and transfers focus to the main content.
 - Added keyboard-only activation coverage for the game-library logic selector and a quiz answer, including accessible live feedback.
 - Keeps the tests in the existing Chromium end-to-end CI workflow; no runtime dependencies added.
+- CI runs #52803581617 and #52803603929 passed dependency audits, TypeScript, unit tests, production build, PWA verification and all Playwright tests. PR #10 was squash-merged into main as 3cf809df689438f278adea2c80fa15a61737bb18. Final public deployment remains deferred.
+
+
+## Stage 41 work log — mobile and tablet acceptance
+- Added Playwright checks for the interactive adventure challenge at 390×844 phone and 768×1024 tablet viewports, including horizontal-overflow detection.
+- Added parent-dashboard checks at the same viewports: first-use PIN setup, child-profile creation and layout overflow detection.
+- Uses the existing Chromium workflow without adding runtime dependencies.
 - CI verification pending; final public deployment remains deferred.
