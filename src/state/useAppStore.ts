@@ -5,5 +5,6 @@ export const useAppStore=create<AppState>()(persist(set=>({
  activeProfileId:null,language:'ro',soundEnabled:true,voiceEnabled:true,
  setActiveProfile:activeProfileId=>set({activeProfileId}),
  setLanguage:language=>set({language}),
- setSoundEnabled:soundEnabled=>set({soundEnabled}),\n setVoiceEnabled:voiceEnabled=>set({voiceEnabled})
+ setSoundEnabled:soundEnabled=>set({soundEnabled}),
+ setVoiceEnabled:voiceEnabled=>set({voiceEnabled})
 }),{name:'aventurio-ui-preferences',storage:createJSONStorage(()=>localStorage),partialize:state=>({activeProfileId:state.activeProfileId,language:state.language,soundEnabled:state.soundEnabled,voiceEnabled:state.voiceEnabled})}))
