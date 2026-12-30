@@ -20,7 +20,7 @@ export function ScreenTimeGuard({children}:{children:ReactNode}){
    setMinutes(current=>{const next=current+1;localStorage.setItem(key(),String(next));return next})
   },60_000)
   return()=>{cancelled=true;window.clearInterval(interval);window.removeEventListener('aventurio-settings-changed',refresh)}
- },[])
+ },[isParentArea])
  const isParentArea=location.pathname.startsWith('/parinti')
  if(!isParentArea&&limit>0&&minutes>=limit)return <main className="screen-time-block"><section role="alertdialog" aria-modal="true" aria-labelledby="screen-time-title"><div className="faith-icon">🌙</div><span className="eyebrow">AVENTURIO</span><h1 id="screen-time-title">{t('screenTime.title')}</h1><p>{t('screenTime.description',{minutes:limit})}</p><Link className="start-button" to="/parinti">{t('screenTime.parentLink')} →</Link></section></main>
  return <>{children}</>
