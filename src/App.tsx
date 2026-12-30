@@ -10,7 +10,7 @@ import { WorldCard } from './components/WorldCard'
 import { SectionHeading } from './components/SectionHeading'
 import { OfflineIndicator } from './components/OfflineIndicator'
 
-const MemoryMatchGame = lazy(() => import('./components/MemoryMatchGame').then((module) => ({ default: module.MemoryMatchGame })))
+const GamesHub = lazy(() => import('./components/GamesHub').then((module) => ({ default: module.GamesHub })))
 const LearningHub = lazy(() => import('./components/LearningHub').then((module) => ({ default: module.LearningHub })))
 const ParentDashboard = lazy(() => import('./components/ParentDashboard').then((module) => ({ default: module.ParentDashboard })))
 const AdventureWorld = lazy(() => import('./components/AdventureWorld').then((module) => ({ default: module.AdventureWorld })))
@@ -85,7 +85,7 @@ function AppLayout() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/aventuri" element={<AdventureWorld />} />
-      <Route path="/jocuri" element={<main className="app-shell game-page"><MemoryMatchGame /></main>} />
+      <Route path="/jocuri" element={<GamesHub />} />
       <Route path="/invatare" element={<LearningHub />} />
       <Route path="/atelier" element={<DrawingStudio />} />
       <Route path="/povesti" element={<InteractiveStory />} />
