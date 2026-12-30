@@ -1,4 +1,4 @@
-export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string; kind?: 'choice'|'true-false'|'sequence'|'matching'; sequenceAnswer?: number[]; matchingPairsRo?: [string,string][]; matchingPairsEn?: [string,string][]; matchingOrder?: number[] }
+export type CurriculumQuestion = { promptRo: string; promptEn: string; optionsRo: string[]; optionsEn: string[]; answer: number; explanationRo: string; explanationEn: string; kind?: 'choice'|'true-false'|'sequence'|'matching'|'word'; sequenceAnswer?: number[]; matchingPairsRo?: [string,string][]; matchingPairsEn?: [string,string][]; matchingOrder?: number[]; wordLettersRo?: string[]; wordLettersEn?: string[]; wordAnswerRo?: string; wordAnswerEn?: string }
 export type CurriculumLevel = { id: string; titleRo: string; titleEn: string; subjectRo: string; subjectEn: string; icon: string; questions: CurriculumQuestion[] }
 export type CurriculumTrack = { id: 'early'|'preschool'|'primary'|'older'; ageRo: string; ageEn: string; minAge: number; maxAge: number; levels: CurriculumLevel[] }
 const q=(promptRo:string,promptEn:string,optionsRo:string[],optionsEn:string[],answer:number,explanationRo:string,explanationEn:string,kind:CurriculumQuestion['kind']='choice',sequenceAnswer?:number[]):CurriculumQuestion=>({promptRo,promptEn,optionsRo,optionsEn,answer,explanationRo,explanationEn,kind,sequenceAnswer})
@@ -214,4 +214,32 @@ curriculumTracks[3].levels[0].questions.push(
     [['Distanță','Metru'],['Timp','Secundă'],['Masă','Kilogram']],
     [['Distance','Metre'],['Time','Second'],['Mass','Kilogram']],
     [2,0,1],'Distanța se măsoară în metri, timpul în secunde, iar masa în kilograme.','Distance is measured in metres, time in seconds, and mass in kilograms.')
+)
+
+
+// Stage 26: build a word by arranging shuffled letter tiles.
+const word=(ro:string,en:string,lettersRo:string[],lettersEn:string[],answerRo:string,answerEn:string,explRo:string,explEn:string):CurriculumQuestion=>({
+  promptRo:ro,promptEn:en,optionsRo:lettersRo,optionsEn:lettersEn,answer:0,
+  explanationRo:explRo,explanationEn:explEn,kind:'word',
+  wordLettersRo:lettersRo,wordLettersEn:lettersEn,wordAnswerRo:answerRo,wordAnswerEn:answerEn
+})
+curriculumTracks[0].levels[0].questions.push(
+  word('Așază literele pentru a forma sunetul pe care îl face pisica.','Arrange the letters to spell the sound a cat makes.',
+    ['U','M','A','I'],['W','E','M','O'],'MIAU','MEOW',
+    'Pisica face „miau” în română și „meow” în engleză.','A cat says “meow”.')
+)
+curriculumTracks[1].levels[0].questions.push(
+  word('Așază literele pentru a forma un loc în care locuim.','Arrange the letters to spell a place where we live.',
+    ['A','C','S','Ă'],['E','H','O','M','U'],'CASĂ','HOUSE',
+    'CASĂ este locul în care locuim.','A HOUSE is a place where we live.')
+)
+curriculumTracks[2].levels[0].questions.push(
+  word('Așază literele pentru a forma numele Pământului și al planetelor asemănătoare.','Arrange the letters to name Earth and other similar celestial bodies.',
+    ['A','T','P','E','N','L','A'],['T','L','A','P','E','N'],'PLANETA','PLANET',
+    'Planetele se rotesc în jurul unei stele sau al unui rest stelar.','Planets orbit a star or stellar remnant.')
+)
+curriculumTracks[3].levels[0].questions.push(
+  word('Așază literele pentru a forma forța care atrage corpurile spre Pământ.','Arrange the letters to name the force that attracts objects toward Earth.',
+    ['T','A','G','R','I','V','A','T','E'],['Y','G','R','A','V','I','T','Y'],'GRAVITATE','GRAVITY',
+    'Gravitația este atracția dintre corpurile care au masă.','Gravity is the attraction between objects that have mass.')
 )
