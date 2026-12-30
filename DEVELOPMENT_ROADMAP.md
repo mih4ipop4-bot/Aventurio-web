@@ -92,7 +92,8 @@
 - [x] Stage 58 — complete responsive acceptance for expanded games and creative studio on phone, tablet and desktop.
 - [x] Stage 59 — audit privacy, security boundaries and imported local data integrity.
 - [x] Stage 60 — validate and bound locally saved creative projects, including malformed browser storage.
-- [ ] Stage 61 — verify creative-project persistence after offline PWA reload on a mobile viewport.
+- [x] Stage 61 — verify creative-project persistence after offline PWA reload on a mobile viewport.
+- [ ] Stage 62 — run a cross-module accessibility and responsive acceptance sweep before release.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -614,4 +615,12 @@
 - Adds a Playwright mobile-viewport scenario that creates and saves a named drawing, waits for the PWA service worker to control the page, then reloads while offline.
 - Verifies the saved project remains visible and can be reopened after the offline reload.
 - Uses the existing service-worker cache and local browser storage without adding network services or dependencies.
+- Initial test attempts exposed missing service-worker control sequencing and a pointer interaction that did not create a stroke; both were corrected and the final two PR CI runs passed.
+- PR #31 was squash-merged as 11c2a81edf841a10b9bf52e0f76225cb2ce3978d. Main CI run #52835767151 passed the full pipeline. Development branch synchronized to the verified main commit; public deployment remains deferred.
+
+
+## Stage 62 work log — final cross-module accessibility sweep
+- Adds Playwright coverage for all eight main routes at mobile and desktop widths.
+- Checks for horizontal overflow and ensures every visible button, link, input, select and textarea exposes an accessible name or associated label.
+- Uses the existing Chromium CI pipeline and introduces no runtime dependencies.
 - CI and merge verification pending; public deployment remains deferred.
