@@ -76,7 +76,8 @@
 - [x] Stage 42 — add validated offline family backup and restore for profiles, progress and settings, excluding parent PIN credentials.
 - [x] Stage 43 — add browser-level backup export/restore round-trip coverage, including PIN exclusion and preservation.
 - [x] Stage 44 — verify offline activity completion, persistence after reload and progress isolation between multiple child profiles.
-- [ ] Stage 45 — require explicit parent confirmation before deleting a child profile and its associated progress.
+- [x] Stage 45 — require explicit parent confirmation before deleting a child profile and its associated progress.
+- [ ] Stage 46 — complete keyboard focus management for the profile-deletion confirmation dialog.
 ## Stage 22 work log
 - Added four age-specific curriculum tracks (ages 3–4, 5–6, 7–10 and 11–12), each with four themed levels and three core scored questions per level.
 - Added a reusable curriculum path to the learning hub with challenge feedback, explanations, score threshold, stars and sequential level unlocking.
@@ -467,7 +468,7 @@
 - Adds an end-to-end scenario that creates two child profiles, completes an age-matched adventure mission while offline and reloads the PWA.
 - Verifies that the completion remains attached to the correct child, the other child has no completion, and the parent report restores the correct activity and score-based stars.
 - Uses the existing Chromium workflow without adding runtime dependencies.
-- CI verification pending; final public deployment remains deferred.
+- PR #12 was squash-merged as 6463f6cf6770e9fb698c619fc6ba3fc76cb864f6; PR #13 was squash-merged as d8364224262d0288f8e5c8dab8bce7a74caae67e; PR #14 was squash-merged as 05e35d47ae90223eb86258dbbdb1db80031bad5e. The offline progress tests were rerun successfully in #52808081409. Final public deployment remains deferred.
 
 
 ## Stage 45 work log — safe child-profile deletion
@@ -477,4 +478,12 @@
 - Adds repository coverage proving deletion removes only the chosen profile and its progress.
 - Adds Playwright coverage proving cancellation preserves the profile and explicit confirmation removes it.
 - The first CI run confirmed the new deletion flow works and exposed an existing backup-restore test that needed to confirm deletion explicitly; the offline progress test was also made deterministic by checking each child's report only after selecting that profile.
-- CI re-verification pending; final public deployment remains deferred.
+- PR #15 passed both CI checks (#52809614183 and #52809625367) and was squash-merged into main as 559ed024f72f49db0949b479f447422aac7226a0. Final public deployment remains deferred.
+
+
+## Stage 46 work log — keyboard focus management
+- Adds a focus trap to the profile-deletion alert dialog so Tab and Shift+Tab cannot move focus behind the modal.
+- Keeps Escape as a safe cancellation action while deletion is not in progress.
+- Restores focus to the exact delete control that opened the dialog after cancellation.
+- Adds Playwright keyboard-only coverage for initial focus, both Tab directions, Escape cancellation and focus restoration.
+- CI verification pending; final public deployment remains deferred.
