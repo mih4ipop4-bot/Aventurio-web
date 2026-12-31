@@ -6,6 +6,8 @@ import {settingsRepository} from './settingsRepository'
 import {createFamilyBackup,parseFamilyBackup,restoreFamilyBackup} from './familyBackup'
 const stamp='2026-12-30T12:00:00.000Z'
 const child={id:'child-new',name:'David',age:4,avatar:'🦊',createdAt:stamp,updatedAt:stamp}
+const backupSettings={language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}
+const validBackup={format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[child],progress:[{id:'child-new:reading',profileId:'child-new',activityId:'reading',completed:true,score:80,updatedAt:stamp}],settings:backupSettings}
 beforeEach(async()=>{await db.profiles.clear();await db.progress.clear();await db.settings.clear()})
 afterEach(async()=>{vi.restoreAllMocks();await db.profiles.clear();await db.progress.clear();await db.settings.clear()})
 describe('offline family backup',()=>{
@@ -22,7 +24,19 @@ describe('offline family backup',()=>{
   expect(backup.settings).not.toHaveProperty('parentPinSalt')
  })
  it('rejects progress entries that reference a missing profile',()=>{
-  expect(()=>parseFamilyBackup({format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[],progress:[{id:'missing:activity',profileId:'missing',activityId:'activity',completed:true,score:100,updatedAt:stamp}],settings:{language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}})).toThrow()
+  expect(()=>parseFamilyBackup({...validBackup,profiles:[],progress:[{id:'missing:activity',profileId:'missing',activityId:'activity',completed:true,score:100,updatedAt:stamp}]})).toThrow()
+ })
+ it('rejects duplicate profile identifiers',()=>{
+  expect(()=>parseFamilyBackup({...validBackup,profiles:[child,{...child,name:'Duplicate'}]})).toThrow()
+ })
+ it('rejects duplicate progress identifiers even when their payloads differ',()=>{
+  const duplicate={...validBackup.progress[0],score:95}
+  expect(()=>parseFamilyBackup({...validBackup,progress:[validBackup.progress[0],duplicate]})).toThrow()
+ })
+ it('rejects unsupported backup format, version and invalid export timestamp',()=>{
+  expect(()=>parseFamilyBackup({...validBackup,format:'other-backup'})).toThrow()
+  expect(()=>parseFamilyBackup({...validBackup,version:2})).toThrow()
+  expect(()=>parseFamilyBackup({...validBackup,exportedAt:'not-a-date'})).toThrow()
  })
  it('replaces local records atomically and preserves the current device PIN',async()=>{
   await profileRepository.save({...child,id:'old-child',name:'Old'})
@@ -55,7 +69,7 @@ describe('offline family backup',()=>{
   expect(settings.parentPinSalt).toBe('local-salt')
  })
  it('rejects oversized identifiers and inconsistent progress keys',()=>{
-  const valid={format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[child],progress:[{id:'wrong-key',profileId:'child-new',activityId:'reading',completed:true,score:80,updatedAt:stamp}],settings:{language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}}
+  const valid={...validBackup,progress:[{id:'wrong-key',profileId:'child-new',activityId:'reading',completed:true,score:80,updatedAt:stamp}]}
   expect(()=>parseFamilyBackup(valid)).toThrow()
   expect(()=>parseFamilyBackup({...valid,progress:[],profiles:[{...child,id:'x'.repeat(129)}]})).toThrow()
   expect(()=>parseFamilyBackup({...valid,progress:[],profiles:[{...child,avatar:'🌟'.repeat(20)}]})).toThrow()
