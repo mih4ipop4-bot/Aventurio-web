@@ -665,3 +665,12 @@
 - Cancelling the confirmation leaves existing local data untouched; the actual restore remains inside the existing atomic IndexedDB transaction.
 - Adds Romanian and English confirmation copy and a component regression test covering confirm, cancel and data preservation.
 - Public deployment remains deferred.
+
+
+## Stage 68 work log — resilient UI preference storage
+- The final storage audit found the Zustand UI-preference store accessed `localStorage` directly, unlike the already-hardened screen-time tracker.
+- Adds an exception-safe storage adapter with a per-tab in-memory fallback for blocked or unavailable browser storage.
+- Keeps the latest in-memory value authoritative during the current tab session, including after failed writes or removals, so stale persistent values do not reappear.
+- Adds unit coverage for normal persistence, blocked reads/writes and failed removal.
+- This fallback is session-only when persistent browser storage is unavailable; preferences cannot be guaranteed across reloads in that condition.
+- Public deployment remains deferred.
