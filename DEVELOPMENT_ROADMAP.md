@@ -634,3 +634,11 @@
 - The release workflow repeated dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright before deployment; all steps passed.
 - PR #33 was squash-merged into main with release commit 64f735b2fb68ef45d9bc2b235101bf1f7a739a59. Main CI run #52837474321 passed. Release workflow #52837474453 passed its build and deployed GitHub Pages successfully; the environment URL was https://mih4ipop4-bot.github.io/Aventurio-web/.
 - Development branch synchronized to the final main commit. Automated Chromium offline-reload acceptance passed; physical Android/desktop installation was not independently exercised in the cloud environment.
+
+
+## Stage 64 work log — final release workflow hardening
+- Final audit identified that the manual GitHub Pages workflow_dispatch path did not explicitly restrict the selected ref to main.
+- Added an explicit `github.ref == 'refs/heads/main'` guard to both build and deploy jobs, so manually dispatching from aventurio-development cannot publish a development build.
+- Updated DEPLOYMENT.md to describe the current published version and the main-only manual release rule.
+- Updated SECURITY.md to distinguish completed automated checks from physical Android/desktop acceptance still pending.
+- PR #35 and its CI verification are pending.

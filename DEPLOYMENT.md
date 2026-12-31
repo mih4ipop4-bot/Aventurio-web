@@ -3,14 +3,14 @@
 ## Adresa GitHub Pages
 https://mih4ipop4-bot.github.io/Aventurio-web/
 
-Versiunea publică anterioară a fost publicată la această adresă. Lansarea AVENTURIO 2.0 actualizează același site; nu creează o adresă separată.
+AVENTURIO 2.0 este versiunea publicată în prezent la această adresă. Lansările viitoare vor actualiza același site; nu se creează o adresă separată.
 
 ## Configurația necesară
 În repository, **Settings → Pages → Build and deployment**, sursa trebuie să fie **GitHub Actions**. Workflow-ul folosește ramura stabilă `main`, baza `/Aventurio-web/`, manifestul PWA și iconurile cu aceeași cale.
 
 ## Regula lansării finale
-- Workflow-ul de publicare rămâne manual pentru declanșările obișnuite.
-- Publicarea automată este permisă numai pentru commitul de lansare cu mesajul exact `AVENTURIO RELEASE 2.0`.
+- Workflow-ul poate fi declanșat manual numai de pe ramura `main`; joburile de build și deploy verifică explicit `github.ref == 'refs/heads/main'`.
+- Publicarea automată la push este permisă numai pentru commitul de lansare cu mesajul `AVENTURIO RELEASE 2.0`.
 - Înainte de deploy, workflow-ul de release execută auditul dependențelor, TypeScript, testele unitare, build-ul de producție, verificarea PWA și testele Playwright.
 - Deploy-ul rulează numai dacă toate verificările din jobul de build au trecut și commitul este pe `main`.
 - Nu se publică modificări din `aventurio-development` și nu se publică versiuni intermediare.
