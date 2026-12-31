@@ -17,8 +17,10 @@ Pentru o problemă de securitate, nu publicați date personale ale copiilor sau 
 - Lectura vocală folosește API-ul de sinteză vocală al dispozitivului; unele voci pot necesita conexiune, în funcție de sistem.
 - Aplicația nu trebuie să colecteze sau să afișeze informații sensibile despre copii.
 
-## Verificări înainte de lansare
-- [ ] Revizuire dependențe și vulnerabilități npm.
-- [ ] Testare PWA pe Android și desktop.
-- [ ] Verificarea politicii de confidențialitate și a textelor pentru părinți.
-- [ ] Testare restaurare după închidere și redeschidere browser.
+## Starea verificărilor pentru AVENTURIO 2.0
+- [x] Audit automat npm pentru toate dependențele și dependențele de producție; ultima rulare CI a trecut.
+- [x] Revizuirea documentației privind PIN-ul local, backupul necriptat și stocarea locală.
+- [x] Teste automate Chromium pentru reîncărcare offline, progres și recuperarea proiectelor creative.
+- [x] Publicarea este restricționată la ramura `main`, inclusiv pentru declanșarea manuală.
+- [ ] Testare PWA pe Android și desktop fizic; nu poate fi certificată de CI în cloud.
+- [ ] Testare manuală a restaurării după închiderea și redeschiderea browserului pe dispozitive reale.

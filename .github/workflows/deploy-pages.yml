@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'AVENTURIO RELEASE 2.0')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'AVENTURIO RELEASE 2.0'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
