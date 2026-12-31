@@ -1,4 +1,4 @@
-import {afterEach,beforeEach,describe,expect,it} from 'vitest'
+import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest'
 import {db} from './db'
 import {profileRepository} from './profileRepository'
 import {progressRepository} from './progressRepository'
@@ -7,7 +7,7 @@ import {createFamilyBackup,parseFamilyBackup,restoreFamilyBackup} from './family
 const stamp='2026-12-30T12:00:00.000Z'
 const child={id:'child-new',name:'David',age:4,avatar:'🦊',createdAt:stamp,updatedAt:stamp}
 beforeEach(async()=>{await db.profiles.clear();await db.progress.clear();await db.settings.clear()})
-afterEach(async()=>{await db.profiles.clear();await db.progress.clear();await db.settings.clear()})
+afterEach(async()=>{vi.restoreAllMocks();await db.profiles.clear();await db.progress.clear();await db.settings.clear()})
 describe('offline family backup',()=>{
  it('exports profiles, progress and settings without exporting the parent PIN',async()=>{
   await profileRepository.save(child)
@@ -38,6 +38,22 @@ describe('offline family backup',()=>{
   expect(settings.parentPinHash).toBe('local-hash')
   expect(settings.parentPinSalt).toBe('local-salt')
  })
+ it('rolls back every existing record if writing restored progress fails',async()=>{
+  await profileRepository.save({...child,id:'existing-child',name:'Existing'})
+  await progressRepository.recordCompletion('existing-child','existing-activity',70)
+  await settingsRepository.save({language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60,parentPinHash:'local-hash',parentPinSalt:'local-salt'})
+  const backup={format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[child],progress:[{id:'child-new:adventure-mission-forest-colours',profileId:'child-new',activityId:'adventure-mission-forest-colours',completed:true,score:85,updatedAt:stamp}],settings:{language:'en',soundEnabled:false,voiceEnabled:false,reducedMotion:true,dailyLimitMinutes:30}}
+  const failedWrite=vi.spyOn(db.progress,'bulkAdd').mockRejectedValue(new Error('simulated progress write failure'))
+  await expect(restoreFamilyBackup(backup)).rejects.toThrow('simulated progress write failure')
+  failedWrite.mockRestore()
+  expect((await profileRepository.list()).map(profile=>profile.id)).toEqual(['existing-child'])
+  expect((await progressRepository.listForProfile('existing-child'))).toHaveLength(1)
+  expect(await progressRepository.listForProfile('child-new')).toHaveLength(0)
+  const settings=await settingsRepository.get()
+  expect(settings.language).toBe('ro')
+  expect(settings.parentPinHash).toBe('local-hash')
+  expect(settings.parentPinSalt).toBe('local-salt')
+ })
  it('rejects oversized identifiers and inconsistent progress keys',()=>{
   const valid={format:'aventurio-family-backup',version:1,exportedAt:stamp,profiles:[child],progress:[{id:'wrong-key',profileId:'child-new',activityId:'reading',completed:true,score:80,updatedAt:stamp}],settings:{language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}}
   expect(()=>parseFamilyBackup(valid)).toThrow()
@@ -45,5 +61,4 @@ describe('offline family backup',()=>{
   expect(()=>parseFamilyBackup({...valid,progress:[],profiles:[{...child,avatar:'🌟'.repeat(20)}]})).toThrow()
   expect(()=>parseFamilyBackup({...valid,progress:[{id:'child-new:'+('a'.repeat(161)),profileId:'child-new',activityId:'a'.repeat(161),completed:true,score:80,updatedAt:stamp}]})).toThrow()
  })
-
 })
