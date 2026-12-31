@@ -67,7 +67,8 @@ describe('parent data access before PIN unlock',()=>{
   fireEvent.click(screen.getByRole('button',{name:/deblochează zona părinților/i}))
   await waitFor(()=>expect(profileList).toHaveBeenCalled())
   await waitFor(()=>expect(progressList).toHaveBeenCalledWith('child-filter'))
-  expect(await screen.findByText('David')).toBeInTheDocument()
+  expect(screen.getByRole('heading',{name:'Zona părinților'})).toBeInTheDocument()
+  expect(document.querySelector('.profile-list')).toHaveTextContent('David')
  })
 })
 
