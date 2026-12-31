@@ -55,6 +55,22 @@ describe('child profile progress isolation',()=>{
  })
 })
 
+describe('parent data access before PIN unlock',()=>{
+ it('does not load child profiles or progress until the correct PIN is entered',async()=>{
+  const profileList=vi.spyOn(profileRepository,'list')
+  const progressList=vi.spyOn(progressRepository,'listForProfile')
+  render(<ParentDashboard/>)
+  expect(await screen.findByLabelText('PIN')).toBeInTheDocument()
+  await waitFor(()=>expect(profileList).not.toHaveBeenCalled())
+  expect(progressList).not.toHaveBeenCalled()
+  fireEvent.change(screen.getByLabelText('PIN'),{target:{value:'1234'}})
+  fireEvent.click(screen.getByRole('button',{name:/deblochează zona părinților/i}))
+  await waitFor(()=>expect(profileList).toHaveBeenCalled())
+  await waitFor(()=>expect(progressList).toHaveBeenCalledWith('child-filter'))
+  expect(await screen.findByText('David')).toBeInTheDocument()
+ })
+})
+
 describe('parent PIN credential integrity',()=>{
  it('does not offer PIN setup when only one stored credential is present',async()=>{
   await settingsRepository.save({language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60,parentPinHash:'hash'})
