@@ -674,3 +674,11 @@
 - Adds unit coverage for normal persistence, blocked reads/writes and failed removal.
 - This fallback is session-only when persistent browser storage is unavailable; preferences cannot be guaranteed across reloads in that condition.
 - Public deployment remains deferred.
+
+
+## Stage 69 work log — child profile progress isolation
+- Prevents an older asynchronous progress request from overwriting the currently selected child's report after a quick profile switch.
+- Clears the visible progress list if the active profile request fails, rather than leaving potentially unrelated previous data on screen.
+- Adds a regression test that deliberately resolves the previous child's slower request after switching profiles and verifies that the old child's activity does not appear.
+- PR #41 passed all CI checks (dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E) and was squash-merged into main as a562af6e551e629faf226ed05af0fea036256c55.
+- Development branch synchronized to the verified main commit. Public deployment remains deferred.
