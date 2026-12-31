@@ -657,3 +657,11 @@
 - Keeps the configured limit enforced for the current open tab and documents that persistence/cross-tab sync cannot be guaranteed while storage is blocked.
 - Adds a regression test with SecurityError failures for getItem, setItem and removeItem.
 - PR #37 was squash-merged as 456bfb5fdc5079c4c3dc1ea34107e0e066344683. Main CI run #52915543908 passed dependency audits, type check, unit tests, production build, PWA verification and Playwright end-to-end tests. Development branch synchronized to main; public deployment was skipped as intended.
+
+
+## Stage 67 work log — explicit confirmation before destructive backup restore
+- The parent dashboard now requires a separate confirmation step before a valid backup can replace existing local profiles and progress.
+- The confirmation states the number of profiles and activities being imported, explains that existing records will be replaced, and clarifies that the current device PIN is preserved.
+- Cancelling the confirmation leaves existing local data untouched; the actual restore remains inside the existing atomic IndexedDB transaction.
+- Adds Romanian and English confirmation copy and a component regression test covering confirm, cancel and data preservation.
+- Public deployment remains deferred.

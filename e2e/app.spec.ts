@@ -180,6 +180,10 @@ test('exports and restores a validated family backup without exporting the paren
   await page.locator('input[type="file"]').setInputFiles(backupPath)
   await expect(page.getByRole('status')).toContainText('Copie validă: 1 profiluri')
   await page.getByRole('button', { name: 'Înlocuiește datele locale și restaurează' }).click()
+  const restoreDialog = page.getByRole('alertdialog')
+  await expect(restoreDialog).toBeVisible()
+  await expect(restoreDialog).toContainText('PIN-ul local al acestui dispozitiv va fi păstrat')
+  await restoreDialog.getByRole('button', { name: 'Confirmă restaurarea' }).click()
   await expect(page.locator('.profile-item.active .profile-select')).toContainText('David')
 
   await page.getByRole('button', { name: 'Blochează zona părinților' }).click()

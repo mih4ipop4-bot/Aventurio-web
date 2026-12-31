@@ -42,3 +42,26 @@ describe('parent PIN input',()=>{
   await waitFor(()=>expect(verifyParentPin).toHaveBeenCalledWith('1234','salt','hash'))
  })
 })
+
+
+describe('family backup restore confirmation',()=> {
+ it('requires explicit confirmation before replacing existing family data',async()=>{
+  render(<ParentDashboard/>)
+  fireEvent.change(await screen.findByLabelText('PIN'),{target:{value:'1234'}})
+  fireEvent.click(screen.getByRole('button',{name:/deblochează zona părinților/i}))
+  const exportedAt=new Date().toISOString()
+  const backup={format:'aventurio-family-backup',version:1,exportedAt,profiles:[{id:'child-restored',name:'Liana',age:7,avatar:'🦄',createdAt:exportedAt,updatedAt:exportedAt}],progress:[],settings:{language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}}
+  const file=new File([JSON.stringify(backup)],'family-backup.json',{type:'application/json'})
+  fireEvent.change(await screen.findByLabelText('Alege un fișier de backup'),{target:{files:[file]}})
+  expect(await screen.findAllByText(/Copie validă/)).toHaveLength(2)
+  fireEvent.click(screen.getByRole('button',{name:'Înlocuiește datele locale și restaurează'}))
+  expect(await screen.findByRole('alertdialog')).toBeInTheDocument()
+  expect((await profileRepository.list()).map(profile=>profile.id)).toEqual(['child-filter'])
+  fireEvent.click(screen.getByRole('button',{name:'Anulează'}))
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+  expect((await profileRepository.list()).map(profile=>profile.id)).toEqual(['child-filter'])
+  fireEvent.click(screen.getByRole('button',{name:'Înlocuiește datele locale și restaurează'}))
+  fireEvent.click(screen.getByRole('button',{name:'Confirmă restaurarea'}))
+  await waitFor(async()=>expect((await profileRepository.list()).map(profile=>profile.id)).toEqual(['child-restored']))
+ })
+})
