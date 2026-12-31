@@ -1,6 +1,7 @@
 import {beforeEach,describe,expect,it,vi} from 'vitest'
 import {fireEvent,render,screen,waitFor} from '@testing-library/react'
 import {ParentDashboard} from './ParentDashboard'
+import {verifyParentPin} from '../domain/parentPin'
 import {db} from '../data/db'
 import {profileRepository} from '../data/profileRepository'
 import {progressRepository} from '../data/progressRepository'
@@ -27,5 +28,17 @@ describe('parent progress area filter',()=>{
   fireEvent.change(screen.getByLabelText('Filtrează după domeniu'),{target:{value:'Povești'}})
   expect(screen.getByText('Poveste cu alegeri')).toBeInTheDocument()
   await waitFor(()=>expect(screen.queryByText('Provocare de logică')).not.toBeInTheDocument())
+ })
+})
+
+
+describe('parent PIN input',()=>{
+ it('removes non-digit characters before verifying the PIN',async()=>{
+  render(<ParentDashboard/>)
+  const pinInput=await screen.findByLabelText('PIN')
+  fireEvent.change(pinInput,{target:{value:'12a34'}})
+  expect(pinInput).toHaveValue('1234')
+  fireEvent.click(screen.getByRole('button',{name:/deblochează zona părinților/i}))
+  await waitFor(()=>expect(verifyParentPin).toHaveBeenCalledWith('1234','salt','hash'))
  })
 })
