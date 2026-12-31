@@ -126,6 +126,34 @@ test('keeps interactive adventure missions usable on phone and tablet', async ({
   }
 })
 
+test('locks parent dashboard after reload and hides child details until PIN verification', async ({ page }) => {
+  await page.goto('parinti')
+  await page.getByLabel('PIN', { exact: true }).fill('4826')
+  await page.getByLabel('Confirmă PIN-ul').fill('4826')
+  await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+
+  await page.getByLabel('Prenumele copilului').fill('David')
+  await page.getByLabel('Vârsta').selectOption('8')
+  await page.getByRole('button', { name: /Creează profil/ }).click()
+  await expect(page.locator('.profile-list')).toContainText('David')
+
+  await page.reload()
+  await expect(page.getByLabel('PIN', { exact: true })).toBeVisible()
+  await expect(page.getByText('David', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toHaveCount(0)
+
+  await page.getByLabel('PIN', { exact: true }).fill('1111')
+  await page.getByRole('button', { name: 'Deblochează zona părinților' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByText('David', { exact: true })).toHaveCount(0)
+
+  await page.getByLabel('PIN', { exact: true }).fill('4826')
+  await page.getByRole('button', { name: 'Deblochează zona părinților' }).click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+  await expect(page.locator('.profile-list')).toContainText('David')
+})
+
 test('keeps the parent dashboard and profile form usable on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('parinti')
