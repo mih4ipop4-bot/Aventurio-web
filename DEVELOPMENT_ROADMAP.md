@@ -722,3 +722,8 @@
 - PR #49 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as fa8d41dadc4d0486e659d9ea5ad9567bda8a3a6d.
 - Development branch synchronized to the verified main commit. No public deployment was triggered.
 - Security limitation: PBKDF2 protects the stored PIN verifier against straightforward offline guessing better than plaintext storage, but profile/progress records in IndexedDB are not encrypted at rest. Direct browser/device storage access is outside the protection provided by this UI PIN gate.
+
+- PR #50 records the Stage 74 credential-integrity audit and its storage limitation; it passed CI and was squash-merged as ec68c6de9f61d63a66c5fa49b1405412211fd1f9.
+- Added an end-to-end reload regression: after creating a parent PIN and child profile, a full page reload returns to the PIN gate, keeps the child's name hidden, rejects an incorrect PIN, and allows access only after the correct PIN is entered.
+- PR #51 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as db5bc221e29440186979b4061ea3ab487b0cad8e.
+- Development branch synchronized to the verified main commit. No public deployment was triggered.
