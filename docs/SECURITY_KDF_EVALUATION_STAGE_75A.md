@@ -72,9 +72,22 @@ A 4–8 digit PIN has limited entropy. Argon2id increases the cost of each offli
 - [x] Review current browser-compatible Argon2id implementations and maintenance signals.
 - [x] Compare bundle, dependency, runtime, and audit caveats.
 - [x] Record OWASP baseline and target-device benchmark protocol.
-- [ ] Build an isolated, non-production benchmark harness.
+- [x] Build an isolated, non-production benchmark harness.
 - [ ] Run and record benchmark on a physical low-end Android device.
 - [ ] Run desktop browser compatibility/performance benchmark.
 - [ ] Approve final KDF implementation and parameters only after results.
 
 **Current conclusion:** `hash-wasm` is the primary candidate to benchmark. No KDF package has been added to AVENTURIO and no production key derivation behavior has changed.
+
+## Running the local device benchmark
+
+On the development PC, after checking out this branch:
+
+```bash
+npm install
+npm run benchmark:kdf
+```
+
+Open the Vite URL shown in the terminal. To run it on a phone on the same Wi-Fi network, open the PC's LAN address and the displayed Vite port (the Vite server binds to `0.0.0.0`). Keep the phone tab in the foreground. Copy the report shown on the page into the Stage 75A work log. Do not enter any real secret. The page and its assets are a separate developer-only Vite root and are not part of the production PWA build.
+
+The automated Playwright test exercises the same harness on desktop Chromium. It is a regression/smoke test, not a substitute for the physical Android measurement.
