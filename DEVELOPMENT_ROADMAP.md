@@ -688,4 +688,5 @@
 - Adds a regression test that injects a failure while restored progress is being written, after the restore transaction has already cleared the existing records and added the replacement profile.
 - Verifies the IndexedDB transaction rolls back completely: the previous profile and progress remain, replacement data is absent, settings are unchanged and the current device PIN hash/salt are preserved.
 - No production code change was required; this stage validates the existing transaction boundary.
-- PR and CI verification are pending. Public deployment remains deferred.
+- PR #43 passed the complete CI pipeline (dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E) and was squash-merged into main as ed989de7fd1baac89c7169d8847c701431690d46.
+- Development branch synchronized to the verified main commit. Public deployment remains deferred.
