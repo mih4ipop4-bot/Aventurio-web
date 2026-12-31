@@ -701,7 +701,7 @@
 
 
 ## Stage 72 work log — offline family data verification
-- Strengthens the Playwright offline regression: after completing an adventure and reloading the cached app shell while offline, the test opens the parent dashboard through in-app navigation without restoring connectivity.
+- Strengthens the Playwright offline regression: after completing an adventure and reloading while offline, the test opens the parent dashboard directly through the app's in-app navigation without restoring connectivity.
 - Verifies both child profiles and their isolated progress remain readable from local IndexedDB while offline.
 - This stage adds automated coverage only; physical-device airplane-mode testing remains a separate release acceptance task.
 - CI pending. Public deployment remains deferred.
