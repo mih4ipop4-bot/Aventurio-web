@@ -1,4 +1,4 @@
-import {afterEach,beforeEach,describe,expect,it} from 'vitest'
+import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest'
 import {fireEvent,render,screen,waitFor} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import {ScreenTimeGuard} from './ScreenTimeGuard'
@@ -7,7 +7,7 @@ import {db} from '../data/db'
 import '../i18n'
 function todayKey(){const now=new Date();return `aventurio-screen-time-${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}
 beforeEach(async()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});localStorage.clear();await db.settings.clear();await settingsRepository.save({language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:1})})
-afterEach(async()=>{await db.settings.clear()})
+afterEach(async()=>{vi.restoreAllMocks();await db.settings.clear()})
 describe('daily screen-time guard',()=>{
  it('blocks child activities when the configured daily limit is reached',async()=>{
   render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={20}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
@@ -87,5 +87,17 @@ describe('daily screen-time guard',()=>{
   fireEvent.keyDown(parentLink,{key:'Escape'})
   expect(dialog).toBeInTheDocument()
   expect(parentLink).toHaveFocus()
+ })
+})
+
+
+describe('screen-time storage fallback',()=>{
+ it('keeps enforcing the limit in memory when browser storage is unavailable',async()=>{
+  vi.spyOn(Storage.prototype,'getItem').mockImplementation(()=>{throw new DOMException('Storage blocked','SecurityError')})
+  vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw new DOMException('Storage blocked','SecurityError')})
+  vi.spyOn(Storage.prototype,'removeItem').mockImplementation(()=>{throw new DOMException('Storage blocked','SecurityError')})
+  render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={20}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
+  await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument(),{timeout:1500})
+  expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
  })
 })
