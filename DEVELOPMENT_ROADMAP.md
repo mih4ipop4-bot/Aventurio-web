@@ -641,4 +641,11 @@
 - Added an explicit `github.ref == 'refs/heads/main'` guard to both build and deploy jobs, so manually dispatching from aventurio-development cannot publish a development build.
 - Updated DEPLOYMENT.md to describe the current published version and the main-only manual release rule.
 - Updated SECURITY.md to distinguish completed automated checks from physical Android/desktop acceptance still pending.
-- PR #35 and its CI verification are pending.
+- PR #35 was squash-merged as ade3f396a37c100b9266ff9ec7c006c6e5989f4a. PR CI #52914200629 passed and main CI #52914431755 passed all checks. The Pages workflow was correctly skipped for this non-release commit. Development branch synchronized to main.
+
+
+## Stage 65 work log — parent PIN input sanitization
+- Final code review found the PIN input's non-digit filtering regular expression was over-escaped, so non-digit characters were not stripped from pasted input before form validation.
+- Corrects the regular expression for both PIN entry and confirmation fields.
+- Adds a component test verifying pasted mixed input is normalized to digits before PIN verification.
+- PR #36 and CI verification pending.

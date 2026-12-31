@@ -1,6 +1,6 @@
-# AVENTURIO — Checklist de acceptanță înainte de lansare
+# AVENTURIO — Checklist de acceptanță manuală după publicare
 
-Acest checklist se execută după activarea GitHub Pages și publicarea unei versiuni candidate aprobate.
+AVENTURIO 2.0 este deja publicat. Acest checklist documentează verificările manuale care mai trebuie executate pe dispozitive fizice; testele automate CI nu le înlocuiesc.
 
 ## Android
 - [ ] Deschide URL-ul public în Chrome și instalează AVENTURIO pe ecranul principal.
