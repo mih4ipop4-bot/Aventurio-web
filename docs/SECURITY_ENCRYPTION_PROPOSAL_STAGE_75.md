@@ -115,7 +115,7 @@ The following must be approved explicitly:
 4. **Migration:** opt-in migration after a verified pre-migration backup; existing users are not silently migrated.
 5. **Compatibility:** browsers without required cryptographic support cannot access encrypted data until opened in a supported browser; do not downgrade to plaintext.
 
-## 11. Proposed implementation sequence after approval
+## 11. Approved implementation sequence
 
 - Stage 75A: finalize threat model, recovery UX, and KDF decision; benchmark candidate KDF.
 - Stage 75B: implement crypto primitives and envelope with isolated unit tests; no production data migration.
