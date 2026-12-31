@@ -727,3 +727,9 @@
 - Added an end-to-end reload regression: after creating a parent PIN and child profile, a full page reload returns to the PIN gate, keeps the child's name hidden, rejects an incorrect PIN, and allows access only after the correct PIN is entered.
 - PR #51 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as db5bc221e29440186979b4061ea3ab487b0cad8e.
 - Development branch synchronized to the verified main commit. No public deployment was triggered.
+
+- A further review found the parent dashboard was reading child profile and progress records into component memory before PIN verification, even though the locked UI did not render them.
+- Profile and progress reads are now deferred until successful parent unlock; in-memory lists are cleared when the parent area is locked. Regression coverage confirms no child profile/progress repository reads occur before unlock and reads begin after a valid PIN.
+- PR #53 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as ddb218d483400b8c1ef6ff6c2ac5c22b24f68217.
+- Development branch synchronized to the verified main commit. No public deployment was triggered.
+- This is defense-in-depth only. IndexedDB records remain unencrypted at rest; direct access to browser/device storage is not stopped by the parent PIN.
