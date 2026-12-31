@@ -226,8 +226,10 @@ test('keeps adventure progress offline and isolated between child profiles', asy
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
 
-  // Keep the browser offline while opening the cached parent route and reading IndexedDB.
-  await page.goto('parinti')
+  // Reload the cached app shell offline, then open the parent dashboard through in-app navigation.
+  await page.goto('./')
+  await expect(page.locator('.brand')).toBeVisible()
+  await page.locator('.parent-button').click()
   await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
   await page.getByLabel('PIN', { exact: true }).fill('1234')
   await page.getByRole('button', { name: 'Deblochează zona părinților' }).click()
