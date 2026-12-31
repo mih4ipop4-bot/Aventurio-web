@@ -32,7 +32,6 @@ describe('parent progress area filter',()=>{
 })
 
 
-
 describe('child profile progress isolation',()=>{
  it('ignores a slower progress response after switching to another child',async()=>{
   const now=new Date().toISOString()
@@ -45,7 +44,7 @@ describe('child profile progress isolation',()=>{
   render(<ParentDashboard/>)
   fireEvent.change(await screen.findByLabelText('PIN'),{target:{value:'1234'}})
   fireEvent.click(screen.getByRole('button',{name:/deblochează zona părinților/i}))
-  fireEvent.click(await screen.findByRole('button',{name:/Liana/i}))
+  fireEvent.click(await screen.findByRole('button',{name:/Liana\s+7\s+ani/i}))
   expect(await screen.findByText('Progresul va apărea aici după primele activități.')).toBeInTheDocument()
   resolveFirst(staleItems)
   await waitFor(()=>expect(screen.getByText('Progresul va apărea aici după primele activități.')).toBeInTheDocument())
