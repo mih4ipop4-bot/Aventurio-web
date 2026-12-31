@@ -32,6 +32,29 @@ describe('parent progress area filter',()=>{
 })
 
 
+describe('child profile progress isolation',()=>{
+ it('ignores a slower progress response after switching to another child',async()=>{
+  const now=new Date().toISOString()
+  await profileRepository.save({id:'child-second',name:'Liana',age:7,avatar:'🦄',createdAt:now,updatedAt:now})
+  const staleItems=await progressRepository.listForProfile('child-filter')
+  const originalList=progressRepository.listForProfile.bind(progressRepository)
+  let resolveFirst!:(items:Awaited<ReturnType<typeof progressRepository.listForProfile>>)=>void
+  const firstLoad=new Promise<Awaited<ReturnType<typeof progressRepository.listForProfile>>>(resolve=>{resolveFirst=resolve})
+  vi.spyOn(progressRepository,'listForProfile').mockImplementation((profileId)=>profileId==='child-filter'?firstLoad:originalList(profileId))
+  render(<ParentDashboard/>)
+  fireEvent.change(await screen.findByLabelText('PIN'),{target:{value:'1234'}})
+  fireEvent.click(screen.getByRole('button',{name:/deblochează zona părinților/i}))
+  const lianaName=await screen.findByText('Liana')
+  const lianaButton=lianaName.closest('button')
+  expect(lianaButton).not.toBeNull()
+  fireEvent.click(lianaButton!)
+  expect(await screen.findByText('Progresul va apărea aici după primele activități.')).toBeInTheDocument()
+  resolveFirst(staleItems)
+  await waitFor(()=>expect(screen.getByText('Progresul va apărea aici după primele activități.')).toBeInTheDocument())
+  expect(screen.queryByText('Provocare de logică')).not.toBeInTheDocument()
+ })
+})
+
 describe('parent PIN input',()=>{
  it('removes non-digit characters before verifying the PIN',async()=>{
   render(<ParentDashboard/>)
