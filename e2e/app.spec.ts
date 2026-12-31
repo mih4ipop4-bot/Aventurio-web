@@ -63,6 +63,11 @@ test('keeps the application shell available after the PWA is installed and the b
   })
   await page.reload()
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  // Cache the lazy-loaded parent dashboard chunk before testing offline navigation.
+  await page.locator('.parent-button').click()
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+  await page.goto('aventuri')
+  await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
   await context.setOffline(true)
   await page.reload()
   await expect(page.locator('.brand')).toBeVisible()
