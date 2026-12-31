@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { db } from './db'
 import { progressRepository } from './progressRepository'
 import { profileRepository } from './profileRepository'
@@ -27,6 +27,22 @@ describe('local activity progress', () => {
     expect((await profileRepository.list()).map(profile => profile.id)).toEqual(['child-2'])
     expect(await progressRepository.listForProfile('child-1')).toHaveLength(0)
     expect(await progressRepository.listForProfile('child-2')).toHaveLength(1)
+  })
+
+  it('rolls back profile deletion if associated progress cleanup fails', async () => {
+    const timestamp = '2026-01-01T00:00:00.000Z'
+    await profileRepository.save({ id: 'child-1', name: 'David', age: 4, avatar: '🦊', createdAt: timestamp, updatedAt: timestamp })
+    await progressRepository.recordCompletion('child-1', 'adventure-observe', 100)
+
+    const cleanup = vi.spyOn(db.progress, 'where').mockImplementationOnce(() => {
+      throw new Error('simulated progress cleanup failure')
+    })
+
+    await expect(profileRepository.remove('child-1')).rejects.toThrow('simulated progress cleanup failure')
+    cleanup.mockRestore()
+
+    expect((await profileRepository.list()).map(profile => profile.id)).toEqual(['child-1'])
+    expect(await progressRepository.listForProfile('child-1')).toHaveLength(1)
   })
 
   it('stores completed activities per child profile', async () => {
