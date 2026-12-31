@@ -690,3 +690,18 @@
 - No production code change was required; this stage validates the existing transaction boundary.
 - PR #43 passed the complete CI pipeline (dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E) and was squash-merged into main as ed989de7fd1baac89c7169d8847c701431690d46.
 - Development branch synchronized to the verified main commit. Public deployment remains deferred.
+
+
+
+## Stage 71 work log — backup payload validation
+- Adds regression coverage for duplicate child-profile IDs and duplicate progress IDs with differing payloads.
+- Rejects unsupported backup formats and versions, and invalid export timestamps.
+- PR #45 passed the complete CI workflow and was squash-merged into main as 201af75d17f7d06bcb82063ac6ec775efc55b626.
+- Development branch synchronized to the verified main commit. No public deployment was triggered.
+
+
+## Stage 72 work log — offline family data verification
+- Strengthens the Playwright offline regression: after completing an adventure and reloading while offline, the test opens the parent dashboard directly through the app's in-app navigation without restoring connectivity.
+- Verifies both child profiles and their isolated progress remain readable from local IndexedDB while offline.
+- This stage adds automated coverage only; physical-device airplane-mode testing remains a separate release acceptance task.
+- CI pending. Public deployment remains deferred.
