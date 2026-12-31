@@ -705,3 +705,10 @@
 - Verifies both child profiles and their isolated progress remain readable from local IndexedDB while offline.
 - This stage adds automated coverage only; physical-device airplane-mode testing remains a separate release acceptance task.
 - CI pending. Public deployment remains deferred.
+
+
+## Stage 73 work log — child profile deletion isolation and rollback
+- Confirms profile progress remains scoped to the selected profile and that removing one profile does not affect another profile's records.
+- Adds failure-injection coverage for the atomic profile/progress deletion transaction: if progress cleanup fails after profile deletion begins, the transaction rolls back and preserves both the profile and its progress.
+- PR #47 passed dependency checks, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as 13a531af5d6f86e073b836484025236bc679e553.
+- Development branch synchronized to the verified main commit. No public deployment was triggered.
