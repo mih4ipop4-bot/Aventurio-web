@@ -53,7 +53,7 @@ describe('family backup restore confirmation',()=> {
   const backup={format:'aventurio-family-backup',version:1,exportedAt,profiles:[{id:'child-restored',name:'Liana',age:7,avatar:'🦄',createdAt:exportedAt,updatedAt:exportedAt}],progress:[],settings:{language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60}}
   const file=new File([JSON.stringify(backup)],'family-backup.json',{type:'application/json'})
   fireEvent.change(await screen.findByLabelText('Alege un fișier de backup'),{target:{files:[file]}})
-  expect(await screen.findByText(/Copie validă/)).toBeInTheDocument()
+  expect(await screen.findAllByText(/Copie validă/)).toHaveLength(2)
   fireEvent.click(screen.getByRole('button',{name:'Înlocuiește datele locale și restaurează'}))
   expect(await screen.findByRole('alertdialog')).toBeInTheDocument()
   expect((await profileRepository.list()).map(profile=>profile.id)).toEqual(['child-filter'])
