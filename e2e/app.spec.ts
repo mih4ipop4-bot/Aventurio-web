@@ -226,8 +226,9 @@ test('keeps adventure progress offline and isolated between child profiles', asy
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
 
-  await context.setOffline(false)
+  // Keep the browser offline while opening the cached parent route and reading IndexedDB.
   await page.goto('parinti')
+  await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
   await page.getByLabel('PIN', { exact: true }).fill('1234')
   await page.getByRole('button', { name: 'Deblochează zona părinților' }).click()
   await expect(page.locator('.profile-list')).toContainText('Liana')
@@ -239,6 +240,7 @@ test('keeps adventure progress offline and isolated between child profiles', asy
   await expect(page.locator('.progress-stats')).toContainText('1')
   await expect(page.locator('.progress-list')).toContainText('Misiune de explorare')
   await expect(page.locator('.progress-stats')).toContainText('3 ⭐')
+  await context.setOffline(false)
 })
 
 
