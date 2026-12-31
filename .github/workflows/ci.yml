@@ -32,7 +32,11 @@ jobs:
         run: npm run build
       - name: Verify PWA manifest and deployment paths
         run: npm run verify:pwa
+      - name: Build isolated Argon2id benchmark harness
+        run: npm run benchmark:kdf:build
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: End-to-end browser tests
         run: npm run test:e2e
+      - name: Argon2id benchmark harness browser test
+        run: npm run test:kdf-benchmark
