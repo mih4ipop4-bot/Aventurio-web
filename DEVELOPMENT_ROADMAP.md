@@ -648,7 +648,7 @@
 - Final code review found the PIN input's non-digit filtering regular expression was over-escaped, so non-digit characters were not stripped from pasted input before form validation.
 - Corrects the regular expression for both PIN entry and confirmation fields.
 - Adds a component test verifying pasted mixed input is normalized to digits before PIN verification.
-- PR #36 and CI verification pending.
+- PR #36 was squash-merged as b883c49a8cb56574064387c64520ed797cec73d8. PR CI and main CI passed; the PIN sanitization regression test is included. Development branch synchronized to main; public deployment was not triggered.
 
 
 ## Stage 66 work log — screen-time storage failure fallback
@@ -656,4 +656,4 @@
 - If browser storage is unavailable, continues counting visible time in memory for the current tab rather than allowing a storage exception to break the app.
 - Keeps the configured limit enforced for the current open tab and documents that persistence/cross-tab sync cannot be guaranteed while storage is blocked.
 - Adds a regression test with SecurityError failures for getItem, setItem and removeItem.
-- PR #37 and CI verification pending.
+- PR #37 was squash-merged as 456bfb5fdc5079c4c3dc1ea34107e0e066344683. Main CI run #52915543908 passed dependency audits, type check, unit tests, production build, PWA verification and Playwright end-to-end tests. Development branch synchronized to main; public deployment was skipped as intended.
