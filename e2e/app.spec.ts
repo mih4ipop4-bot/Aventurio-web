@@ -71,7 +71,7 @@ test('keeps the application shell available after the PWA is installed and the b
   await context.setOffline(true)
   await page.reload()
   await expect(page.locator('.brand')).toBeVisible()
-  await expect(page.locator('.hero')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
 })
 
 
