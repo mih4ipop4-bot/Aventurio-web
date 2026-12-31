@@ -13,7 +13,7 @@ Pentru o problemă de securitate, nu publicați date personale ale copiilor sau 
 - Zona părinților are un PIN local PBKDF2 pentru a descuraja accesul accidental. PIN-ul nu este autentificare securizată și nu criptează profilurile sau progresul din IndexedDB.
 - Resetarea PIN-ului se face din zona părinților după deblocare; dacă PIN-ul este uitat, ștergerea datelor locale poate duce la pierderea profilurilor și progresului.
 - Datele locale pot fi pierdute la ștergerea datelor browserului, resetarea dispozitivului sau dezinstalarea mediului PWA. Funcția de backup exportă un JSON necriptat; acesta poate conține prenumele, vârstele și progresul copiilor, dar nu include PIN-ul. Utilizatorul trebuie să protejeze fișierul și destinația în care îl păstrează.
-- Limita de timp se bazează pe timpul cât aplicația este vizibilă și nu este un control parental la nivel de sistem de operare.
+- Limita de timp se bazează pe timpul cât aplicația este vizibilă și nu este un control parental la nivel de sistem de operare. Dacă stocarea locală a browserului este blocată sau indisponibilă, limita este urmărită doar în memoria filei curente și nu poate fi păstrată după reîncărcare ori sincronizată între file.
 - Lectura vocală folosește API-ul de sinteză vocală al dispozitivului; unele voci pot necesita conexiune, în funcție de sistem.
 - Aplicația nu trebuie să colecteze sau să afișeze informații sensibile despre copii.
 
