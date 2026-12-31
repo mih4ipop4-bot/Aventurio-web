@@ -712,3 +712,13 @@
 - Adds failure-injection coverage for the atomic profile/progress deletion transaction: if progress cleanup fails after profile deletion begins, the transaction rolls back and preserves both the profile and its progress.
 - PR #47 passed dependency checks, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as 13a531af5d6f86e073b836484025236bc679e553.
 - Development branch synchronized to the verified main commit. No public deployment was triggered.
+
+
+## Stage 74 work log — parent PIN credential integrity
+- Audited the parent dashboard PIN gate and its PBKDF2 credential storage/verification flow.
+- Found that a partially stored credential (hash without salt, or salt without hash) could be mistaken for an unconfigured PIN and expose the PIN setup path.
+- The parent dashboard now detects an incomplete credential pair, keeps the gate closed and displays an explicit recovery error instead of allowing a new PIN to be set over the remaining credential.
+- Adds a component regression test confirming the gate stays locked and the existing child profile data is unchanged.
+- PR #49 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as fa8d41dadc4d0486e659d9ea5ad9567bda8a3a6d.
+- Development branch synchronized to the verified main commit. No public deployment was triggered.
+- Security limitation: PBKDF2 protects the stored PIN verifier against straightforward offline guessing better than plaintext storage, but profile/progress records in IndexedDB are not encrypted at rest. Direct browser/device storage access is outside the protection provided by this UI PIN gate.
