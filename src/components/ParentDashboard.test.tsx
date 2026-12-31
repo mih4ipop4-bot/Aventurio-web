@@ -55,6 +55,17 @@ describe('child profile progress isolation',()=>{
  })
 })
 
+describe('parent PIN credential integrity',()=>{
+ it('does not offer PIN setup when only one stored credential is present',async()=>{
+  await settingsRepository.save({language:'ro',soundEnabled:true,voiceEnabled:true,reducedMotion:false,dailyLimitMinutes:60,parentPinHash:'hash'})
+  render(<ParentDashboard/>)
+  expect(await screen.findByRole('alert')).toHaveTextContent('Configurația PIN-ului este incompletă')
+  expect(screen.queryByRole('button',{name:/salvează pin-ul/i})).not.toBeInTheDocument()
+  expect(screen.queryByRole('button',{name:/deblochează zona părinților/i})).not.toBeInTheDocument()
+  expect(await profileRepository.list()).toHaveLength(1)
+ })
+})
+
 describe('parent PIN input',()=>{
  it('removes non-digit characters before verifying the PIN',async()=>{
   render(<ParentDashboard/>)
