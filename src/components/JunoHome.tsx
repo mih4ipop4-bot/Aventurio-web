@@ -7,6 +7,7 @@ import { progressRepository } from '../data/progressRepository'
 import { profileRepository } from '../data/profileRepository'
 import { useAppStore } from '../state/useAppStore'
 import { CharacterCard } from './CharacterCard'
+import { ReadAloudButton } from './ReadAloudButton'
 import { GUIDE_STORAGE_KEY, guideForAge, readGuideId } from '../domain/ageCategories'
 import './JunoHome.css'
 
@@ -83,6 +84,7 @@ export function JunoHome() {
         <div className="juno-guide-row">
           <div className="juno-guide-face" aria-hidden="true"><img src={guide.image} alt="" width={512} height={512} /></div>
           <p className="juno-bubble" role="status">{t(`homeJuno.greeting.${guide.id}`)}</p>
+          <ReadAloudButton text={t(`homeJuno.greeting.${guide.id}`)} />
         </div>
         <div className="juno-stars-counter" aria-live="polite" aria-label={t('homeJuno.starsLabel')}>
           {!activeProfileId ? (
@@ -125,7 +127,7 @@ export function JunoHome() {
 
       <section className="juno-map" id="harta" aria-labelledby="juno-map-heading">
         <h2 id="juno-map-heading">{t('homePage.worldTitle')}</h2>
-        <p className="juno-map-hint">{t('homeJuno.mapHint')}</p>
+        <p className="juno-map-hint">{t('homeJuno.mapHint')} <ReadAloudButton text={t('homeJuno.mapHint')} /></p>
         <svg className="juno-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M8,18 C30,4 45,30 62,20 C80,10 88,34 94,52 C98,70 78,86 58,82 C38,78 22,92 8,84" fill="none" strokeWidth="1.6" strokeDasharray="3 3" />
         </svg>
