@@ -15,10 +15,10 @@ beforeEach(() => {
 })
 
 describe('age-adapted activities', () => {
-  it('Gabriel (3–4) gets 3 memory pairs and the category badge', async () => {
+  it('Gabriel (3–4) gets 2 memory pairs and the category badge', async () => {
     localStorage.setItem(GUIDE_STORAGE_KEY, 'gabriel')
     const { container } = render(<MemoryRouter initialEntries={['/jocuri/memory']}><App /></MemoryRouter>)
-    await waitFor(() => expect(container.querySelectorAll('.memory-card')).toHaveLength(6))
+    await waitFor(() => expect(container.querySelectorAll('.memory-card')).toHaveLength(4))
   })
 
   it('Liana (8+) gets 6 memory pairs', async () => {
