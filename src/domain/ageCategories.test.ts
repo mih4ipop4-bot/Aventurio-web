@@ -11,7 +11,7 @@ describe('age categories', () => {
     expect(categoryForGuide('gabriel').id).toBe('early')
     expect(categoryForGuide('david').id).toBe('preschool')
     expect(categoryForGuide('liana').id).toBe('primary')
-    expect(ageCategories.map((c) => c.labelRo)).toEqual(['3–4 ani', '5–6 ani', '7+ ani'])
+    expect(ageCategories.map((c) => c.labelRo)).toEqual(['3–4 ani', '5–6 ani', '8+ ani'])
   })
 
   it('maps profile ages to categories and guides', () => {
