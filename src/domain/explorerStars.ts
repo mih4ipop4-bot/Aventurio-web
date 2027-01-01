@@ -27,8 +27,8 @@ export type ExplorerStars = {
 
 const islandPrefixes: Array<[IslandId, string[]]> = [
   ['adventure', ['adventure-', 'bridge-of-numbers', 'castle-enigma', 'daily-adventure-', 'eco-station', 'civic-']],
-  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory', 'odd-one-out', 'kids-sudoku', 'logic-scale', 'bilingual-crossword', 'caesar-cipher']],
-  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system', 'animal-sounds', 'clap-syllables', 'abacus-math', 'telling-time', 'fraction-pizza', 'states-of-matter', 'percent-quest', 'blueprint-math', 'grammar-arena', 'circuit-sandbox', 'world-capitals', 'logic-blocks']],
+  ['games', ['mini-memory-3-4', 'forest-patterns-5-6', 'memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory', 'odd-one-out', 'kids-sudoku', 'logic-scale', 'bilingual-crossword', 'caesar-cipher']],
+  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'ro-letters-tracing-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system', 'animal-sounds', 'clap-syllables', 'abacus-math', 'telling-time', 'fraction-pizza', 'states-of-matter', 'percent-quest', 'blueprint-math', 'grammar-arena', 'circuit-sandbox', 'world-capitals', 'logic-blocks']],
   ['creative', ['creative-', 'finger-paint-rainbow', 'house-from-shapes', 'spaceship-design', 'planet-poster']],
   ['stories', ['story-', 'hedgehog-leaf', 'maya-bee', 'cave-expedition', 'misinformation-detectives']],
   ['faith', ['faith-', 'who-made-sun', 'kindness-shared', 'sower-parable', 'choices-responsibility']]

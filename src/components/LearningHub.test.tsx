@@ -22,6 +22,11 @@ describe('learning hub',()=>{
    expect(screen.getAllByText(age).some(element=>element.classList.contains('eyebrow'))).toBe(true)
   }
  })
+ it('makes all 31 Romanian letters available in the 5-6 age group',async()=>{
+  render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
+  fireEvent.change(await screen.findByLabelText(/alege grupa de vârstă/i),{target:{value:'preschool'}})
+  for(const letter of 'AĂÂBCDEFGHIÎJKLMNOPQRSȘTȚUVWXYZ'.split(''))expect(screen.getByRole('button',{name:letter})).toBeInTheDocument()
+ })
  it('filters tracing content by the selected age group',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
   await screen.findByRole('heading',{name:/urmărește litera l/i})

@@ -25,6 +25,12 @@ describe('explorer stars derivation', () => {
     expect(stars.byIsland).toEqual({ adventure: 3, games: 0, learning: 5, creative: 3, stories: 3, faith: 0 })
   })
 
+  it('attributes the three catalog activity ids to the correct islands', () => {
+    const stars = explorerStars([item('mini-memory-3-4', 100), item('forest-patterns-5-6', 70), item('ro-letters-tracing-5-6', 90)])
+    expect(stars.byIsland.games).toBe(5)
+    expect(stars.byIsland.learning).toBe(3)
+  })
+
   it('ignores incomplete records and keeps unattributed ones in the total only', () => {
     const stars = explorerStars([item('memory-match', 100, false), item('unknown-activity', 100)])
     expect(stars.total).toBe(3)

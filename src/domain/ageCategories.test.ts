@@ -27,6 +27,8 @@ describe('age categories', () => {
 
   it('difficulty grows with the category', () => {
     const [early, preschool, primary] = ageCategories.map((c) => c.params)
+    expect(early.memoryPairs).toBe(2)
+    expect(preschool.memoryPairs).toBe(4)
     expect(early.memoryPairs).toBeLessThan(preschool.memoryPairs)
     expect(preschool.memoryPairs).toBeLessThan(primary.memoryPairs)
     expect(early.patternOptions).toBe(2)
