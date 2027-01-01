@@ -42,7 +42,7 @@ export function CharacterPath({ guideId, progress }: { guideId: GuideId; progres
       </h2>
       <div className="character-path-dialogue">
         <img src={guide.image} alt="" width={512} height={512} aria-hidden="true" />
-        <p className="character-path-bubble" role="status">
+        <p className="character-path-bubble">
           {state.complete ? path.dialogueFinale[lang] : path.dialogueIntro[lang]}
         </p>
         <ReadAloudButton text={state.complete ? path.dialogueFinale[lang] : path.dialogueIntro[lang]} />
@@ -110,7 +110,7 @@ export function CharacterPath({ guideId, progress }: { guideId: GuideId; progres
           {state.chaptersDone[chapterIndex] && !state.complete && (
             <div className="character-path-dialogue">
               <img src={guide.image} alt="" width={512} height={512} aria-hidden="true" />
-              <p className="character-path-bubble" role="status">{chapter.dialogueEnd[lang]}</p>
+              <p className="character-path-bubble">{chapter.dialogueEnd[lang]}</p>
               <ReadAloudButton text={chapter.dialogueEnd[lang]} />
             </div>
           )}
