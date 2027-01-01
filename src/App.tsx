@@ -16,6 +16,7 @@ const AdventureWorld = lazy(() => import('./components/AdventureWorld').then((mo
 const DrawingStudio = lazy(() => import('./components/DrawingStudio').then((module) => ({ default: module.DrawingStudio })))
 const InteractiveStory = lazy(() => import('./components/InteractiveStory').then((module) => ({ default: module.InteractiveStory })))
 const FaithCorner = lazy(() => import('./components/FaithCorner').then((module) => ({ default: module.FaithCorner })))
+const FutureModulesPage = lazy(() => import('./pages/FutureModulesPage').then((module) => ({ default: module.FutureModulesPage })))
 
 function AppLayout() {
   const { t, i18n } = useTranslation()
@@ -41,6 +42,7 @@ function AppLayout() {
           <button type="button" className={language === 'ro' ? 'selected' : ''} onClick={() => changeLanguage('ro')}>RO</button>
           <button type="button" className={language === 'en' ? 'selected' : ''} onClick={() => changeLanguage('en')}>EN</button>
         </div>
+        <NavLink className="future-modules-link" to="/module-viitoare">🧩 Module viitoare</NavLink>
         <NavLink className="parent-button" to="/parinti">{t('parents')}</NavLink>
       </div>
     </header>
@@ -55,6 +57,7 @@ function AppLayout() {
       <Route path="/atelier" element={<DrawingStudio />} />
       <Route path="/povesti" element={<InteractiveStory />} />
       <Route path="/credinta" element={<FaithCorner />} />
+      <Route path="/module-viitoare" element={<FutureModulesPage />} />
       <Route path="/parinti" element={<ParentDashboard />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes></ScreenTimeGuard>
