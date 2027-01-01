@@ -419,3 +419,162 @@ test('checks accessible control names and responsive layout across every main mo
     }
   }
 })
+
+
+// Full guide journeys: profile (age matched to the guide) -> explicit guide
+// selection on the home map -> the guide's character path -> an age-matched
+// mission on the adventure map -> completing a path mission activity ->
+// stars and the ticked path station still there after a refresh.
+// AdventureWorld shows missions by the active profile's age, while the
+// character path ticks from catalog activity ids, so each journey completes
+// a real path activity (Cuvintele magice / Podul Cifrelor / Constituția
+// clasei) rather than an adventure-mission-* question.
+const guideJourneys = [
+  {
+    guide: 'Gabriel',
+    profileAge: '3',
+    greeting: /Sunt Gabriel/,
+    pathHeading: 'Traseul lui Gabriel: Prima mea aventură',
+    pathTotal: 7,
+    pathMission: 'Cuvintele magice',
+    ageHeading: '3–4 ani',
+    adventureMission: /Culorile pădurii/,
+    hiddenAdventureMission: /Drumul în siguranță/,
+    // CivicHub opens on Cuvintele magice by default; Gabriel's early
+    // category shortens the quiz to the first 3 rounds.
+    activitySelector: null,
+    activityCard: 'Cuvintele magice',
+    answers: ['Te rog', 'Mulțumesc', 'Iartă-mă'],
+    doneText: /Cuvintele magice deschid inimi/
+  },
+  {
+    guide: 'David',
+    profileAge: '6',
+    greeting: /Sunt David/,
+    pathHeading: 'Traseul lui David: Descoperitorul',
+    pathTotal: 8,
+    pathMission: 'Misiunea: Podul Cifrelor',
+    ageHeading: '5–6 ani',
+    adventureMission: /Drumul în siguranță/,
+    hiddenAdventureMission: /Călătoria unei picături/,
+    // AdventureWorld opens on Podul Cifrelor by default; these are the
+    // preschool (5–6) plank answers.
+    activitySelector: null,
+    activityCard: 'Misiunea: Podul Cifrelor',
+    answers: ['9', '13', '18', '12'],
+    doneText: /Podul e reparat/
+  },
+  {
+    guide: 'Liana',
+    profileAge: '8',
+    greeting: /Sunt Liana/,
+    pathHeading: 'Traseul lui Liana: Căutătoarea de cunoaștere',
+    pathTotal: 8,
+    pathMission: 'Constituția clasei',
+    ageHeading: '7–10 ani',
+    adventureMission: /Călătoria unei picături/,
+    hiddenAdventureMission: /Culorile pădurii/,
+    activitySelector: /Constituția clasei/,
+    activityCard: 'Constituția clasei',
+    answers: [
+      'Ascultăm când vorbește altcineva',
+      'Ne respectăm unii pe alții',
+      'Ajutăm colegul care are nevoie',
+      'Păstrăm ordinea și curățenia',
+      'Venim la timp și pregătiți'
+    ],
+    doneText: /Constituția clasei e gata/
+  }
+] as const
+
+for (const journey of guideJourneys) {
+  test(`completes the full ${journey.guide} guide journey and keeps stars and path progress after refresh`, async ({ page }) => {
+    // A profile whose age matches the guide, so progress is recorded and
+    // the adventure map shows that age group's missions.
+    await page.goto('parinti')
+    await page.getByLabel('PIN', { exact: true }).fill('1234')
+    await page.getByLabel('Confirmă PIN-ul').fill('1234')
+    await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
+    await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
+    await page.getByLabel('Prenumele copilului').fill('Explorator')
+    await page.getByLabel('Vârsta').selectOption(journey.profileAge)
+    await page.getByRole('button', { name: /Creează profil/ }).click()
+    await expect(page.locator('.profile-item.active .profile-select')).toContainText('Explorator')
+
+    // Select the guide explicitly on the home map (never rely on the
+    // default or on the profile-age suggestion).
+    await page.goto('./')
+    const guidePicker = page.getByRole('group', { name: 'Alege ghidul tău' })
+    const guideButton = guidePicker.getByRole('button', { name: journey.guide, exact: true })
+    await guideButton.click()
+    await expect(guideButton).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.juno-bubble')).toContainText(journey.greeting)
+
+    const path = page.locator('.character-path')
+    await expect(path.getByRole('heading', { name: journey.pathHeading })).toBeVisible()
+    await expect(path.locator('.character-path-progress')).toContainText(`0 / ${journey.pathTotal} misiuni îndeplinite`)
+    await expect(path.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
+    const station = path.locator('.character-path-station').filter({ hasText: journey.pathMission })
+    await expect(station).toBeVisible()
+
+    // Follow the path mission link to the adventure map and check the
+    // age-matched missions: this group's mission is there, another
+    // age group's mission is not.
+    await station.getByRole('link', { name: /Mergi la misiune/ }).click()
+    await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: journey.ageHeading, exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: journey.adventureMission })).toBeVisible()
+    await expect(page.getByRole('button', { name: journey.hiddenAdventureMission })).toHaveCount(0)
+
+    // Complete the path mission activity itself.
+    if (journey.activitySelector) {
+      await page.getByRole('button', { name: journey.activitySelector }).click()
+    }
+    const activity = page.getByRole('region', { name: journey.activityCard })
+    await expect(activity).toBeVisible()
+    for (const answer of journey.answers) {
+      await activity.getByRole('button', { name: answer, exact: true }).click()
+    }
+    await expect(activity.getByText(journey.doneText)).toBeVisible()
+
+    // Progress survives a refresh: back home, the guide is still selected,
+    // the explorer stars show the completed activity and the path station
+    // is ticked.
+    await page.reload()
+    await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+    await page.goto('./')
+    await expect(guidePicker.getByRole('button', { name: journey.guide, exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.juno-stars-total')).toContainText('⭐ 3')
+    await expect(page.locator('.juno-stars-counter')).toContainText('Ai strâns 3 stele de explorator!')
+    await expect(path.getByRole('heading', { name: journey.pathHeading })).toBeVisible()
+    await expect(path.locator('.character-path-progress')).toContainText(`1 / ${journey.pathTotal} misiuni îndeplinite`)
+    await expect(path.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
+    await expect(station).toContainText('Îndeplinită')
+    await expect(station.getByRole('link', { name: /Joacă din nou/ })).toBeVisible()
+  })
+}
+
+test('keeps the guide picker and character path usable on a narrow phone without horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('./')
+  const guidePicker = page.getByRole('group', { name: 'Alege ghidul tău' })
+  const path = page.locator('.character-path')
+  for (const { guide, pathHeading } of guideJourneys) {
+    const guideButton = guidePicker.getByRole('button', { name: guide, exact: true })
+    await guideButton.click()
+    await expect(guideButton).toHaveAttribute('aria-pressed', 'true')
+    await expect(path.getByRole('heading', { name: pathHeading })).toBeVisible()
+    await expect(path.locator('.character-path-progress')).toBeVisible()
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+
+  // From Liana's path into her age group's adventure missions, still on
+  // the narrow phone: mission and activity card reachable, no overflow.
+  const station = path.locator('.character-path-station').filter({ hasText: 'Constituția clasei' })
+  await station.getByRole('link', { name: /Mergi la misiune/ }).click()
+  await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Călătoria unei picături/ })).toBeVisible()
+  await page.getByRole('button', { name: /Constituția clasei/ }).click()
+  await expect(page.getByRole('region', { name: 'Constituția clasei' })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+})
