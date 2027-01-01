@@ -40,7 +40,7 @@ export const ageCategories: AgeCategory[] = [
   {
     id: 'early', guideId: 'gabriel', guideName: 'Gabriel', minAge: 3, maxAge: 4,
     labelRo: '3–4 ani', labelEn: 'Ages 3–4',
-    params: { memoryPairs: 3, patternRounds: 3, patternOptions: 2, logicRounds: 3, logicOptions: 2, detectiveRounds: 3, countingMax: 5, countingGoal: 5, readingPassages: 2, readingOptions: 2, vocabularyMaxLetters: 5 }
+    params: { memoryPairs: 2, patternRounds: 3, patternOptions: 2, logicRounds: 3, logicOptions: 2, detectiveRounds: 3, countingMax: 5, countingGoal: 5, readingPassages: 2, readingOptions: 2, vocabularyMaxLetters: 5 }
   },
   {
     id: 'preschool', guideId: 'david', guideName: 'David', minAge: 5, maxAge: 6,
