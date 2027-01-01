@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {useAppStore} from '../state/useAppStore'
 import {progressRepository} from '../data/progressRepository'
+import {activeAgeCategory} from '../domain/ageCategories'
 
 type AgeBand='early'|'preschool'|'primary'|'older'
 type CreativeChallenge={id:string;age:AgeBand;icon:string;titleRo:string;titleEn:string;promptRo:string;promptEn:string;materialsRo:string;materialsEn:string;stepsRo:string[];stepsEn:string[]}
@@ -27,7 +28,7 @@ export function GuidedCreativeWorkshop(){
  const{ i18n }=useTranslation()
  const language=i18n.language.startsWith('en')?'en':'ro'
  const activeProfileId=useAppStore(s=>s.activeProfileId)
- const[age,setAge]=useState<AgeBand>('early')
+ const[age,setAge]=useState<AgeBand>(()=>activeAgeCategory().id)
  const[selectedId,setSelectedId]=useState(creativeChallenges[0].id)
  const[completed,setCompleted]=useState<string[]>([])
  const[loading,setLoading]=useState(false)
