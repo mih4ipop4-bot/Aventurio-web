@@ -55,7 +55,7 @@ describe('Faith corner progress', () => {
     render(<FaithCorner />)
     const prayer = await screen.findByRole('button', { name: /am spus rugăciunea/i })
     fireEvent.click(prayer)
-    expect(await screen.findByRole('alert')).toHaveTextContent(/nu a putut fi salvată/i)
+    expect(await screen.findByRole('alert')).toHaveTextContent('faithPage.saveError')
     expect(screen.getByRole('button', { name: /am spus rugăciunea/i })).toBeEnabled()
     record.mockResolvedValueOnce(undefined)
     fireEvent.click(screen.getByRole('button', { name: /am spus rugăciunea/i }))
