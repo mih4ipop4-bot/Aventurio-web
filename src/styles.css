@@ -512,3 +512,12 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .dyslexia-friendly p,.dyslexia-friendly li,.dyslexia-friendly button{line-height:1.9}
 .gentle-hint{background:#fff3cd;border:2px dashed #e0a800;border-radius:14px;padding:.6rem .9rem;font-weight:700}
 .screen-time-guide{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto}
+.catalog-tile-on{border-color:#46a758;background:#e9f7ec;box-shadow:0 0 0 2px #46a75833}
+.catalog-blueprint,.catalog-poster{width:100%;max-width:420px;height:auto;display:block;margin:10px auto}
+.catalog-robot-grid{display:grid;grid-template-columns:repeat(5,52px);gap:5px;justify-content:center;margin:12px auto}
+.catalog-robot-cell{height:52px;display:grid;place-items:center;background:#eef6ff;border:2px solid #cfe3f7;border-radius:12px;font-size:26px;color:#9db8d2}
+.catalog-crossword{display:grid;gap:5px;justify-content:center;margin:12px auto}
+.catalog-crossword-row{display:flex;gap:5px}
+.catalog-crossword-cell{width:40px;height:40px;display:grid;place-items:center;background:#fff;border:2px solid #d8cfc4;border-radius:8px;font-weight:800;font-size:19px;color:#b9ab98}
+.catalog-crossword-cell.solved{background:#e9f7ec;border-color:#46a758;color:#274b73}
+.catalog-cipher{font-size:34px;font-weight:900;letter-spacing:.18em;text-align:center;color:#453d58;margin:10px 0}
