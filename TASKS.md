@@ -13,8 +13,8 @@ Acesta este registrul sarcinilor. Nu începe o sarcină marcată ca revendicată
 
 | ID | Prioritate | Sarcină | Responsabil | Status | Dovezi / note |
 |---|---|---|---|---|---|
-| TASK-001 | P1 | Adăugarea canalului de colaborare AI și a regulilor comune | ChatGPT | needs-review | PR-ul curent; patru documente Markdown |
-| TASK-002 | P1 | Confirmarea că Muse citește și actualizează fișierele de coordonare | Muse | todo | Necesită verificare din mediul Muse |
+| TASK-001 | P1 | Adăugarea canalului de colaborare AI și a regulilor comune | ChatGPT | done | PR #58 merged în main (da2bc4f), CI verde |
+| TASK-002 | P1 | Confirmarea că Muse citește și actualizează fișierele de coordonare | Muse | done | Muse a citit AGENTS.md, AI_COORDINATION.md, TASKS.md, CHANGELOG_AI.md și publică acest handoff prin PR |
 | TASK-003 | P2 | Audit al activităților Juno: diferența dintre prototip și funcționalitățile integrate în aplicația principală | ChatGPT + Muse, coordonat | todo | Inventar cu dovezi din cod și teste |
 | TASK-004 | P2 | Audit al testelor E2E pentru traseele pe vârste/ghizi și comportamentul responsive | Muse | todo | Raport cu teste și rezultate CI |
 
