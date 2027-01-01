@@ -4,10 +4,7 @@ import { settingsRepository } from './data/settingsRepository'
 import { useTranslation } from 'react-i18next'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { useAppStore } from './state/useAppStore'
-import { characters } from './domain/characters'
-import { CharacterCard } from './components/CharacterCard'
-import { WorldCard } from './components/WorldCard'
-import { SectionHeading } from './components/SectionHeading'
+import { JunoHome } from './components/JunoHome'
 import { OfflineIndicator } from './components/OfflineIndicator'
 import { ScreenTimeGuard } from './components/ScreenTimeGuard'
 
@@ -18,45 +15,6 @@ const AdventureWorld = lazy(() => import('./components/AdventureWorld').then((mo
 const DrawingStudio = lazy(() => import('./components/DrawingStudio').then((module) => ({ default: module.DrawingStudio })))
 const InteractiveStory = lazy(() => import('./components/InteractiveStory').then((module) => ({ default: module.InteractiveStory })))
 const FaithCorner = lazy(() => import('./components/FaithCorner').then((module) => ({ default: module.FaithCorner })))
-
-function HomePage() {
-  const { t } = useTranslation()
-  const worlds = [
-    { path: '/aventuri', icon: '🌈', titleKey: 'world.adventureTitle', detailKey: 'world.adventureDetail', tone: 'peach' },
-    { path: '/jocuri', icon: '🧩', titleKey: 'world.gamesTitle', detailKey: 'world.gamesDetail', tone: 'blue' },
-    { path: '/invatare', icon: '📚', titleKey: 'world.learningTitle', detailKey: 'world.learningDetail', tone: 'green' },
-    { path: '/atelier', icon: '🎨', titleKey: 'world.creativeTitle', detailKey: 'world.creativeDetail', tone: 'pink' },
-    { path: '/povesti', icon: '✨', titleKey: 'world.storiesTitle', detailKey: 'world.storiesDetail', tone: 'lavender' },
-    { path: '/credinta', icon: '🌟', titleKey: 'world.faithTitle', detailKey: 'world.faithDetail', tone: 'gold' }
-  ]
-  return <main className="app-shell">
-    <section className="hero">
-      <div className="hero-copy">
-        <span className="eyebrow"><span className="sparkle">✦</span> {t('homePage.eyebrow')}</span>
-        <h1>{t('homePage.title')}</h1>
-        <p>{t('homePage.description')}</p>
-        <a className="start-button" href="#aventuri">{t('homePage.start')} <span aria-hidden="true">→</span></a>
-        <div className="hero-footnote"><span>♡</span> {t('homePage.footnote')}</div>
-      </div>
-      <div className="hero-art" aria-label="Ilustrație decorativă cu o lume magică">
-        <div className="sun-orb">☀</div><div className="cloud cloud-one" /><div className="cloud cloud-two" />
-        <div className="rainbow">🌈</div><div className="floating-star star-one">✦</div><div className="floating-star star-two">✧</div>
-        <div className="hill hill-back" /><div className="hill hill-front" /><div className="castle">🏰</div>
-        <div className="tree tree-one">🌳</div><div className="tree tree-two">🌲</div>
-        <div className="character character-david">🧒</div><div className="character character-liana">👧</div><div className="character character-gabriel">👦</div>
-      </div>
-    </section>
-    <section className="world-section" id="aventuri" aria-labelledby="world-heading">
-      <SectionHeading eyebrow="homePage.worldEyebrow" title="homePage.worldTitle" id="world-heading" />
-      <div className="world-grid">{worlds.map((world) => <WorldCard world={world} key={world.path} />)}</div>
-    </section>
-    <section className="characters-section" aria-labelledby="characters-heading">
-      <SectionHeading eyebrow="homePage.friendsEyebrow" title="homePage.friendsTitle" id="characters-heading" />
-      <p className="characters-intro">{t('homePage.friendsIntro')}</p>
-      <div className="characters-grid">{characters.map((character) => <CharacterCard character={character} key={character.id} />)}</div>
-    </section>
-  </main>
-}
 
 function AppLayout() {
   const { t, i18n } = useTranslation()
@@ -87,7 +45,7 @@ function AppLayout() {
     <div id="main-content" tabIndex={-1}>
     <Suspense fallback={<div className="route-loading" role="status">{t('common.loading')}</div>}>
     <ScreenTimeGuard><Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path="/" element={<JunoHome />} />
       <Route path="/aventuri" element={<AdventureWorld />} />
       <Route path="/jocuri" element={<GamesHub />} />
       <Route path="/invatare" element={<LearningHub />} />
