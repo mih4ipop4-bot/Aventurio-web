@@ -3,10 +3,12 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../App'
 import i18n from '../i18n'
-import { useAppStore } from '../state/useAppStore'\nimport { GUIDE_STORAGE_KEY } from '../domain/ageCategories'
+import { useAppStore } from '../state/useAppStore'
+import { GUIDE_STORAGE_KEY } from '../domain/ageCategories'
 
 beforeEach(() => {
   localStorage.clear()
+  localStorage.setItem(GUIDE_STORAGE_KEY, 'david')
   useAppStore.setState({ activeProfileId: null, language: 'ro', soundEnabled: true })
   void i18n.changeLanguage('ro')
 })
@@ -27,7 +29,9 @@ describe('individual game pages', () => {
   it('opens the pattern game on its own page and accepts a correct answer', async () => {
     render(<MemoryRouter initialEntries={['/jocuri/pattern']}><App /></MemoryRouter>)
     expect(await screen.findByRole('heading', { name: /what comes next|ce urmează/i })).toBeInTheDocument()
-    expect(screen.getByText('🍎 🍐 🍎 🍐 ?')).toBeInTheDocument()\n    await screen.getByRole('button',{name:'🍎'}).click()\n    expect(screen.getByText(/corect/i)).toBeInTheDocument()
+    expect(screen.getByText('🍎 🍐 🍎 🍐 ?')).toBeInTheDocument()
+    await screen.getByRole('button',{name:'🍎'}).click()
+    expect(screen.getByText(/corect/i)).toBeInTheDocument()
   })
   it('opens the logic quiz on its own page', async () => {
     render(<MemoryRouter initialEntries={['/jocuri/logic']}><App /></MemoryRouter>)
