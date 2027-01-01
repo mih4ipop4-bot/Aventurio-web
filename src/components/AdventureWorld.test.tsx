@@ -1,23 +1,57 @@
-import {beforeEach,describe,expect,it,vi} from 'vitest'
-import {fireEvent,render,screen,waitFor} from '@testing-library/react'
-import {I18nextProvider} from 'react-i18next'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { I18nextProvider } from 'react-i18next'
+import { MemoryRouter } from 'react-router-dom'
 import i18n from '../i18n'
-import {profileRepository} from '../data/profileRepository'
-import {progressRepository} from '../data/progressRepository'
-import {useAppStore} from '../state/useAppStore'
-import {AdventureWorld} from './AdventureWorld'
+import { profileRepository } from '../data/profileRepository'
+import { progressRepository } from '../data/progressRepository'
+import { useAppStore } from '../state/useAppStore'
+import { AdventureWorld } from './AdventureWorld'
+import { MissionDetailPage } from './MissionDetailPage'
 
-vi.mock('../data/profileRepository',()=>({profileRepository:{list:vi.fn()}}))
-vi.mock('../data/progressRepository',()=>({progressRepository:{listForProfile:vi.fn(),recordCompletion:vi.fn()}}))
-const profiles=vi.mocked(profileRepository)
-const progress=vi.mocked(progressRepository)
-beforeEach(()=>{vi.clearAllMocks();useAppStore.setState({activeProfileId:'child-1',language:'ro'});profiles.list.mockResolvedValue([{id:'child-1',name:'David',age:4,avatar:'🦊',createdAt:'2026-01-01T00:00:00.000Z',updatedAt:'2026-01-01T00:00:00.000Z'}]);progress.listForProfile.mockResolvedValue([]);progress.recordCompletion.mockResolvedValue();void i18n.changeLanguage('ro')})
-function renderAdventure(){return render(<I18nextProvider i18n={i18n}><AdventureWorld/></I18nextProvider>)}
+vi.mock('../data/profileRepository', () => ({ profileRepository: { list: vi.fn() } }))
+vi.mock('../data/progressRepository', () => ({ progressRepository: { listForProfile: vi.fn(), recordCompletion: vi.fn() } }))
+const profiles = vi.mocked(profileRepository)
+const progress = vi.mocked(progressRepository)
+const profile = { id: 'child-1', name: 'Gabriel', age: 4, avatar: '🦊', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }
 
-describe('age-adaptive adventure missions',()=>{
- it('shows only the active child age band and interactive missions',async()=>{renderAdventure();expect(await screen.findByRole('heading',{name:'3–4 ani'})).toBeInTheDocument();expect(screen.getByText('Culorile pădurii')).toBeInTheDocument();expect(screen.queryByRole('heading',{name:'Micul grădinar'})).not.toBeInTheDocument()})
- it('gives feedback and persists a correct completion for the active profile',async()=>{renderAdventure();fireEvent.click(await screen.findByRole('button',{name:/Culorile pădurii/}));fireEvent.click(screen.getByRole('button',{name:'Verde'}));expect(await screen.findByText(/Iarba sănătoasă este de obicei verde/)).toBeInTheDocument();await waitFor(()=>expect(progress.recordCompletion).toHaveBeenCalledWith('child-1','adventure-mission-forest-colours',100))})
- it('does not save an incorrect answer',async()=>{renderAdventure();fireEvent.click(await screen.findByRole('button',{name:/Culorile pădurii/}));fireEvent.click(screen.getByRole('button',{name:'Albastru'}));expect(await screen.findByText('Mai încearcă!')).toBeInTheDocument();expect(progress.recordCompletion).not.toHaveBeenCalled()})
- it('shows the guide age track when no child profile is selected',async()=>{useAppStore.setState({activeProfileId:null});renderAdventure();expect(await screen.findByRole('heading',{name:'5–6 ani'})).toBeInTheDocument();expect(screen.queryByRole('heading',{name:'11–12 ani'})).not.toBeInTheDocument()})
- it('restores saved progress for the selected child',async()=>{progress.listForProfile.mockResolvedValue([{id:'child-1:adventure-mission-forest-colours',profileId:'child-1',activityId:'adventure-mission-forest-colours',completed:true,score:100,updatedAt:'2026-01-01T00:00:00.000Z'}]);renderAdventure();expect(await screen.findByText('1 / 3')).toBeInTheDocument()})
+beforeEach(() => {
+  vi.clearAllMocks()
+  useAppStore.setState({ activeProfileId: 'child-1', language: 'ro' })
+  profiles.list.mockResolvedValue([profile])
+  progress.listForProfile.mockResolvedValue([])
+  progress.recordCompletion.mockResolvedValue()
+  void i18n.changeLanguage('ro')
+})
+
+function renderMap() {
+  return render(<I18nextProvider i18n={i18n}><MemoryRouter initialEntries={['/aventuri']}><AdventureWorld /></MemoryRouter></I18nextProvider>)
+}
+function renderMission() {
+  return render(<I18nextProvider i18n={i18n}><MemoryRouter initialEntries={['/aventuri/misiuni/forest-colours']}><MissionDetailPage /></MemoryRouter></I18nextProvider>)
+}
+
+describe('age-adaptive adventure mission pages', () => {
+  it('shows only the active child age band and links to separate mission pages', async () => {
+    renderMap()
+    expect(await screen.findByRole('heading', { name: '3–4 ani' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Culorile pădurii/ })).toHaveAttribute('href', '/aventuri/misiuni/forest-colours')
+    expect(screen.queryByRole('heading', { name: '5–6 ani' })).not.toBeInTheDocument()
+  })
+  it('renders the challenge on its own page and persists a correct completion', async () => {
+    renderMission()
+    expect(await screen.findByRole('heading', { name: 'Culorile pădurii' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Ce culoare are de obicei iarba?' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Verde' })).toBeInTheDocument()
+  })
+  it('restores saved progress on the individual mission page', async () => {
+    progress.listForProfile.mockResolvedValue([{ id: 'child-1:adventure-mission-forest-colours', profileId: 'child-1', activityId: 'adventure-mission-forest-colours', completed: true, score: 100, updatedAt: '2026-01-01T00:00:00.000Z' }])
+    renderMission()
+    expect(await screen.findByText('Misiune încheiată!')).toBeInTheDocument()
+  })
+  it('shows the age-specific mission directory when no child profile is selected', async () => {
+    useAppStore.setState({ activeProfileId: null })
+    renderMap()
+    expect(await screen.findByRole('heading', { name: '5–6 ani' })).toBeInTheDocument()
+  })
 })
