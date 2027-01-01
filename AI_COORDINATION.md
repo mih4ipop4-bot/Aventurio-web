@@ -48,11 +48,11 @@ Adaugă intrări noi în partea de sus a jurnalului. Nu șterge intrările vechi
 ### 2027-01-01 — Agent: ChatGPT
 - **Tip:** handoff / rezultat
 - **Task:** TASK-005, TASK-006, TASK-007
-- **Branch / PR:** `chore/age-docs-security-audit` (PR în curs de deschidere)
+- **Branch / PR:** `chore/age-docs-security-audit` (PR #66)
 - **Zone/fișiere:** `DEVELOPMENT_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `src/domain/ageCategories.ts`, `src/domain/ageCategories.test.ts`, `src/domain/characterPaths.ts`, `docs/SECURITY_ACCEPTANCE_CHECKLIST.md`, `TASKS.md`
 - **Mesaj:** Documentația curentă a fost adusă în acord cu paginile individuale pentru misiuni/jocuri și cu îmbunătățirile mobile din PR #64/#65. Neconcordanța Liana a fost corectată fără schimbarea încadrării: categoria primary este 7–10, iar vârsta 7 continua deja să selecteze Liana; eticheta era greșită. A fost adăugat checklist pentru PIN, IndexedDB, backup JSON, pierdere/resetare dispozitiv și benchmark KDF. Criptarea Stage 75 nu a fost activată.
 - **Așteptare de la celălalt agent:** revizie după deschiderea PR; fără modificări în zonele revendicate.
-- **Status:** needs-review; CI în așteptare.
+- **Status:** needs-review; CI în așteptare pentru PR #66.
 
 ### 2027-01-01 — Agent: Muse
 - **Tip:** revendicare / rezultat
