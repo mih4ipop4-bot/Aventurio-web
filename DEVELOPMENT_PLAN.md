@@ -111,7 +111,7 @@ Pe vârste (ȚINTĂ de acoperire la lansare):
 
 Dovezi: niciun fișier (de niciun tip) de pe altă ramură nu lipsește din ramura Juno; niciun ID de activitate din progres nu există pe altă ramură fără să existe pe Juno; cataloagele de conținut (`learningContent`, `curriculum`, `tracing`, `drawingProjects`) sunt identice peste tot. Versiunile „unice" ale unor fișiere pe ramurile vechi (ex. `AdventureWorld`, `CharacterCard`, `ParentDashboard`) sunt stări anterioare integrării în main, nu conținut mai bogat — aducerea lor ar regresa aplicația.
 
-Concluzie: tot conținutul de activități al repo-ului e deja pe ramura Juno, prin main. Activitățile noi de la lansare (§4.3) se creează noi (inspirate din prototip), nu se recuperează din ramuri. Ramurile vechi 67–74 pot fi șterse fără pierdere, la decizia proprietarului.
+Concluzie: tot conținutul de activități al repo-ului e deja în implementarea Juno din main, prin main. Activitățile noi de la lansare (§4.3) se creează noi (inspirate din prototip), nu se recuperează din ramuri. Ramurile vechi 67–74 pot fi șterse fără pierdere, la decizia proprietarului.
 
 ### 4.5 Catalogul de activități bilingve (sursa activităților noi, 2027-01-01)
 
@@ -121,11 +121,11 @@ Catalogul amplu furnizat de Mihai e structurat în cod la `src/content/activityC
 
 | Traseu | Ghid | Activități | existing | partial | new |
 |---|---|---|---|---|---|
-| 3–4 Exploratorii Mici | Gabriel | 12 | 12 | 0 | 0 |
-| 5–6 Descoperitorii | David | 14 | 14 | 0 | 0 |
+| 3–4 Exploratorii Mici | Gabriel | 12 | 11 | 1 | 0 |
+| 5–6 Descoperitorii | David | 14 | 12 | 2 | 0 |
 | 7–10 Căutătorii de Cunoaștere | Liana (7+) | 17 | 17 | 0 | 0 |
-| 11–12 Maieștrii Aventurii | Liana (7–10) | 15 | 15 | 0 | 0 |
-| **Total** | | **58** | **58** | **0** | **0** |
+| 11–12 Maieștrii Aventurii | Liana (7+) | 15 | 15 | 0 | 0 |
+| **Total** | | **58** | **55** | **3** | **0** |
 
 Pe module: învățare 22, jocuri 8, aventuri 16 (inclusiv cele 13 civice §4.6), povești 4, atelier 4, credință 4. „Existing” = echivalent jucabil azi (Memorie Mini, Trasarea Literelor, Tipare de Pădure); „partial” = mecanică sau conținut apropiat există și se extinde; „new” = de creat de la zero. Catalogul înlocuiește lista scurtă din §4.3 ca sursă a activităților noi (~14+ până la lansare se aleg din el, restul după lansare).
 
@@ -138,7 +138,7 @@ Pe module: învățare 22, jocuri 8, aventuri 16 (inclusiv cele 13 civice §4.6)
 
 ### 4.6 Modulul de Educație Civică „Micii Cetățeni / Little Citizens” — ✅ FĂCUT (2027-01-01)
 
-Sub-modul în Lumea Aventurilor (card „Micii Cetățeni”, fără intrare nouă în meniul principal), 13 activități furnizate de Mihai, implementate în `src/components/CivicActivities.tsx`, progres pe id-uri `civic-*` (insula Aventuri), etichete RO/EN în zona părinților, dificultate pe categorii, feedback cald fără pedepse. Catalog extins la **58/58 `existing`**.
+Sub-modul în Lumea Aventurilor (card „Micii Cetățeni”, fără intrare nouă în meniul principal), 13 activități furnizate de Mihai, implementate în `src/components/CivicActivities.tsx`, progres pe id-uri `civic-*` (insula Aventuri), etichete RO/EN în zona părinților, dificultate pe categorii, feedback cald fără pedepse. Catalog extins la **58 ID-uri auditate: 55 integrate și 3 parțiale**; detalii în `docs/audit-task-003-activitati.md`.
 
 - **3–4 (Gabriel):** Cuvintele magice, Împărțim și ne jucăm, Cine ne ajută în oraș?
 - **5–6 (David):** Semaforul și trecerea (semafor vizual), Reciclăm împreună (sortare în 4 pubele), Prietenul bun.
@@ -149,13 +149,10 @@ Sub-modul în Lumea Aventurilor (card „Micii Cetățeni”, fără intrare nou
 
 ## 5. Etapele următoare, în ordine
 
-### 5.1 Integrarea interfeței Juno (imediat)
-1. Deschidere PR `aventurio-interfata-juno` → `main` pentru verdict CI complet (audit, typecheck, unitare, build, PWA, e2e).
-2. Revizuire vizuală pe telefon real (hartă, insule, zi/noapte, navigare) înainte de merge.
-3. Merge doar cu CI verde; deploy live doar prin procedura controlată (§8), după acceptanța vizuală.
-4. După merge: ștergerea ramurilor vechi integrate (67–74) doar cu acord explicit; prototipul rămâne în repo ca referință sau se arhivează.
+### 5.1 Integrarea interfeței Juno — ✅ INTEGRATĂ ÎN MAIN
+Interfața Juno este deja în `main`. PR-urile #61, #64 și #65 au trecut CI pe ramurile lor și sunt integrate. Rămân verificarea CI după ultimul merge și acceptanța manuală pe telefon; publicarea se face separat, numai prin procedura controlată (§8).
 
-### 5.2 Dificultate după ghid/vârstă — ✅ FĂCUT (2027-01-01, pe ramura `aventurio-interfata-juno`)
+### 5.2 Dificultate după ghid/vârstă — ✅ INTEGRATĂ ÎN MAIN (2027-01-01)
 Categorii aliniate benzilor curriculumului, mapate pe ghizi (`src/domain/ageCategories.ts`): **Gabriel = 3–4 ani (early), David = 5–6 ani (preschool), Liana = 7+ ani (categoria primary 7–10 și traseul de curriculum 11–12, același ghid)**. Ghidul ales e categoria activă, citită la intrarea în activitate; dacă niciun ghid nu a fost ales vreodată, vârsta profilului activ sugerează ghidul inițial (sugestie, nu forțare — alegerea manuală nu e niciodată suprascrisă). Insignă discretă RO/EN în Jocuri și Învățare arată categoria; hub-ul de învățare pornește pe grupa ghidului. Fără cronometru pedepsitor la nicio vârstă; progresul/stelele/profilele/PIN-ul neatinse.
 
 | Activitate | Gabriel 3–4 | David 5–6 | Liana 7+ |
