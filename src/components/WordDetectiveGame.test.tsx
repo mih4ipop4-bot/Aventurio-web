@@ -1,32 +1,26 @@
 import {beforeEach,describe,expect,it} from 'vitest'
-import {render,screen,waitFor} from '@testing-library/react'
+import {render,screen} from '@testing-library/react'
 import {WordDetectiveGame} from './WordDetectiveGame'
-import {profileRepository} from '../data/profileRepository'
-import {db} from '../data/db'
 import {useAppStore} from '../state/useAppStore'
+import {GUIDE_STORAGE_KEY} from '../domain/ageCategories'
 import i18n from '../i18n'
-beforeEach(async()=>{await db.profiles.clear();useAppStore.setState({activeProfileId:null,language:'ro',soundEnabled:false});await i18n.changeLanguage('ro')})
-describe('age-adaptive Word Detective',()=>{
- async function selectAge(age:number){const now=new Date().toISOString();await profileRepository.save({id:'age-test',name:'Explorator',age,avatar:'🌟',createdAt:now,updatedAt:now});useAppStore.setState({activeProfileId:'age-test'})}
- it('offers three simple rounds to children aged 3–4',async()=>{
-  await selectAge(4)
+beforeEach(async()=>{localStorage.clear();useAppStore.setState({activeProfileId:null,language:'ro',soundEnabled:false});await i18n.changeLanguage('ro')})
+describe('age-adaptive Word Detective (guide category)',()=>{
+ it('offers three simple rounds with Gabriel (3–4)',()=>{
+  localStorage.setItem(GUIDE_STORAGE_KEY,'gabriel')
   render(<WordDetectiveGame/>)
-  await waitFor(()=>expect(screen.getByText(/Runda 1\/3/)).toBeInTheDocument())
+  expect(screen.getByText(/Runda 1\/3/)).toBeInTheDocument()
+  expect(screen.getByText(/3–4 ani/)).toBeInTheDocument()
  })
- it('offers five rounds to children aged 5–6',async()=>{
-  await selectAge(6)
+ it('offers five rounds with David (5–6)',()=>{
+  localStorage.setItem(GUIDE_STORAGE_KEY,'david')
   render(<WordDetectiveGame/>)
-  await waitFor(()=>expect(screen.getByText(/Runda 1\/5/)).toBeInTheDocument())
+  expect(screen.getByText(/Runda 1\/5/)).toBeInTheDocument()
  })
- it('offers seven rounds to children aged 7–10',async()=>{
-  await selectAge(8)
+ it('offers seven rounds with Liana (7+)',()=>{
+  localStorage.setItem(GUIDE_STORAGE_KEY,'liana')
   render(<WordDetectiveGame/>)
-  await waitFor(()=>expect(screen.getByText(/Runda 1\/7/)).toBeInTheDocument())
- })
- it('offers all nine advanced rounds to children aged 11–12',async()=>{
-  await selectAge(12)
-  render(<WordDetectiveGame/>)
-  await waitFor(()=>expect(screen.getByText(/11–12 ani/)).toBeInTheDocument())
-  expect(screen.getByText(/Runda 1\/9/)).toBeInTheDocument()
+  expect(screen.getByText(/Runda 1\/7/)).toBeInTheDocument()
+  expect(screen.getByText(/7\+ ani/)).toBeInTheDocument()
  })
 })
