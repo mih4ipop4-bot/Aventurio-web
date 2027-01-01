@@ -4,6 +4,7 @@ import {useTranslation} from 'react-i18next'
 import {settingsRepository} from '../data/settingsRepository'
 import {characters} from '../domain/characters'
 import {readGuideId} from '../domain/ageCategories'
+import {effectiveLimitMinutes} from '../domain/platformPhase2'
 function localDayKey(){const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}
 function readLocalStorage(key:string):{ok:boolean;value:string|null}{try{return{ok:true,value:window.localStorage.getItem(key)}}catch{return{ok:false,value:null}}}
 function writeLocalStorage(key:string,value:string):boolean{try{window.localStorage.setItem(key,value);return true}catch{return false}}
@@ -20,7 +21,7 @@ export function ScreenTimeGuard({children,tickIntervalMs=60_000}:{children:React
   const reconcileUsage=()=>{const currentDay=localDayKey();if(currentDay!==day){day=currentDay;fallbackMinutes=0}const stored=readLocalStorage(key());if(!stored.ok)storageAvailable=false;else fallbackMinutes=Number(stored.value??0);setMinutes(fallbackMinutes)}
   const releaseLeader=()=>{const stored=readLocalStorage(leaseKey());if(!stored.ok){storageAvailable=false;return}try{const lease=JSON.parse(stored.value??'null');if(lease?.owner===tabId.current&&!removeLocalStorage(leaseKey()))storageAvailable=false}catch{if(!removeLocalStorage(leaseKey()))storageAvailable=false}}
   const leaseDuration=Math.max(tickIntervalMs*2,1000)
-  const load=async()=>{const settings=await settingsRepository.get();if(!cancelled)setLimit(settings.dailyLimitMinutes)}
+  const load=async()=>{const settings=await settingsRepository.get();if(!cancelled)setLimit(effectiveLimitMinutes(settings))}
   reconcileUsage()
   void load()
   const refresh=()=>void load()
