@@ -1,8 +1,8 @@
 import {useEffect,useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {progressRepository} from '../data/progressRepository'
-import {profileRepository} from '../data/profileRepository'
 import {useAppStore} from '../state/useAppStore'
+import {activeAgeCategory} from '../domain/ageCategories'
 import {playUiSound} from '../utils/sound'
 
 const rounds=[
@@ -20,13 +20,13 @@ const rounds=[
 ]
 export function WordDetectiveGame(){
  const{i18n}=useTranslation(),english=i18n.resolvedLanguage?.startsWith('en')??false
- const[round,setRound]=useState(0),[choice,setChoice]=useState<number|null>(null),[score,setScore]=useState(0),[finished,setFinished]=useState(false),[age,setAge]=useState<number|null>(null)
+ const[round,setRound]=useState(0),[choice,setChoice]=useState<number|null>(null),[score,setScore]=useState(0),[finished,setFinished]=useState(false)
  const activeProfileId=useAppStore(s=>s.activeProfileId),soundEnabled=useAppStore(s=>s.soundEnabled)
- useEffect(()=>{let cancelled=false;if(!activeProfileId){setAge(null);return()=>{cancelled=true}}void profileRepository.list().then(profiles=>{if(!cancelled)setAge(profiles.find(profile=>profile.id===activeProfileId)?.age??null)}).catch(()=>{if(!cancelled)setAge(null)});return()=>{cancelled=true}},[activeProfileId])
- useEffect(()=>{setRound(0);setChoice(null);setScore(0);setFinished(false)},[age,activeProfileId])
- const activeRounds=age===null?rounds:age<=4?rounds.slice(0,3):age<=6?rounds.slice(0,5):age<=10?rounds.slice(0,7):rounds
- const ageBand=age===null?'general':age<=4?'early':age<=6?'preschool':age<=10?'primary':'older'
- const ageLabel=age===null?'':english?` • Ages ${age<=4?'3–4':age<=6?'5–6':age<=10?'7–10':'11–12'}`:` • ${age<=4?'3–4 ani':age<=6?'5–6 ani':age<=10?'7–10 ani':'11–12 ani'}`
+ useEffect(()=>{setRound(0);setChoice(null);setScore(0);setFinished(false)},[activeProfileId])
+ const category=activeAgeCategory()
+ const activeRounds=rounds.slice(0,category.params.detectiveRounds)
+ const ageBand=category.id
+ const ageLabel=english?` • ${category.labelEn}`:` • ${category.labelRo}`
  const current=activeRounds[round],correct=choice===current.answer
  function select(index:number){if(choice!==null||finished)return;setChoice(index);const ok=index===current.answer;playUiSound(soundEnabled,ok?'success':'tap');if(ok){const next=score+1;setScore(next);if(next===activeRounds.length&&activeProfileId)void progressRepository.recordCompletion(activeProfileId,`word-detective-${ageBand}`,100)}}
  function advance(){if(!correct)return;if(round===activeRounds.length-1){setFinished(true);return}setRound(value=>value+1);setChoice(null)}

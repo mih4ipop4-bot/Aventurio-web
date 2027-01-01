@@ -26,6 +26,8 @@ export const AppSettingsSchema = z.object({
   voiceEnabled: z.boolean().default(true),
   reducedMotion: z.boolean().default(false),
   dailyLimitMinutes: z.number().int().min(0).max(240).default(60),
+  schoolDayLimitMinutes: z.number().int().min(0).max(240).optional(),
+  weekendLimitMinutes: z.number().int().min(0).max(240).optional(),
   parentPinSalt: z.string().optional(),
   parentPinHash: z.string().optional()
 })

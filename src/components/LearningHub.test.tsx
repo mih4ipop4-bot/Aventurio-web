@@ -17,6 +17,7 @@ describe('learning hub',()=>{
  })
  it('shows all four age-specific curriculum paths when all ages are selected',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
+  fireEvent.change(await screen.findByLabelText(/alege grupa de vârstă/i),{target:{value:'all'}})
   for (const age of [/3–4 ani/, /5–6 ani/, /7–10 ani/, /11–12 ani/]) {
    expect(screen.getAllByText(age).some(element=>element.classList.contains('eyebrow'))).toBe(true)
   }
@@ -36,6 +37,7 @@ describe('learning hub',()=>{
  })
  it('includes age-adaptive science and geography discovery',async()=>{
   render(<MemoryRouter initialEntries={['/invatare']}><App/></MemoryRouter>)
+  fireEvent.change(await screen.findByLabelText(/alege grupa de vârstă/i),{target:{value:'all'}})
   expect(await screen.findAllByRole('heading',{name:/exploratori de știință și geografie/i})).toHaveLength(4)
   expect(screen.getAllByRole('button',{name:'Geografie'})).toHaveLength(4)
  })

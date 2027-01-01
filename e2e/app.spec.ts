@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 test('completes a full age-adapted learning mission', async ({ page }) => {
   await page.goto('./')
   await page.getByRole('link', { name: /Învățare/i }).click()
+  await page.getByLabel('Alege grupa de vârstă').selectOption('early')
 
   const curriculum = page.locator('.curriculum-path').first()
   await expect(curriculum.getByRole('heading', { name: 'Misiuni și niveluri' })).toBeVisible()
@@ -48,7 +49,8 @@ test('completes a full age-adapted learning mission', async ({ page }) => {
 
 test('switches the learning path to English', async ({ page }) => {
   await page.goto('invatare')
-  await page.getByRole('button', { name: 'EN' }).click()
+  await page.getByRole('button', { name: 'EN', exact: true }).click()
+  await page.getByLabel('Choose an age group').selectOption('early')
   const curriculum = page.locator('.curriculum-path').first()
   await expect(curriculum.getByRole('heading', { name: 'Missions and levels' })).toBeVisible()
   await curriculum.getByRole('button', { name: 'Start' }).click()
@@ -80,6 +82,7 @@ test('keeps the learning path usable on narrow phone and tablet viewports', asyn
     await page.setViewportSize(viewport)
     await page.goto('./')
     await page.getByRole('link', { name: /Învățare/i }).click()
+    await page.getByLabel('Alege grupa de vârstă').selectOption('early')
 
     const curriculum = page.locator('.curriculum-path').first()
     await expect(curriculum.getByRole('heading', { name: 'Misiuni și niveluri' })).toBeVisible()
@@ -316,7 +319,7 @@ test('keeps the daily screen-time alert accessible and non-dismissible by keyboa
   await page.getByLabel('Confirmă PIN-ul').fill('1234')
   await page.getByRole('button', { name: 'Salvează PIN-ul' }).click()
   await expect(page.getByRole('heading', { name: 'Zona părinților' })).toBeVisible()
-  await page.locator('.parent-settings select').selectOption('15')
+  await page.getByLabel('Timp zilnic de utilizare').selectOption('15')
   await page.getByRole('button', { name: 'Blochează zona părinților' }).click()
 
   await page.evaluate(() => {

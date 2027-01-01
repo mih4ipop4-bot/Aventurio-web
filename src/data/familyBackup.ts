@@ -29,7 +29,7 @@ export type FamilyBackup=z.infer<typeof FamilyBackupSchema>
 export function parseFamilyBackup(value:unknown):FamilyBackup{return FamilyBackupSchema.parse(value)}
 export async function createFamilyBackup():Promise<FamilyBackup>{
  const [profiles,progress,settings]=await Promise.all([db.profiles.toArray(),db.progress.toArray(),settingsRepository.get()])
- const safeSettings={language:settings.language,soundEnabled:settings.soundEnabled,voiceEnabled:settings.voiceEnabled,reducedMotion:settings.reducedMotion,dailyLimitMinutes:settings.dailyLimitMinutes}
+ const safeSettings={language:settings.language,soundEnabled:settings.soundEnabled,voiceEnabled:settings.voiceEnabled,reducedMotion:settings.reducedMotion,dailyLimitMinutes:settings.dailyLimitMinutes,schoolDayLimitMinutes:settings.schoolDayLimitMinutes,weekendLimitMinutes:settings.weekendLimitMinutes}
  return parseFamilyBackup({format:'aventurio-family-backup',version:1,exportedAt:new Date().toISOString(),profiles,progress,settings:safeSettings})
 }
 export async function restoreFamilyBackup(value:unknown):Promise<{profileCount:number;activityCount:number}>{
