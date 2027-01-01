@@ -27,11 +27,11 @@ export type ExplorerStars = {
 
 const islandPrefixes: Array<[IslandId, string[]]> = [
   ['adventure', ['adventure-']],
-  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory']],
-  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system']],
+  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory', 'odd-one-out']],
+  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system', 'animal-sounds', 'clap-syllables', 'abacus-math', 'telling-time']],
   ['creative', ['creative-']],
-  ['stories', ['story-']],
-  ['faith', ['faith-']]
+  ['stories', ['story-', 'hedgehog-leaf', 'maya-bee']],
+  ['faith', ['faith-', 'who-made-sun', 'kindness-shared']]
 ]
 
 export function islandForActivity(activityId: string): IslandId | null {
