@@ -9,6 +9,9 @@ import { useAppStore } from '../state/useAppStore'
 import { CharacterCard } from './CharacterCard'
 import { ReadAloudButton } from './ReadAloudButton'
 import { GUIDE_STORAGE_KEY, guideForAge, readGuideId } from '../domain/ageCategories'
+import { DailyAdventure, ExplorerPassport } from './PlatformPhase2'
+import { islandGlow } from '../domain/platformPhase2'
+import type { ActivityProgress } from '../domain/models'
 import './JunoHome.css'
 
 type GuideId = AventurioCharacter['id']
@@ -42,6 +45,8 @@ export function JunoHome() {
   const activeProfileId = useAppStore((state) => state.activeProfileId)
   const [stars, setStars] = useState<ExplorerStars | null>(null)
   const [profileName, setProfileName] = useState<string | null>(null)
+  const [progressList, setProgressList] = useState<ActivityProgress[] | null>(null)
+  const [progressTick, setProgressTick] = useState(0)
 
   // Explorer stars come from the active profile's real progress records;
   // without an active profile nothing is invented or shown as a number.
@@ -49,11 +54,12 @@ export function JunoHome() {
     let cancelled = false
     setStars(null)
     setProfileName(null)
-    if (!activeProfileId) return
+    if (!activeProfileId) { setProgressList(null); return }
     void Promise.all([progressRepository.listForProfile(activeProfileId), profileRepository.list()])
       .then(([progress, profiles]) => {
         if (cancelled) return
         setStars(explorerStars(progress))
+        setProgressList(progress)
         const profile = profiles.find((item) => item.id === activeProfileId)
         setProfileName(profile?.name ?? null)
         // Initial suggestion only: if no guide was ever chosen, start from
@@ -62,7 +68,7 @@ export function JunoHome() {
       })
       .catch(() => { if (!cancelled) setStars(null) })
     return () => { cancelled = true }
-  }, [activeProfileId, guideWasChosen])
+  }, [activeProfileId, guideWasChosen, progressTick])
 
   useEffect(() => {
     try { window.localStorage.setItem(GUIDE_KEY, guideId) } catch { /* preference only */ }
@@ -125,6 +131,8 @@ export function JunoHome() {
         </div>
       </section>
 
+      <DailyAdventure guideId={guideId} profileId={activeProfileId} progress={progressList} onCompleted={() => setProgressTick((tick) => tick + 1)} />
+
       <section className="juno-map" id="harta" aria-labelledby="juno-map-heading">
         <h2 id="juno-map-heading">{t('homePage.worldTitle')}</h2>
         <p className="juno-map-hint">{t('homeJuno.mapHint')} <ReadAloudButton text={t('homeJuno.mapHint')} /></p>
@@ -133,7 +141,7 @@ export function JunoHome() {
         </svg>
         <div className="juno-islands">
           {islands.map((island, index) => (
-            <Link key={island.path} className={`juno-island ${island.tone} island-${index + 1}`} to={island.path}>
+            <Link key={island.path} className={`juno-island ${island.tone} island-${index + 1} glow-${islandGlow(stars?.byIsland[island.id] ?? 0)}`} to={island.path}>
               <span className="juno-island-icon" aria-hidden="true">{island.icon}</span>
               <span className="juno-island-copy">
                 <strong>{t(island.titleKey)}</strong>
@@ -147,6 +155,8 @@ export function JunoHome() {
           ))}
         </div>
       </section>
+
+      <ExplorerPassport progress={progressList} profileName={profileName} totalStars={stars?.total ?? 0} />
 
       <section className="characters-section juno-team" aria-labelledby="juno-characters-heading">
         <h2 id="juno-characters-heading">{t('homePage.friendsTitle')}</h2>
