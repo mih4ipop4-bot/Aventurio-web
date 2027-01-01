@@ -507,6 +507,7 @@ for (const journey of guideJourneys) {
     // Select the guide explicitly on the home map (never rely on the
     // default or on the profile-age suggestion).
     await page.goto('./')
+    await page.locator('details.juno-home-more > summary').click()
     const guidePicker = page.getByRole('group', { name: 'Alege ghidul tău' })
     const guideButton = guidePicker.getByRole('button', { name: journey.guide, exact: true })
     await guideButton.click()
@@ -546,6 +547,7 @@ for (const journey of guideJourneys) {
     await page.reload()
     await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
     await page.goto('./')
+    await page.locator('details.juno-home-more > summary').click()
     await expect(guidePicker.getByRole('button', { name: journey.guide, exact: true })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('.juno-stars-total')).toContainText('⭐ 3')
     await expect(page.locator('.juno-stars-counter')).toContainText('Ai strâns 3 stele de explorator!')
@@ -560,6 +562,7 @@ for (const journey of guideJourneys) {
 test('keeps the guide picker and character path usable on a narrow phone without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('./')
+  await page.locator('details.juno-home-more > summary').click()
   const guidePicker = page.getByRole('group', { name: 'Alege ghidul tău' })
   const path = page.locator('.character-path')
   for (const { guide, pathHeading } of guideJourneys) {
