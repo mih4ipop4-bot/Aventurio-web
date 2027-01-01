@@ -96,6 +96,21 @@ Pe vârste (ȚINTĂ de acoperire la lansare):
 - **7 ani:** cel puțin 10 activități (citire scurtă, adunări, logică, detectiv de cuvinte, misiuni).
 - 8–12 ani: conținutul curriculum existent rămâne, fără investiție nouă înainte de lansare.
 
+### 4.4 Inventar pe ramuri — activități din celelalte ramuri (FAPT, verificat 2027-01-01)
+
+Întrebare verificată: conțin celelalte ramuri activități/jocuri care lipsesc din `aventurio-interfata-juno` și ar trebui adaptate aici? **Răspuns: nu.** Comparație de arbore de fișiere + conținut (blob-uri) între ramura Juno (131 fișiere) și toate celelalte 19 ramuri remote, plus ID-urile de activități înregistrate în progres:
+
+| Ramură | Fișiere lipsă față de Juno | Activități lipsă | Explicație |
+|---|---|---|---|
+| `main` | 0 | 0 | Ramura Juno pornește din main; diferențele sunt îmbunătățirile Juno (interfață, personaje, stele, vârste, credință) |
+| `aventurio-development` | 0 | 0 | Integrat în main; versiuni mai vechi ale acelorași activități |
+| `aventurio-stage-67…74` (16 ramuri: backup, profile, offline, audit, worklog) | 0 | 0 | Integrate prin PR-uri squash (#39–#54); conțin aceleași activități în versiuni mai vechi și muncă de date/securitate, nu jocuri noi |
+| `aventurio-stage-75-encryption-architecture` | 0 | 0 | Doar criptare/securitate, fără activități; rămâne decizie separată (§5.5) |
+
+Dovezi: niciun fișier (de niciun tip) de pe altă ramură nu lipsește din ramura Juno; niciun ID de activitate din progres nu există pe altă ramură fără să existe pe Juno; cataloagele de conținut (`learningContent`, `curriculum`, `tracing`, `drawingProjects`) sunt identice peste tot. Versiunile „unice" ale unor fișiere pe ramurile vechi (ex. `AdventureWorld`, `CharacterCard`, `ParentDashboard`) sunt stări anterioare integrării în main, nu conținut mai bogat — aducerea lor ar regresa aplicația.
+
+Concluzie: tot conținutul de activități al repo-ului e deja pe ramura Juno, prin main. Activitățile noi de la lansare (§4.3) se creează noi (inspirate din prototip), nu se recuperează din ramuri. Ramurile vechi 67–74 pot fi șterse fără pierdere, la decizia proprietarului.
+
 ## 5. Etapele următoare, în ordine
 
 ### 5.1 Integrarea interfeței Juno (imediat)
