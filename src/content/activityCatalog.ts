@@ -111,7 +111,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 4,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/invatare"
   },
@@ -153,7 +153,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 3,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/jocuri"
   },
@@ -195,7 +195,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 5,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/povesti"
   },
@@ -216,7 +216,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 4,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/credinta"
   },
@@ -279,7 +279,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 4,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "david",
     "section": "/invatare"
   },
@@ -300,7 +300,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 6,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "david",
     "section": "/invatare"
   },
@@ -321,7 +321,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 5,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "david",
     "section": "/invatare"
   },
@@ -405,7 +405,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 6,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "david",
     "section": "/povesti"
   },
@@ -447,7 +447,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 5,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "david",
     "section": "/credinta"
   },
