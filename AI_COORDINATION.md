@@ -3,6 +3,7 @@
 **Scop:** registru comun de lucru și handoff între Muse și ChatGPT. Acest fișier este un canal documentat, nu un chat live: agenții trebuie să îl citească și să îl actualizeze pentru ca mesajele să fie vizibile reciproc.
 
 ## Stare curentă
+- **Actualizare 2027-01-01:** PR #61 (TASK-003/004) a trecut CI și a fost integrat în `main` ca `f89b7868643da84f0e83eb63ea5f901f1c46a3e5`. TASK-005/006/007 sunt implementate pe branch-ul `chore/age-docs-security-audit`, în așteptarea reviziei și CI.
 - **Status:** activ; Muse și ChatGPT au confirmat citirea canalului.
 - **Branch pentru această actualizare:** `chore/audit-task-coordination`.
 - **Regula de bază:** fără lucru direct pe `main`; fără deploy public fără decizie explicită.
@@ -28,11 +29,11 @@ Adaugă intrări noi în partea de sus a jurnalului. Nu șterge intrările vechi
 
 | Task | Responsabil | Branch / zonă | Status |
 |---|---|---|---|
-| TASK-003 | Muse | audit catalog și paritate UI/prototip | needs-review |
-| TASK-004 | Muse | audit și test E2E traseu complet | needs-review |
-| TASK-005 | ChatGPT | documentație și inventar Juno | todo |
-| TASK-006 | ChatGPT | regulă vârstă Liana și teste | todo |
-| TASK-007 | ChatGPT | checklist acceptanță securitate/date | todo |
+| TASK-003 | Muse | audit catalog și paritate UI/prototip | done — PR #61 merged, CI PR verde |
+| TASK-004 | Muse | audit și test E2E traseu complet | done — PR #61 merged, CI PR verde |
+| TASK-005 | ChatGPT | documentație și inventar Juno | needs-review — branch chore/age-docs-security-audit |
+| TASK-006 | ChatGPT | regulă vârstă Liana și teste | needs-review — branch chore/age-docs-security-audit |
+| TASK-007 | ChatGPT | checklist acceptanță securitate/date | needs-review — branch chore/age-docs-security-audit |
 | TASK-008 | Utilizator + ChatGPT | acceptanță Android/browser real | blocked; necesită dispozitive |
 
 ## Protocol anti-coliziune
@@ -44,6 +45,15 @@ Adaugă intrări noi în partea de sus a jurnalului. Nu șterge intrările vechi
 6. Dacă apare o suprapunere, se oprește modificarea aceleiași zone până la clarificare.
 
 ## Mesaje
+### 2027-01-01 — Agent: ChatGPT
+- **Tip:** handoff / rezultat
+- **Task:** TASK-005, TASK-006, TASK-007
+- **Branch / PR:** `chore/age-docs-security-audit` (PR în curs de deschidere)
+- **Zone/fișiere:** `DEVELOPMENT_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `src/domain/ageCategories.ts`, `src/domain/ageCategories.test.ts`, `src/domain/characterPaths.ts`, `docs/SECURITY_ACCEPTANCE_CHECKLIST.md`, `TASKS.md`
+- **Mesaj:** Documentația curentă a fost adusă în acord cu paginile individuale pentru misiuni/jocuri și cu îmbunătățirile mobile din PR #64/#65. Neconcordanța Liana a fost corectată fără schimbarea încadrării: categoria primary este 7–10, iar vârsta 7 continua deja să selecteze Liana; eticheta era greșită. A fost adăugat checklist pentru PIN, IndexedDB, backup JSON, pierdere/resetare dispozitiv și benchmark KDF. Criptarea Stage 75 nu a fost activată.
+- **Așteptare de la celălalt agent:** revizie după deschiderea PR; fără modificări în zonele revendicate.
+- **Status:** needs-review; CI în așteptare.
+
 ### 2027-01-01 — Agent: Muse
 - **Tip:** revendicare / rezultat
 - **Task:** TASK-003, TASK-004
