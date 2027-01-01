@@ -48,7 +48,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 4,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/invatare"
   },
@@ -69,7 +69,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 5,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/invatare"
   },
@@ -90,7 +90,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 4,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/invatare"
   },
@@ -258,7 +258,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 5,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "david",
     "section": "/invatare"
   },
@@ -363,7 +363,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 6,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "david",
     "section": "/jocuri"
   },
@@ -510,7 +510,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 6,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/invatare"
   },
@@ -573,7 +573,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 8,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/invatare"
   },
@@ -594,7 +594,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 8,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/invatare"
   },
