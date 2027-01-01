@@ -43,9 +43,9 @@ describe('activityCatalog', () => {
 
   it('counts activities per track and module', () => {
     const byAge = Object.fromEntries(ageGroups.map((g) => [g, activityCatalog.filter((a) => a.ageGroup === g).length]))
-    expect(byAge).toEqual({ '3-4': 9, '5-6': 11, '7-10': 13, '11-12': 12 })
+    expect(byAge).toEqual({ '3-4': 12, '5-6': 14, '7-10': 17, '11-12': 15 })
     const byModule = Object.fromEntries(modules.map((m) => [m, activityCatalog.filter((a) => a.module === m).length]))
-    expect(byModule).toEqual({ learning: 22, games: 8, adventures: 3, stories: 4, creative: 4, faith: 4 })
-    expect(activityCatalog).toHaveLength(45)
+    expect(byModule).toEqual({ learning: 22, games: 8, adventures: 16, stories: 4, creative: 4, faith: 4 })
+    expect(activityCatalog).toHaveLength(58)
   })
 })
