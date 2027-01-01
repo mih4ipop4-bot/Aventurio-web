@@ -7,7 +7,11 @@ describe('learning library',()=>{
    expect(traceLessons.some(lesson=>lesson.minAge<=group.max&&lesson.maxAge>=group.min)).toBe(true)
   }
  })
- it('makes all 31 Romanian letters available to learners aged 5-6',()=>{\n  const preschool=traceLessons.filter(lesson=>lesson.minAge<=6&&lesson.maxAge>=5).map(lesson=>lesson.character)\n  expect(preschool).toEqual(expect.arrayContaining('AĂÂBCDEFGHIÎJKLMNOPQRSȘTȚUVWXYZ'.split('')))\n })\n it('provides age-appropriate advanced lessons for older learners',()=>{
+ it('makes all 31 Romanian letters available to learners aged 5-6',()=>{
+  const preschool=traceLessons.filter(lesson=>lesson.minAge<=6&&lesson.maxAge>=5).map(lesson=>lesson.character)
+  expect(preschool).toEqual(expect.arrayContaining('AĂÂBCDEFGHIÎJKLMNOPQRSȘTȚUVWXYZ'.split('')))
+ })
+ it('provides age-appropriate advanced lessons for older learners',()=>{
   const older=traceLessons.filter(lesson=>lesson.minAge<=12&&lesson.maxAge>=11)
   expect(older.map(lesson=>lesson.character)).toEqual(expect.arrayContaining(['M','S','2','5']))
  })
