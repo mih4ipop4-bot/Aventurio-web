@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { characters, type AventurioCharacter } from '../domain/characters'
+import { explorerStars, type ExplorerStars, type IslandId } from '../domain/explorerStars'
+import { progressRepository } from '../data/progressRepository'
+import { profileRepository } from '../data/profileRepository'
+import { useAppStore } from '../state/useAppStore'
 import { CharacterCard } from './CharacterCard'
 import './JunoHome.css'
 
@@ -11,12 +15,12 @@ const GUIDE_KEY = 'aventurio-juno-guide'
 const NIGHT_KEY = 'aventurio-juno-night'
 
 const islands = [
-  { path: '/aventuri', icon: '🌈', titleKey: 'world.adventureTitle', detailKey: 'world.adventureDetail', tone: 'peach' },
-  { path: '/jocuri', icon: '🧩', titleKey: 'world.gamesTitle', detailKey: 'world.gamesDetail', tone: 'blue' },
-  { path: '/invatare', icon: '📚', titleKey: 'world.learningTitle', detailKey: 'world.learningDetail', tone: 'green' },
-  { path: '/atelier', icon: '🎨', titleKey: 'world.creativeTitle', detailKey: 'world.creativeDetail', tone: 'pink' },
-  { path: '/povesti', icon: '✨', titleKey: 'world.storiesTitle', detailKey: 'world.storiesDetail', tone: 'lavender' },
-  { path: '/credinta', icon: '🌟', titleKey: 'world.faithTitle', detailKey: 'world.faithDetail', tone: 'gold' }
+  { id: 'adventure' as IslandId, path: '/aventuri', icon: '🌈', titleKey: 'world.adventureTitle', detailKey: 'world.adventureDetail', tone: 'peach' },
+  { id: 'games' as IslandId, path: '/jocuri', icon: '🧩', titleKey: 'world.gamesTitle', detailKey: 'world.gamesDetail', tone: 'blue' },
+  { id: 'learning' as IslandId, path: '/invatare', icon: '📚', titleKey: 'world.learningTitle', detailKey: 'world.learningDetail', tone: 'green' },
+  { id: 'creative' as IslandId, path: '/atelier', icon: '🎨', titleKey: 'world.creativeTitle', detailKey: 'world.creativeDetail', tone: 'pink' },
+  { id: 'stories' as IslandId, path: '/povesti', icon: '✨', titleKey: 'world.storiesTitle', detailKey: 'world.storiesDetail', tone: 'lavender' },
+  { id: 'faith' as IslandId, path: '/credinta', icon: '🌟', titleKey: 'world.faithTitle', detailKey: 'world.faithDetail', tone: 'gold' }
 ]
 
 function readGuide(): GuideId {
@@ -36,6 +40,26 @@ export function JunoHome() {
   const [guideId, setGuideId] = useState<GuideId>(readGuide)
   const [night, setNight] = useState<boolean>(readNight)
   const guide = characters.find((character) => character.id === guideId) ?? characters[0]
+  const activeProfileId = useAppStore((state) => state.activeProfileId)
+  const [stars, setStars] = useState<ExplorerStars | null>(null)
+  const [profileName, setProfileName] = useState<string | null>(null)
+
+  // Explorer stars come from the active profile's real progress records;
+  // without an active profile nothing is invented or shown as a number.
+  useEffect(() => {
+    let cancelled = false
+    setStars(null)
+    setProfileName(null)
+    if (!activeProfileId) return
+    void Promise.all([progressRepository.listForProfile(activeProfileId), profileRepository.list()])
+      .then(([progress, profiles]) => {
+        if (cancelled) return
+        setStars(explorerStars(progress))
+        setProfileName(profiles.find((profile) => profile.id === activeProfileId)?.name ?? null)
+      })
+      .catch(() => { if (!cancelled) setStars(null) })
+    return () => { cancelled = true }
+  }, [activeProfileId])
 
   useEffect(() => {
     try { window.localStorage.setItem(GUIDE_KEY, guideId) } catch { /* preference only */ }
@@ -57,6 +81,20 @@ export function JunoHome() {
         <div className="juno-guide-row">
           <div className="juno-guide-face" aria-hidden="true">{guide.emoji}</div>
           <p className="juno-bubble" role="status">{t(`homeJuno.greeting.${guide.id}`)}</p>
+        </div>
+        <div className="juno-stars-counter" aria-live="polite" aria-label={t('homeJuno.starsLabel')}>
+          {!activeProfileId ? (
+            <Link className="juno-stars-empty" to="/parinti">⭐ {t('homeJuno.starsNoProfile')}</Link>
+          ) : stars === null ? (
+            <span className="juno-stars-empty">⭐ {t('homeJuno.starsLoading')}</span>
+          ) : stars.total === 0 ? (
+            <span className="juno-stars-empty">⭐ {t('homeJuno.starsZero', { name: profileName ?? '' })}</span>
+          ) : (
+            <>
+              <span className="juno-stars-total">⭐ {stars.total}</span>
+              <span className="juno-stars-text">{t(stars.total === 1 ? 'homeJuno.starsOne' : 'homeJuno.starsMany', { name: profileName ?? '', count: stars.total })}</span>
+            </>
+          )}
         </div>
         <div className="juno-controls">
           <div className="juno-guide-picker" role="group" aria-label={t('homeJuno.chooseGuide')}>
@@ -97,6 +135,9 @@ export function JunoHome() {
                 <strong>{t(island.titleKey)}</strong>
                 <small>{t(island.detailKey)}</small>
               </span>
+              {stars !== null && stars.byIsland[island.id] > 0 && (
+                <span className="juno-island-stars" aria-label={t('homeJuno.islandStars', { count: stars.byIsland[island.id] })}>⭐ {stars.byIsland[island.id]}</span>
+              )}
               <span className="card-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
