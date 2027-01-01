@@ -113,19 +113,19 @@ Concluzie: tot conținutul de activități al repo-ului e deja pe ramura Juno, p
 
 ### 4.5 Catalogul de activități bilingve (sursa activităților noi, 2027-01-01)
 
-Catalogul amplu furnizat de Mihai e structurat în cod la `src/content/activityCatalog.ts` (45 de activități, schema lui: id, ageGroup, module, level, title/objective RO+EN, mechanic, starsReward 3, estimatedMinutes, offlineReady; extins minimal cu status existing/partial/new față de aplicația reală, guide și section). Validat prin `src/content/activityCatalog.test.ts` (id-uri unice, RO/EN complete, valori valide, numărători). **Catalogul e doar date — activitățile partial/new nu sunt implementate prin acest fișier.**
+Catalogul amplu furnizat de Mihai e structurat în cod la `src/content/activityCatalog.ts` (58 de activități după modulul civic §4.6, schema lui: id, ageGroup, module, level, title/objective RO+EN, mechanic, starsReward 3, estimatedMinutes, offlineReady; extins minimal cu status existing/partial/new față de aplicația reală, guide și section). Validat prin `src/content/activityCatalog.test.ts` (id-uri unice, RO/EN complete, valori valide, numărători). **Catalogul e doar date — activitățile partial/new nu sunt implementate prin acest fișier.**
 
 **Ghizi și trasee (decizia lui Mihai, 2027-01-01): Gabriel = 3–4 ani, David = 5–6 ani, Liana = 8+** — Liana acoperă traseele 7–10 și 11–12 ca o singură categorie, fără al patrulea ghid și fără categorie separată pentru 11–12. Eticheta categoriei Liana se actualizează din „7+” în „8+” și în interfață la implementare (§5.2).
 
 | Traseu | Ghid | Activități | existing | partial | new |
 |---|---|---|---|---|---|
-| 3–4 Exploratorii Mici | Gabriel | 9 | 9 | 0 | 0 |
-| 5–6 Descoperitorii | David | 11 | 11 | 0 | 0 |
-| 7–10 Căutătorii de Cunoaștere | Liana (8+) | 13 | 13 | 0 | 0 |
-| 11–12 Maieștrii Aventurii | Liana (8+) | 12 | 12 | 0 | 0 |
-| **Total** | | **45** | **45** | **0** | **0** |
+| 3–4 Exploratorii Mici | Gabriel | 12 | 12 | 0 | 0 |
+| 5–6 Descoperitorii | David | 14 | 14 | 0 | 0 |
+| 7–10 Căutătorii de Cunoaștere | Liana (8+) | 17 | 17 | 0 | 0 |
+| 11–12 Maieștrii Aventurii | Liana (8+) | 15 | 15 | 0 | 0 |
+| **Total** | | **58** | **58** | **0** | **0** |
 
-Pe module: învățare 22, jocuri 8, aventuri 3, povești 4, atelier 4, credință 4. „Existing” = echivalent jucabil azi (Memorie Mini, Trasarea Literelor, Tipare de Pădure); „partial” = mecanică sau conținut apropiat există și se extinde; „new” = de creat de la zero. Catalogul înlocuiește lista scurtă din §4.3 ca sursă a activităților noi (~14+ până la lansare se aleg din el, restul după lansare).
+Pe module: învățare 22, jocuri 8, aventuri 16 (inclusiv cele 13 civice §4.6), povești 4, atelier 4, credință 4. „Existing” = echivalent jucabil azi (Memorie Mini, Trasarea Literelor, Tipare de Pădure); „partial” = mecanică sau conținut apropiat există și se extinde; „new” = de creat de la zero. Catalogul înlocuiește lista scurtă din §4.3 ca sursă a activităților noi (~14+ până la lansare se aleg din el, restul după lansare).
 
 **Ordine recomandată de implementare:**
 1. ✅ FĂCUT (2027-01-01, lotul 1): Vânătoarea de Culori, Formele Fermecate, Trenulețul Cifrelor, Cu ce literă începe?, Memorie bilingvă, Provocarea Înmulțirii (cronometru opțional, dezactivat implicit), Harta României, Sistemul Solar — implementate în `src/components/CatalogActivities.tsx`, accesibile din hub-urile Învățare/Jocuri, progres pe id-urile din catalog, dificultate pe categorii de vârstă, RO/EN, status actualizat la `existing` în catalog. Eticheta Liana actualizată la 8+ în interfață.
@@ -133,6 +133,17 @@ Pe module: învățare 22, jocuri 8, aventuri 3, povești 4, atelier 4, credinț
 3. ✅ FĂCUT (2027-01-01, lotul 3): Podul Cifrelor (aventuri), Pictură cu Degetul: Curcubeul și Construiește o Casă din Forme (atelier ghidat, cu salvare SVG), Pizza Fracțiilor, Sudoku pentru Copii 4×4/6×6, Balanța Logică, Pilda Semănătorului, Expediția în Peșteră, Enigma Castelului — implementate în `src/components/CatalogActivities3.tsx`, accesibile din Aventuri, Atelier, Învățare, Jocuri, Povești și Colțul credinței, progres pe id-urile din catalog, dificultate pe categorii, RO/EN, status `existing` (29/45). Rămân pentru lotul 4: Detectivul de Cuvinte grid, Atelierul de Citire Carpați, Stările de Agregare, Designul unei Nave Spațiale.
 4. ✅ FĂCUT (2027-01-01, lotul 4): Detectivul de Cuvinte grid (3 teme: Ecosisteme, Spațiul Cosmic, Meserii; RO/EN după limbă), Atelierul de Citire: animale din Carpați (urs, râs, capră neagră; Adevărat/Fals + alegere multiplă), Laboratorul Stărilor de Agregare (încălzește/răcește apa: gheață→apă→vapori), Designul unei Nave Spațiale (atelier ghidat simetric, etichete EN wing/cockpit/booster, salvare SVG) — implementate în `src/components/CatalogActivities4.tsx`, accesibile din Învățare și Atelier, progres pe id-urile din catalog, dificultate pe categorii, RO/EN, status `existing` (33/45). **Traseul 7–10 e complet (13/13)**, la fel ca 3–4 și 5–6.
 5. ✅ FĂCUT (2027-01-01, traseul 11–12 complet): Calculatorul de Procente & Reduceri, Arhitectul: Arie și Perimetru (grădină vizuală pe pătrățele), Gramatica în Acțiune (părți de vorbire RO + Past Simple vs Present Continuous EN), Circuitul Electric Simplu (baterie/fire/întrerupător, conductor vs izolator), Continentele și Capitalele (indicii progresive), Algoritmi fără Cod (blocuri ÎNAINTE/STÂNGA/DREAPTA/REPETĂ ×3, robot spre stea), Stația Ecologică 2040 (5 decizii, indicatoare energie/apă/reciclare), Cuvinte Încrucișate Bilingve, Criptogramă Cifrul lui Cezar (+1/+2), Detectivii Dezinformării (3 scenarii siguranță digitală), Posterul Planetei Mele (slogan bilingv, salvare SVG), Alegeri și Responsabilitate (scenarii morale, iertare) — implementate în `src/components/CatalogActivities5.tsx`, accesibile din Învățare, Jocuri, Aventuri, Povești, Atelier și Colțul credinței, progres pe id-urile din catalog, variante mai scurte pentru Gabriel/David, RO/EN, status `existing` (**45/45 — catalogul e complet implementat**).
+
+### 4.6 Modulul de Educație Civică „Micii Cetățeni / Little Citizens” — ✅ FĂCUT (2027-01-01)
+
+Sub-modul în Lumea Aventurilor (card „Micii Cetățeni”, fără intrare nouă în meniul principal), 13 activități furnizate de Mihai, implementate în `src/components/CivicActivities.tsx`, progres pe id-uri `civic-*` (insula Aventuri), etichete RO/EN în zona părinților, dificultate pe categorii, feedback cald fără pedepse. Catalog extins la **58/58 `existing`**.
+
+- **3–4 (Gabriel):** Cuvintele magice, Împărțim și ne jucăm, Cine ne ajută în oraș?
+- **5–6 (David):** Semaforul și trecerea (semafor vizual), Reciclăm împreună (sortare în 4 pubele), Prietenul bun.
+- **7–10 (Liana 8+):** Constituția clasei (alege 5 reguli), Drepturi și responsabilități, Micii Primari (buget de stele ale orașului, fiecare proiect ≥1 stea), Urgențe și 112 (educativ, fără încurajarea apelurilor).
+- **11–12 (Liana 8+):** Votul și decizia de grup, Cetățenie digitală, Voluntariat și buget participativ (cauză + plan în 3 pași).
+- **Insigne noi în Pașaport** (14 total): Eco-Erou ♻️, Pieton Atent 🚦, Cetățean Digital 🛡️, Prieten de Nădejde 🤝 — derivate din progresul real.
+- **Misiuni offline** bifabile de părinte (sortat reciclarea, mulțumit, ajutat la masă), stare locală zilnică, stea la toate trei, fără vinovăție pentru ziua sărită.
 
 ## 5. Etapele următoare, în ordine
 
