@@ -100,6 +100,14 @@ describe('Juno home interface', () => {
     expect(progress).not.toHaveBeenCalled()
   })
 
+  it('keeps secondary progress content collapsed until requested', () => {
+    const { container } = render(<MemoryRouter><JunoHome /></MemoryRouter>)
+    const disclosure = container.querySelector('details.juno-home-more')
+    expect(disclosure).not.toBeNull()
+    expect(disclosure).not.toHaveAttribute('open')
+    expect(disclosure?.querySelector('.character-path')).not.toBeNull()
+  })
+
   it('toggles night mode', () => {
     const { container } = render(<MemoryRouter><JunoHome /></MemoryRouter>)
     fireEvent.click(screen.getByRole('button', { name: /noapte/i }))
