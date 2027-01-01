@@ -259,7 +259,7 @@ test('keeps adventure progress offline and isolated between child profiles', asy
   })
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
   await context.setOffline(true)
-  await page.getByRole('button', { name: /Culorile pădurii/ }).click()
+  await page.getByRole('link', { name: /Culorile pădurii/ }).click()
   await page.getByRole('button', { name: 'Verde' }).click()
   await expect(page.getByText(/Iarba sănătoasă este de obicei verde/)).toBeVisible()
   await page.reload()
@@ -353,7 +353,7 @@ test('keeps the expanded games and creative studio usable across phone, tablet a
     await page.setViewportSize(viewport)
     await page.goto('jocuri')
     await page.getByRole('link', { name: /Detectivul de cuvinte/ }).click()
-    await expect(page.getByRole('heading', { name: 'Detectivul de cuvinte' })).toBeVisible()
+    await expect(page.locator('.game-detail-heading h1')).toHaveText('Detectivul de cuvinte')
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
     await page.goto('atelier')
