@@ -343,6 +343,23 @@
   body.night .shape-opt{border-color:rgba(255,255,255,.3)}
   .shape-opt.right{background:#0e9f8a}
   .shape-opt.wrong{animation:shake .4s ease;border-color:#d64541}
+
+  /* ---------- pagini separate (fără scroll lung) ---------- */
+  .page.enter{animation:pageIn .38s ease both}
+  @keyframes pageIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+  .backbar{display:flex;gap:12px;flex-wrap:wrap;margin:22px auto 4px;max-width:920px}
+  .back-btn{display:inline-flex;align-items:center;gap:9px;min-height:60px;padding:12px 26px;
+    border:3px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(18,48,74,.92);color:#fff;
+    font-weight:900;font-size:1.1rem;box-shadow:var(--shadow)}
+  .back-btn:active{transform:scale(.97)}
+  .back-btn.soft{background:rgba(255,255,255,.88);color:#12304a}
+  body.night .back-btn.soft{background:rgba(22,41,77,.92);color:#f2f7ff}
+  #page-section .panel{margin-top:16px}
+  .activity-panel{margin-top:16px}
+  #page-activity .activity{margin-top:0;border-top:0;padding-top:0}
+  #page-activity .game{margin:0}
+  #page-parents .parents{margin-top:16px}
+  .dock button[aria-current="page"]{background:var(--accent)}
 </style>
 </head>
 <body>
@@ -361,6 +378,11 @@
     </button>
   </div>
 
+  <div class="progress" aria-live="polite">
+    <span><span class="star" aria-hidden="true">★</span> Stele de explorator: <b id="starTotal">0</b></span>
+  </div>
+
+  <div class="page" id="page-home" tabindex="-1">
   <header class="hero">
     <h1><span class="w1">Joacă.</span> <span class="w2">Învață.</span> <span class="w3">Descoperă.</span></h1>
     <p id="greeting">Bine ai venit în Aventurio!
@@ -425,10 +447,6 @@
     <div class="bubble" id="speechBubble" aria-live="polite"></div>
   </div>
 
-  <div class="progress" aria-live="polite">
-    <span><span class="star" aria-hidden="true">★</span> Stele de explorator: <b id="starTotal">0</b></span>
-  </div>
-
   <nav class="map" id="harta" aria-label="Harta ținuturilor Aventurio">
     <svg class="trail" viewBox="0 0 1000 780" preserveAspectRatio="none" aria-hidden="true">
       <path d="M150 110 C 420 60, 620 130, 790 200 C 950 265, 420 300, 250 380
@@ -466,7 +484,26 @@
     </button>
   </nav>
 
-  <section class="panel" id="panel" aria-live="polite" tabindex="-1"></section>
+  <footer>
+    <span class="brand">Aventurio</span><br>
+    Joacă. Învață. Descoperă. — un spațiu sigur pentru micii exploratori, alături de David, Liana și Gabriel.
+  </footer>
+  </div>
+
+  <div class="page" id="page-section" tabindex="-1" hidden>
+    <div class="backbar">
+      <button type="button" class="back-btn" id="backToMap">← Înapoi la hartă</button>
+    </div>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <div class="page" id="page-activity" tabindex="-1" hidden>
+    <div class="backbar">
+      <button type="button" class="back-btn" id="backToSection">← Înapoi</button>
+      <button type="button" class="back-btn soft" id="backHomeFromActivity">🗺️ Hartă</button>
+    </div>
+    <section class="panel activity-panel">
+      <div id="activityHost"></div>
 
   <section class="game" id="joc" aria-labelledby="gameTitle">
     <h2 id="gameTitle">⭐ Numără stelele</h2>
@@ -482,13 +519,16 @@
       <button class="new-sky" id="newSky" type="button">☁️ Alt cer</button>
     </div>
   </section>
+    </section>
+  </div>
 
+  <div class="page" id="page-parents" tabindex="-1" hidden>
+    <div class="backbar">
+      <button type="button" class="back-btn" id="backFromParents">← Înapoi la hartă</button>
+    </div>
   <section class="parents" id="parinti" aria-labelledby="parentsTitle">
     <h2 id="parentsTitle" hidden>Zona părinților</h2>
-    <button class="parents-btn" id="parentsBtn" type="button" aria-expanded="false" aria-controls="pinBox">
-      🔒 Pentru părinți
-    </button>
-    <div class="pin-box" id="pinBox" hidden>
+    <div class="pin-box" id="pinBox">
       <div id="pinEntry">
         <h3>Zona părinților</h3>
         <p>Introdu PIN-ul de 4 cifre. <br>(Prototip demonstrativ — PIN-ul este <b>1234</b>.)</p>
@@ -508,11 +548,7 @@
       </div>
     </div>
   </section>
-
-  <footer>
-    <span class="brand">Aventurio</span><br>
-    Joacă. Învață. Descoperă. — un spațiu sigur pentru micii exploratori, alături de David, Liana și Gabriel.
-  </footer>
+  </div>
 </div>
 
 <div class="dock" role="navigation" aria-label="Navigare rapidă">
@@ -571,6 +607,7 @@
     faceHost.appendChild(btn.querySelector("svg").cloneNode(true));
     $("#greeting").firstChild.textContent = g.greeting + " ";
     $("#speechBubble").innerHTML = g.speech;
+    actCache = {}; /* dificultate nouă la următoarea deschidere a activităților */
     newRound();
   }
   $$(".guide").forEach(function(b){
@@ -602,7 +639,7 @@
       acts:[["🧭","Harta comorii"],["🎒","Misiunea zilei"],["🦊","Prietenii din pădure"]] },
     jocuri:{ title:"Jocuri istețe", kicker:"Ținutul auriu al minților curioase",
       desc:"Jocuri scurte de logică, memorie și numărat, fără cronometru și fără pedepse — doar încercări vesele.",
-      say:"<b>%g%:</b> Jocul meu preferat e chiar mai jos: Numără stelele. Îl încercăm?",
+      say:"<b>%g%:</b> Jocul meu preferat e Numără stelele. Îl încercăm?",
       acts:[["⭐","Numără stelele"],["🃏","Găsește perechea"],["➕","Cât face?"],["🔺","Forme și culori"]] },
     invatare:{ title:"Învățare", kicker:"Ținutul albastru al descoperirilor",
       desc:"Litere, numere și primele cuvinte în engleză, prin joacă și repetiție blândă, în ritmul fiecărui copil.",
@@ -645,7 +682,7 @@
     saveProgress();
   }
 
-  function openSection(key, scroll){
+  function openSection(key){
     var sec = SECTIONS[key];
     $$(".isle").forEach(function(b){
       b.setAttribute("aria-expanded", b.getAttribute("data-section") === key ? "true" : "false");
@@ -662,19 +699,16 @@
       '<h2>' + sec.title + '</h2>' +
       '<p class="desc">' + sec.desc + '</p>' +
       '<div class="acts">' + acts + '</div>' +
-      '<div class="activity" id="activity"></div>' +
-      '<p class="hint">Termină o activitate și primești o stea ★ de explorator.</p>';
+      '<p class="hint">Apasă o activitate ca s-o deschizi. Termină o activitate și primești o stea ★ de explorator.</p>';
     $("#speechBubble").innerHTML = sec.say.replace("%g%", GUIDES[guide].name);
-    $$(".act", panel).forEach(function(b, idx){
+    $$(".act", panel).forEach(function(b){
       b.addEventListener("click", function(){
-        launchActivity(key, idx, b.getAttribute("data-act"));
+        navigate("#activitate-" + b.getAttribute("data-act"));
       });
     });
-    launchActivity(key, 0, key + "-0", true);
-    if (scroll) panel.scrollIntoView({ behavior:"smooth", block:"nearest" });
   }
   $$(".isle").forEach(function(b){
-    b.addEventListener("click", function(){ openSection(b.getAttribute("data-section"), true); });
+    b.addEventListener("click", function(){ navigate("#" + b.getAttribute("data-section")); });
   });
 
   /* ---------- mini-joc: numără stelele ---------- */
@@ -757,8 +791,7 @@
   $("#newSky").addEventListener("click", newRound);
 
   /* ---------- zona părinților (PIN demonstrativ) ---------- */
-  var parentsBtn = $("#parentsBtn"), pinBox = $("#pinBox"),
-      pinDots = $("#pinDots"), pinMsg = $("#pinMsg"), pin = "";
+  var pinDots = $("#pinDots"), pinMsg = $("#pinMsg"), pin = "";
   var keypad = $("#keypad");
   ["1","2","3","4","5","6","7","8","9","⌫","0","✓"].forEach(function(k){
     var b = document.createElement("button");
@@ -788,16 +821,10 @@
       pin = ""; drawDots();
     }
   }
-  parentsBtn.addEventListener("click", function(){
-    var open = pinBox.hidden;
-    pinBox.hidden = !open;
-    if (!open){ /* re-blocare: redeschiderea cere PIN din nou */
-      pin = ""; drawDots(); pinMsg.textContent = "";
-      $("#pinEntry").hidden = false; $("#parentsInfo").hidden = true;
-    }
-    parentsBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) pinBox.scrollIntoView({ behavior:"smooth", block:"nearest" });
-  });
+  function relockParents(){ /* ieșirea din pagina părinților cere PIN din nou la revenire */
+    pin = ""; drawDots(); pinMsg.textContent = "";
+    $("#pinEntry").hidden = false; $("#parentsInfo").hidden = true;
+  }
   $("#resetBtn").addEventListener("click", function(){
     done = {}; score = 0;
     store = { done:{}, score:0, games:0, deeds:{ date:new Date().toISOString().slice(0,10), done:{} } };
@@ -805,24 +832,74 @@
     $("#gScore").textContent = "0";
     $("#parentsScore").textContent = "0 răspunsuri bune";
     $$(".act.done").forEach(function(b){ b.classList.remove("done"); b.setAttribute("aria-pressed","false"); });
+    actCache = {};
     refreshProgress();
-    if (currentAct && currentAct.key === "credinta" && currentAct.idx === 2)
-      launchActivity(currentAct.key, currentAct.idx, currentAct.id, true);
+    if (currentPage === "activity" && currentAct)
+      launchActivity(currentAct.key, currentAct.idx, currentAct.id);
   });
 
-  /* ---------- navigare rapidă ---------- */
+  /* ---------- pagini separate + router pe hash ---------- */
+  var currentPage = "home", currentSection = null;
+  function navigate(hash){
+    if (location.hash === hash) showPage(parseHash());
+    else location.hash = hash;
+  }
+  function parseHash(){
+    var h = location.hash.replace(/^#/, "");
+    if (SECTIONS[h]) return { page:"section", key:h };
+    if (h === "parinti") return { page:"parents" };
+    if (h === "joc") return { page:"activity", key:"jocuri", idx:0 };
+    if (h.indexOf("activitate-") === 0){
+      var rest = h.slice("activitate-".length), cut = rest.lastIndexOf("-");
+      var key = rest.slice(0, cut), idx = parseInt(rest.slice(cut + 1), 10);
+      if (SECTIONS[key] && idx >= 0 && idx < SECTIONS[key].acts.length)
+        return { page:"activity", key:key, idx:idx };
+    }
+    return { page:"home" };
+  }
+  function showPage(route){
+    if (currentPage === "parents" && route.page !== "parents") relockParents();
+    currentPage = route.page;
+    $$(".page").forEach(function(p){ p.hidden = p.id !== "page-" + route.page; });
+    if (route.page === "home") resetGuideSpeech();
+    if (route.page === "section" || route.page === "activity"){
+      currentSection = route.key;
+      openSection(route.key);
+    }
+    if (route.page === "activity"){
+      $("#backToSection").textContent = "← Înapoi la " + SECTIONS[route.key].title;
+      launchActivity(route.key, route.idx, route.key + "-" + route.idx);
+    }
+    $$(".dock button").forEach(function(b){
+      var go = b.getAttribute("data-go");
+      var active = (route.page === "home" && go === "harta") ||
+                   (route.page === "parents" && go === "parinti") ||
+                   (route.page === "activity" && route.key === "jocuri" && route.idx === 0 && go === "joc");
+      if (active) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+    var el = $("#page-" + route.page);
+    el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
+    el.focus({ preventScroll:true });
+  }
+  window.addEventListener("hashchange", function(){ showPage(parseHash()); });
+  $("#backToMap").addEventListener("click", function(){ navigate("#harta"); });
+  $("#backFromParents").addEventListener("click", function(){ navigate("#harta"); });
+  $("#backHomeFromActivity").addEventListener("click", function(){ navigate("#harta"); });
+  $("#backToSection").addEventListener("click", function(){
+    navigate("#" + (currentSection || "harta"));
+  });
   $$(".dock button").forEach(function(b){
     b.addEventListener("click", function(){
-      if (b.getAttribute("data-go") === "harta") resetGuideSpeech();
-      document.getElementById(b.getAttribute("data-go"))
-        .scrollIntoView({ behavior:"smooth", block:"start" });
+      var go = b.getAttribute("data-go");
+      navigate(go === "harta" ? "#harta" : go === "joc" ? "#activitate-jocuri-0" : "#parinti");
     });
   });
 
 
   /* ---------- activități reale ---------- */
   function diff(){ return guide === "gabriel" ? 1 : guide === "liana" ? 3 : 2; }
-  function actBox(){ return $("#activity"); }
   function award(id){
     if (!done[id]){
       done[id] = true; store.games = (store.games || 0) + 1;
@@ -835,18 +912,25 @@
   function head(title, desc){
     return '<h3>' + title + '</h3><p class="a-desc">' + desc + '</p>';
   }
-  var currentAct = null;
-  function launchActivity(key, idx, id, silent){
-    var box = actBox(); if (!box) return;
+  var currentAct = null, actCache = {};
+  function launchActivity(key, idx, id){
     currentAct = { key:key, idx:idx, id:id };
+    var host = $("#activityHost"), game = $("#joc");
+    if (key === "jocuri" && idx === 0){ /* Numără stelele e activitatea însăși */
+      host.hidden = true; game.hidden = false;
+      return;
+    }
+    game.hidden = true; host.hidden = false;
+    if (actCache[id]){ /* starea activității se păstrează în sesiune */
+      host.innerHTML = ""; host.appendChild(actCache[id]);
+      return;
+    }
+    var box = document.createElement("div");
+    box.className = "activity"; box.id = "activity";
+    actCache[id] = box;
+    host.innerHTML = ""; host.appendChild(box);
     if (key === "aventuri") return adventure(box, idx, id);
     if (key === "jocuri"){
-      if (idx === 0){
-        box.innerHTML = head("⭐ Numără stelele","Jocul e chiar mai jos, pe cerul cu lună. Atinge stelele, numără-le și alege numărul potrivit.") +
-          '<div class="a-center"><button type="button" class="play-cta" id="goStars">⭐ Mergi la joc</button></div>';
-        $("#goStars").addEventListener("click", function(){ $("#joc").scrollIntoView({behavior:"smooth"}); });
-        return;
-      }
       if (idx === 1) return memoryGame(box, id);
       if (idx === 2) return sumGame(box, id);
       return shapesGame(box, id);
@@ -1423,8 +1507,8 @@
   $("#gScore").textContent = score;
   $("#parentsScore").textContent = score + (score === 1 ? " răspuns bun" : " răspunsuri bune");
   setGuide("david");
-  openSection("aventuri", false);
   refreshProgress();
+  showPage(parseHash());
 })();
 </script>
 </body>
