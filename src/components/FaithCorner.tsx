@@ -5,6 +5,7 @@ import { progressRepository } from '../data/progressRepository'
 import { useAppStore } from '../state/useAppStore'
 import { KindnessSharedActivity, WhoMadeSunActivity } from './CatalogActivities2'
 import { SowerParableActivity } from './CatalogActivities3'
+import { ChoicesResponsibilityActivity } from './CatalogActivities5'
 
 /**
  * Faith corner progress.
@@ -114,6 +115,7 @@ export function FaithCorner() {
       <WhoMadeSunActivity />
       <KindnessSharedActivity />
       <SowerParableActivity />
+      <ChoicesResponsibilityActivity />
     </main>
   )
 }
