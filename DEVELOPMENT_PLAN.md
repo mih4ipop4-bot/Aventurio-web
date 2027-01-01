@@ -313,7 +313,7 @@ Principii neschimbate: **offline-first** (totul funcționează fără rețea dup
 
 ### 10.8 Ordinea recomandată de implementare
 
-1. **Înainte de lansare** (mic efort, mare încredere): dificultate automată blândă (§10.2), mod liniște + fără cronometru ușor de găsit, mod prietenos cu dislexia, TTS pe fluxurile principale, încheiere prietenoasă la limita de ecran.
+1. **Înainte de lansare** (mic efort, mare încredere): dificultate automată blândă (§10.2), mod liniște + fără cronometru ușor de găsit, mod prietenos cu dislexia, TTS pe fluxurile principale, încheiere prietenoasă la limita de ecran. ✅ **FAZA 1 FĂCUTĂ** (2027-01-01): mecanism comun de dificultate blândă (indiciu + opțiuni reduse după 3 greșeli, revenire treptată), bară de accesibilitate vizibilă pe toate paginile (Liniște / Fără cronometru / Citire ușoară, persistate local), mod prietenos cu dislexia, voce pe salutul ghidului și harta insulelor, încheiere caldă cu portretul ghidului la limita de ecran.
 2. **La lansare** (motivul de revenire zilnică): Aventură Zilnică, Pașaportul Aventurierului v1, harta care se colorează, recomandări săptămânale v1 din scorurile existente, diplomă + fișe printabile v1, limită școală/weekend.
 3. **După lansare** (cer istoric sau decizii separate): repetiție spațiată (după captarea greșelilor), companion evolutiv, misiuni offline, calendar de lectură, backup criptat (cu decizia stage 75), mod grădiniță/școală, pachete modulare.
 
