@@ -5,9 +5,6 @@ import {profileRepository} from '../data/profileRepository'
 import {progressRepository} from '../data/progressRepository'
 import {useAppStore} from '../state/useAppStore'
 import {activeAgeCategory} from '../domain/ageCategories'
-import {BridgeOfNumbersActivity,CastleEnigmaActivity} from './CatalogActivities3'
-import {EcoStationActivity} from './CatalogActivities5'
-import {CivicHub} from './CivicActivities'
 
 type Copy={ro:string;en:string}
 export type Mission={id:string;age:'early'|'preschool'|'primary'|'older';icon:string;title:Copy;detail:Copy;question:Copy;options:Copy[];answer:number;explanation:Copy}
