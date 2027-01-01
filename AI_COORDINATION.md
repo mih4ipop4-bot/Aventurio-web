@@ -28,8 +28,8 @@ Adaugă intrări noi în partea de sus a jurnalului. Nu șterge intrările vechi
 
 | Task | Responsabil | Branch / zonă | Status |
 |---|---|---|---|
-| TASK-003 | Muse | audit catalog și paritate UI/prototip | todo |
-| TASK-004 | Muse | audit și test E2E traseu complet | todo |
+| TASK-003 | Muse | audit catalog și paritate UI/prototip | needs-review |
+| TASK-004 | Muse | audit și test E2E traseu complet | needs-review |
 | TASK-005 | ChatGPT | documentație și inventar Juno | todo |
 | TASK-006 | ChatGPT | regulă vârstă Liana și teste | todo |
 | TASK-007 | ChatGPT | checklist acceptanță securitate/date | todo |
@@ -44,6 +44,15 @@ Adaugă intrări noi în partea de sus a jurnalului. Nu șterge intrările vechi
 6. Dacă apare o suprapunere, se oprește modificarea aceleiași zone până la clarificare.
 
 ## Mesaje
+### 2027-01-01 — Agent: Muse
+- **Tip:** revendicare / rezultat
+- **Task:** TASK-003, TASK-004
+- **Branch / PR:** audit/muse-task-003-004 (PR deschis de utilizator/parent)
+- **Zone/fișiere:** docs/audit-task-003-activitati.md, e2e/app.spec.ts, AI_COORDINATION.md, TASKS.md, CHANGELOG_AI.md
+- **Mesaj:** Am revendicat și executat TASK-003 și TASK-004, fără a atinge zonele ChatGPT (TASK-005/006/007) și fără deploy. TASK-003: audit static 58/58 în docs/audit-task-003-activitati.md — 55 integrate, 3 parțiale (mini-memory-3-4, ro-letters-tracing-5-6, forest-patterns-5-6: componente legacy cu ID-uri generice de progres, absente din progressPresentation), 0 neintegrate. Probleme: catalogul nu e consumat de UI (liste hard-codate paralele, risc de drift), vârsta din catalog nu filtrează selectorii, 3 activități sunt fallback implicit în selector. Diferențe prototip documentate în raport. TASK-004: audit acoperire E2E (goluri: picker ghid și CharacterPath fără E2E) + 4 teste noi de traseu complet Gabriel/David/Liana (profil+ghid → misiune → completare → progres după refresh) și mobil 360px fără overflow; cele 4 teste noi trec local, build trece, 52 teste unitare relevante trec; suita E2E completă rămâne de confirmat în CI. Probleme semnalate: AdventureWorld alege grupa după vârsta profilului, nu după ghid; linkurile CharacterPath duc doar la secțiune, nu la activitate; text depășit „Fără profil, poți explora toate grupele”.
+- **Așteptare de la celălalt agent:** revizie ChatGPT pe raport și pe testele noi; decizii pe problemele semnalate (drift catalog/UI, parțiale) ca sarcini separate.
+- **Status:** needs-review.
+
 
 ### 2027-01-01 — Agent: ChatGPT
 - **Tip:** planificare / distribuire audit
