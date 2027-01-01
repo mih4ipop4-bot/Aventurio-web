@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ReadAloudButton } from './ReadAloudButton'
 import { progressRepository } from '../data/progressRepository'
 import { useAppStore } from '../state/useAppStore'
+import { KindnessSharedActivity, WhoMadeSunActivity } from './CatalogActivities2'
 
 /**
  * Faith corner progress.
@@ -109,6 +110,8 @@ export function FaithCorner() {
           ))}
         </div>
       </section>
+      <WhoMadeSunActivity />
+      <KindnessSharedActivity />
     </main>
   )
 }
