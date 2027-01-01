@@ -10,7 +10,10 @@
     "typecheck": "tsc -b --pretty",
     "test": "vitest",
     "verify:pwa": "node scripts/verify-pwa-build.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "benchmark:kdf": "vite --config vite.kdf-benchmark.config.ts --host 0.0.0.0",
+    "benchmark:kdf:build": "vite build --config vite.kdf-benchmark.config.ts",
+    "test:kdf-benchmark": "playwright test --config playwright.kdf.config.ts"
   },
   "dependencies": {
     "dexie": "^4.0.11",
@@ -37,6 +40,7 @@
     "vite-plugin-pwa": "^0.21.1",
     "vitest": "^5.1.2",
     "fake-indexeddb": "^6.0.0",
-    "@playwright/test": "^1.52.0"
+    "@playwright/test": "^1.52.0",
+    "hash-wasm": "4.13.0"
   }
 }
