@@ -7,6 +7,7 @@ import { useAppStore } from './state/useAppStore'
 import { JunoHome } from './components/JunoHome'
 import { OfflineIndicator } from './components/OfflineIndicator'
 import { ScreenTimeGuard } from './components/ScreenTimeGuard'
+import { AccessibilityBar } from './components/AccessibilityBar'
 
 const GamesHub = lazy(() => import('./components/GamesHub').then((module) => ({ default: module.GamesHub })))
 const LearningHub = lazy(() => import('./components/LearningHub').then((module) => ({ default: module.LearningHub })))
@@ -22,13 +23,14 @@ function AppLayout() {
   const setLanguage = useAppStore((state) => state.setLanguage)
   const setSoundEnabled = useAppStore((state) => state.setSoundEnabled)
   const setVoiceEnabled = useAppStore((state) => state.setVoiceEnabled)
+  const dyslexiaFriendly = useAppStore((state) => state.dyslexiaFriendly)
   useEffect(() => { void i18n.changeLanguage(language) }, [i18n, language])
-  useEffect(() => { void settingsRepository.get().then(settings => { document.documentElement.dataset.reducedMotion = String(settings.reducedMotion); setSoundEnabled(settings.soundEnabled); setVoiceEnabled(settings.voiceEnabled) }) }, [setSoundEnabled, setVoiceEnabled])
+  useEffect(() => { void settingsRepository.get().then(settings => { document.documentElement.dataset.reducedMotion = String(settings.reducedMotion); if (!useAppStore.getState().quietMode) { setSoundEnabled(settings.soundEnabled); setVoiceEnabled(settings.voiceEnabled) } }) }, [setSoundEnabled, setVoiceEnabled])
   const changeLanguage = (next: 'ro' | 'en') => {
     setLanguage(next)
     void i18n.changeLanguage(next)
   }
-  return <div className="site-frame">
+  return <div className={`site-frame${dyslexiaFriendly ? ' dyslexia-friendly' : ''}`}>
     <a className="skip-link" href="#main-content" >{t('homePage.skip')}</a>
     <header className="topbar app-shell">
       <Link className="brand" to="/" aria-label={t('common.brand')}><span className="brand-mark">✦</span><span>aventurio</span></Link>
@@ -42,6 +44,7 @@ function AppLayout() {
         <NavLink className="parent-button" to="/parinti">{t('parents')}</NavLink>
       </div>
     </header>
+    <AccessibilityBar />
     <div id="main-content" tabIndex={-1}>
     <Suspense fallback={<div className="route-loading" role="status">{t('common.loading')}</div>}>
     <ScreenTimeGuard><Routes>
