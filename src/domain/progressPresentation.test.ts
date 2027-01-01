@@ -3,7 +3,10 @@ import {formatActivityDate,getActivityPresentation,starsForScore} from './progre
 describe('parent progress presentation',()=>{
  it('uses friendly Romanian and English labels for common activities',()=>{
   expect(getActivityPresentation('memory-match','ro')).toEqual({title:'Joc de memorie',category:'Jocuri'})
-  expect(getActivityPresentation('memory-match','en')).toEqual({title:'Memory game',category:'Games'})\n  expect(getActivityPresentation('mini-memory-3-4','ro').title).toBe('Memorie Mini (4 cărți)')\n  expect(getActivityPresentation('forest-patterns-5-6','en').title).toBe('Forest Patterns')\n  expect(getActivityPresentation('ro-letters-tracing-5-6','ro').title).toBe('Trasarea Literelor Românești')
+  expect(getActivityPresentation('memory-match','en')).toEqual({title:'Memory game',category:'Games'})
+  expect(getActivityPresentation('mini-memory-3-4','ro').title).toBe('Memorie Mini (4 cărți)')
+  expect(getActivityPresentation('forest-patterns-5-6','en').title).toBe('Forest Patterns')
+  expect(getActivityPresentation('ro-letters-tracing-5-6','ro').title).toBe('Trasarea Literelor Românești')
   expect(getActivityPresentation('discovery-primary-science','ro').title).toBe('Descoperire: știință')
   expect(getActivityPresentation('practice-older-math','en').title).toBe('Mathematics practice')
  })
