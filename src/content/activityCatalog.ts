@@ -174,7 +174,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 6,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "gabriel",
     "section": "/atelier"
   },
@@ -384,7 +384,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 6,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "david",
     "section": "/aventuri"
   },
@@ -426,7 +426,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 7,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "david",
     "section": "/atelier"
   },
@@ -531,7 +531,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 7,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "liana",
     "section": "/invatare"
   },
@@ -615,7 +615,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 12,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "liana",
     "section": "/aventuri"
   },
@@ -636,7 +636,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 8,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "liana",
     "section": "/jocuri"
   },
@@ -657,7 +657,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 7,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/jocuri"
   },
@@ -678,7 +678,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 9,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "liana",
     "section": "/povesti"
   },
@@ -720,7 +720,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 7,
     "offlineReady": true,
-    "status": "new",
+    "status": "existing",
     "guide": "liana",
     "section": "/credinta"
   },
