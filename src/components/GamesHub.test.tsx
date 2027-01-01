@@ -35,7 +35,7 @@ describe('individual game pages', () => {
   })
   it('opens Word Detective on its own page', async () => {
     render(<MemoryRouter initialEntries={['/jocuri/detective']}><App /></MemoryRouter>)
-    await screen.findByText('Detectivul de cuvinte')
+    expect(await screen.findAllByText('Detectivul de cuvinte')).toHaveLength(2)
     expect(document.querySelector('.game-detail-heading h1')).toHaveTextContent('Detectivul de cuvinte')
     expect(document.querySelector('.game-detail-page .catalog-card')).toBeInTheDocument()
   })
