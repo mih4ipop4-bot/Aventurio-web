@@ -56,7 +56,7 @@ const fixedLabels:Record<string,{ro:ActivityPresentation;en:ActivityPresentation
 'civic-voting-11-12':{ro:{title:'Cum funcționează votul și decizia de grup',category:'Micii Cetățeni'},en:{title:'How Decisions Work',category:'Little Citizens'}},
 'civic-digital-citizen-11-12':{ro:{title:'Cetățenie digitală',category:'Micii Cetățeni'},en:{title:'Digital Citizen',category:'Little Citizens'}},
 'civic-volunteering-11-12':{ro:{title:'Voluntariat și buget participativ',category:'Micii Cetățeni'},en:{title:'Volunteering & Participatory Budget',category:'Little Citizens'}},
-'memory-match':{ro:{title:'Joc de memorie',category:'Jocuri'},en:{title:'Memory game',category:'Games'}},
+'memory-match':{ro:{title:'Joc de memorie',category:'Jocuri'},en:{title:'Memory game',category:'Games'}},\n'mini-memory-3-4':{ro:{title:'Memorie Mini (4 cărți)',category:'Jocuri'},en:{title:'Mini Memory (4 cards)',category:'Games'}},\n'forest-patterns-5-6':{ro:{title:'Tipare de Pădure',category:'Jocuri'},en:{title:'Forest Patterns',category:'Games'}},\n'ro-letters-tracing-5-6':{ro:{title:'Trasarea Literelor Românești',category:'Învățare'},en:{title:'Romanian Letter Tracing',category:'Learning'}},
 'pattern-sequence':{ro:{title:'Recunoașterea tiparelor',category:'Jocuri'},en:{title:'Pattern recognition',category:'Games'}},
 'logic-quiz-basic':{ro:{title:'Provocare de logică',category:'Jocuri'},en:{title:'Logic challenge',category:'Games'}},
 'reading-comprehension-basic':{ro:{title:'Înțelegerea textului',category:'Învățare'},en:{title:'Reading comprehension',category:'Learning'}},
