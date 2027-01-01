@@ -623,3 +623,20 @@ button{max-width:100%}
 .adventure-extras-link{display:flex;justify-content:center;margin:26px auto 42px}
 .adventure-extras-link a{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:1px solid #e8def5;border-radius:16px;background:#f6f1ff;color:#79648f;text-decoration:none;font-size:12px;font-weight:900}
 .adventure-extras-page{padding-top:30px;padding-bottom:70px}
+
+
+/* Compact, expandable accessibility controls; keep all options reachable. */
+.accessibility-settings{display:flex;justify-content:center;position:relative;z-index:20;padding-top:8px;padding-bottom:8px}
+.accessibility-settings>summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid #eee5dc;border-radius:24px;background:#fff;color:#6b6178;font-size:13px;font-weight:900;cursor:pointer;list-style:none}
+.accessibility-settings>summary::-webkit-details-marker{display:none}
+.accessibility-settings[open]{flex-direction:column;align-items:center;gap:8px}
+.accessibility-settings .accessibility-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;padding:0}
+.accessibility-settings .accessibility-bar button{min-height:48px;padding:10px 14px}
+
+
+/* Larger touch targets for early learners on the learning page. */
+.learning-page button,.learning-page a{min-height:48px}
+.learning-page button{touch-action:manipulation}
+@media(max-width:760px){
+  .learning-page button,.learning-page a{min-height:48px}
+}

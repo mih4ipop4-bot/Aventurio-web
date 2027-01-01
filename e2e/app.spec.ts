@@ -404,7 +404,7 @@ test('checks accessible control names and responsive layout across every main mo
       await expect(page.locator('main').first()).toBeVisible()
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
       const unnamedControls = await page.evaluate(() => {
-        const visible = (element: Element) => (element as HTMLElement).getClientRects().length > 0
+        const visible = (element: Element) => (element as HTMLElement).getClientRects().length > 0 && !(element.closest('details') && !element.closest('details')?.hasAttribute('open'))
         const controls = [...document.querySelectorAll('button, a, input, select, textarea')]
           .filter(element => visible(element) && element.getAttribute('aria-hidden') !== 'true')
         return controls.filter(element => {

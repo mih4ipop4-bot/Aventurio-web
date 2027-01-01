@@ -21,7 +21,9 @@ export function AccessibilityBar() {
     { key: 'dyslexia', icon: '🔤', label: t('accessibility.dyslexia'), value: dyslexiaFriendly, set: setDyslexiaFriendly }
   ]
   return (
-    <div className="accessibility-bar app-shell" role="group" aria-label={t('accessibility.label')}>
+    <details className="accessibility-settings app-shell">
+      <summary aria-label={t('accessibility.label')}>⚙️ {t('accessibility.settings', 'Setări')}</summary>
+      <div className="accessibility-bar" role="group" aria-label={t('accessibility.label')}>
       {toggles.map((toggle) => (
         <button
           key={toggle.key}
@@ -33,6 +35,7 @@ export function AccessibilityBar() {
           <span aria-hidden="true">{toggle.icon}</span> {toggle.label}
         </button>
       ))}
-    </div>
+      </div>
+    </details>
   )
 }

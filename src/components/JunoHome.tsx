@@ -134,8 +134,6 @@ export function JunoHome() {
 
       <DailyAdventure guideId={guideId} profileId={activeProfileId} progress={progressList} onCompleted={() => setProgressTick((tick) => tick + 1)} />
 
-      <CharacterPath guideId={guideId} progress={progressList} />
-
       <section className="juno-map" id="harta" aria-labelledby="juno-map-heading">
         <h2 id="juno-map-heading">{t('homePage.worldTitle')}</h2>
         <p className="juno-map-hint">{t('homeJuno.mapHint')} <ReadAloudButton text={t('homeJuno.mapHint')} /></p>
@@ -159,15 +157,20 @@ export function JunoHome() {
         </div>
       </section>
 
-      <ExplorerPassport progress={progressList} profileName={profileName} totalStars={stars?.total ?? 0} />
-
-      <section className="characters-section juno-team" aria-labelledby="juno-characters-heading">
-        <h2 id="juno-characters-heading">{t('homePage.friendsTitle')}</h2>
-        <p className="characters-intro">{t('homePage.friendsIntro')}</p>
-        <div className="characters-grid">
-          {characters.map((character) => <CharacterCard character={character} key={character.id} />)}
+<details className="juno-home-more">
+        <summary>{t('homeJuno.moreExploration', 'Mai multe activități și progres')}</summary>
+        <div className="juno-home-more-content">
+          <CharacterPath guideId={guideId} progress={progressList} />
+          <ExplorerPassport progress={progressList} profileName={profileName} totalStars={stars?.total ?? 0} />
+          <section className="characters-section juno-team" aria-labelledby="juno-characters-heading">
+            <h2 id="juno-characters-heading">{t('homePage.friendsTitle')}</h2>
+            <p className="characters-intro">{t('homePage.friendsIntro')}</p>
+            <div className="characters-grid">
+              {characters.map((character) => <CharacterCard character={character} key={character.id} />)}
+            </div>
+          </section>
         </div>
-      </section>
+      </details>
 
       <nav className="juno-bottom-nav" aria-label={t('homeJuno.navLabel')}>
         <a href="#harta"><span aria-hidden="true">🗺️</span>{t('homeJuno.navMap')}</a>
