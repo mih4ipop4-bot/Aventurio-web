@@ -11,13 +11,13 @@ import { progressRepository } from '../data/progressRepository'
 import { playUiSound } from '../utils/sound'
 import { activeAgeCategory } from '../domain/ageCategories'
 
-function useEn() {
+export function useEn() {
   const { i18n } = useTranslation()
   return i18n.resolvedLanguage?.startsWith('en') ?? false
 }
 
 /** Record completion once per mount, under the catalog activity id. */
-function useComplete(activityId: string) {
+export function useComplete(activityId: string) {
   const activeProfileId = useAppStore((s) => s.activeProfileId)
   const done = useRef(false)
   return (score = 100) => {
@@ -27,7 +27,7 @@ function useComplete(activityId: string) {
   }
 }
 
-function Card({ eyebrow, title, icon, children }: { eyebrow: string; title: string; icon: string; children: React.ReactNode }) {
+export function CatalogCard({ eyebrow, title, icon, children }: { eyebrow: string; title: string; icon: string; children: React.ReactNode }) {
   return (
     <section className="learning-card catalog-card" aria-label={title}>
       <div className="learning-card-heading">
@@ -39,8 +39,8 @@ function Card({ eyebrow, title, icon, children }: { eyebrow: string; title: stri
   )
 }
 
-const praise = (en: boolean) => (en ? '🎉 Well done!' : '🎉 Bravo!')
-const tryAgain = (en: boolean) => (en ? 'Almost! Try another one. 💪' : 'Aproape! Mai încearcă o dată. 💪')
+export const praise = (en: boolean) => (en ? '🎉 Well done!' : '🎉 Bravo!')
+export const tryAgain = (en: boolean) => (en ? 'Almost! Try another one. 💪' : 'Aproape! Mai încearcă o dată. 💪')
 
 /* ---------------- Vânătoarea de Culori / Color Hunt (3–4) ---------------- */
 
@@ -95,7 +95,7 @@ export function ColorHuntActivity() {
   }
 
   return (
-    <Card eyebrow={en ? 'COLORS • AGES 3–4' : 'CULORI • 3–4 ANI'} title={en ? 'Color Hunt' : 'Vânătoarea de Culori'} icon="🎨">
+    <CatalogCard eyebrow={en ? 'COLORS • AGES 3–4' : 'CULORI • 3–4 ANI'} title={en ? 'Color Hunt' : 'Vânătoarea de Culori'} icon="🎨">
       <p className="learning-description">
         {finished
           ? (en ? 'You found all the colors! 🌈' : 'Ai găsit toate culorile! 🌈')
@@ -113,7 +113,7 @@ export function ColorHuntActivity() {
         </div>
       )}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
-    </Card>
+    </CatalogCard>
   )
 }
 
@@ -157,7 +157,7 @@ export function MagicShapesActivity() {
   }
 
   return (
-    <Card eyebrow={en ? 'SHAPES • AGES 3–4' : 'FORME • 3–4 ANI'} title={en ? 'Magic Shapes' : 'Formele Fermecate'} icon="🔷">
+    <CatalogCard eyebrow={en ? 'SHAPES • AGES 3–4' : 'FORME • 3–4 ANI'} title={en ? 'Magic Shapes' : 'Formele Fermecate'} icon="🔷">
       <p className="learning-description">
         {finished
           ? (en ? 'All shapes found their home! ✨' : 'Toate formele și-au găsit casa! ✨')
@@ -175,7 +175,7 @@ export function MagicShapesActivity() {
         </>
       )}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
-    </Card>
+    </CatalogCard>
   )
 }
 
@@ -207,7 +207,7 @@ export function NumberTrainActivity() {
   }
 
   return (
-    <Card eyebrow={en ? 'NUMBERS 1–10 • AGES 3–4' : 'CIFRE 1–10 • 3–4 ANI'} title={en ? 'Number Train' : 'Trenulețul Cifrelor'} icon="🚂">
+    <CatalogCard eyebrow={en ? 'NUMBERS 1–10 • AGES 3–4' : 'CIFRE 1–10 • 3–4 ANI'} title={en ? 'Number Train' : 'Trenulețul Cifrelor'} icon="🚂">
       <p className="learning-description">
         {finished
           ? (en ? 'The train is ready to go! 🚂💨' : 'Trenulețul e gata de drum! 🚂💨')
@@ -227,7 +227,7 @@ export function NumberTrainActivity() {
         </>
       )}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
-    </Card>
+    </CatalogCard>
   )
 }
 
@@ -281,7 +281,7 @@ export function FirstLetterActivity() {
   }
 
   return (
-    <Card eyebrow={en ? 'LETTERS • AGES 5–6' : 'LITERE • 5–6 ANI'} title={en ? 'First Letter Match' : 'Cu ce literă începe?'} icon="🔤">
+    <CatalogCard eyebrow={en ? 'LETTERS • AGES 5–6' : 'LITERE • 5–6 ANI'} title={en ? 'First Letter Match' : 'Cu ce literă începe?'} icon="🔤">
       <p className="learning-description">
         {finished
           ? (en ? `You knew ${score} of ${rounds} letters! 🌟` : `Ai știut ${score} din ${rounds} litere! 🌟`)
@@ -298,7 +298,7 @@ export function FirstLetterActivity() {
         </>
       )}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
-    </Card>
+    </CatalogCard>
   )
 }
 
@@ -418,7 +418,7 @@ export function TimesTableActivity() {
   }
 
   return (
-    <Card eyebrow={en ? 'MATH • TIMES TABLES' : 'MATEMATICĂ • TABLA ÎNMULȚIRII'} title={en ? 'Times Table Sprint' : 'Provocarea Înmulțirii'} icon="✖️">
+    <CatalogCard eyebrow={en ? 'MATH • TIMES TABLES' : 'MATEMATICĂ • TABLA ÎNMULȚIRII'} title={en ? 'Times Table Sprint' : 'Provocarea Înmulțirii'} icon="✖️">
       <p className="learning-description">
         {finished
           ? (en ? `You solved ${score} of ${questions.length}! ⭐` : `Ai rezolvat ${score} din ${questions.length}! ⭐`)
@@ -439,7 +439,7 @@ export function TimesTableActivity() {
         </>
       )}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
-    </Card>
+    </CatalogCard>
   )
 }
 
@@ -482,7 +482,7 @@ export function RomaniaMapActivity() {
   }
 
   return (
-    <Card eyebrow={en ? 'GEOGRAPHY • ROMANIA' : 'GEOGRAFIE • ROMÂNIA'} title={en ? 'Romania Explorer' : 'Harta României'} icon="🗺️">
+    <CatalogCard eyebrow={en ? 'GEOGRAPHY • ROMANIA' : 'GEOGRAFIE • ROMÂNIA'} title={en ? 'Romania Explorer' : 'Harta României'} icon="🗺️">
       <p className="learning-description">
         {finished
           ? (en ? `You knew ${score} of ${rounds} regions! 🇷🇴` : `Ai știut ${score} din ${rounds} regiuni! 🇷🇴`)
@@ -496,7 +496,7 @@ export function RomaniaMapActivity() {
         </div>
       )}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
-    </Card>
+    </CatalogCard>
   )
 }
 
@@ -543,7 +543,7 @@ export function SolarSystemActivity() {
   }
 
   return (
-    <Card eyebrow={en ? 'SCIENCE • SPACE' : 'ȘTIINȚE • SPAȚIU'} title={en ? 'Solar System Builder' : 'Sistemul Solar'} icon="🪐">
+    <CatalogCard eyebrow={en ? 'SCIENCE • SPACE' : 'ȘTIINȚE • SPAȚIU'} title={en ? 'Solar System Builder' : 'Sistemul Solar'} icon="🪐">
       <p className="learning-description">
         {finished
           ? (en ? 'The solar system is complete! 🚀' : 'Sistemul solar e complet! 🚀')
@@ -563,6 +563,6 @@ export function SolarSystemActivity() {
         </div>
       )}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
-    </Card>
+    </CatalogCard>
   )
 }
