@@ -10,6 +10,7 @@ import { useAppStore } from '../state/useAppStore'
 import { progressRepository } from '../data/progressRepository'
 import { playUiSound } from '../utils/sound'
 import { activeAgeCategory } from '../domain/ageCategories'
+import { GentleHint, useGentleDifficulty } from './useGentleDifficulty'
 
 export function useEn() {
   const { i18n } = useTranslation()
@@ -396,19 +397,23 @@ export function TimesTableActivity() {
   const [locked, setLocked] = useState(false)
   const complete = useComplete('times-table-7-10')
   const soundEnabled = useAppStore((s) => s.soundEnabled)
+  const noTimer = useAppStore((s) => s.noTimer)
+  const gentle = useGentleDifficulty()
   const finished = round >= questions.length
   const current = questions[round % questions.length]
-  const options = [...new Set([current.answer, current.answer + current.a, Math.max(1, current.answer - current.a)])].sort((x, y) => x - y)
+  const allOptions = [...new Set([current.answer, current.answer + current.a, Math.max(1, current.answer - current.a)])].sort((x, y) => x - y)
+  const options = gentle.options(allOptions, current.answer)
 
   useEffect(() => {
-    if (!timerOn || finished) return
+    if (!timerOn || noTimer || finished) return
     const id = setInterval(() => setSeconds((value) => value + 1), 1000)
     return () => clearInterval(id)
-  }, [timerOn, finished])
+  }, [timerOn, noTimer, finished])
 
   function choose(value: number) {
     if (finished || locked) return
     const right = value === current.answer
+    gentle.record(right)
     playUiSound(soundEnabled, right ? 'success' : 'tap')
     const nextScore = score + (right ? 1 : 0)
     if (right) setScore(nextScore)
@@ -424,10 +429,10 @@ export function TimesTableActivity() {
           ? (en ? `You solved ${score} of ${questions.length}! ⭐` : `Ai rezolvat ${score} din ${questions.length}! ⭐`)
           : `${en ? 'Question' : 'Întrebarea'} ${round + 1}/${questions.length} • ${en ? 'Correct' : 'Corecte'}: ${score}`}
       </p>
-      <label className="catalog-timer">
+      {!noTimer && (<label className="catalog-timer">
         <input type="checkbox" checked={timerOn} onChange={(event) => { setTimerOn(event.target.checked); setSeconds(0) }} />
         {en ? `Optional timer${timerOn ? ` — ${seconds}s` : ''} (no stress!)` : `Cronometru opțional${timerOn ? ` — ${seconds}s` : ''} (fără stres!)`}
-      </label>
+      </label>)}
       {!finished && (
         <>
           <div className="catalog-equation">{current.a} × {current.b} = ?</div>
@@ -438,6 +443,7 @@ export function TimesTableActivity() {
           </div>
         </>
       )}
+      {gentle.hint && !finished && <GentleHint en={en} />}
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
     </CatalogCard>
   )
