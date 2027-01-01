@@ -4,6 +4,7 @@ import { ReadAloudButton } from './ReadAloudButton'
 import { progressRepository } from '../data/progressRepository'
 import { useAppStore } from '../state/useAppStore'
 import { KindnessSharedActivity, WhoMadeSunActivity } from './CatalogActivities2'
+import { SowerParableActivity } from './CatalogActivities3'
 
 /**
  * Faith corner progress.
@@ -112,6 +113,7 @@ export function FaithCorner() {
       </section>
       <WhoMadeSunActivity />
       <KindnessSharedActivity />
+      <SowerParableActivity />
     </main>
   )
 }
