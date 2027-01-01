@@ -452,3 +452,25 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .catalog-placed{font-size:15px;font-weight:800;background:#eef4ff;border-radius:999px;padding:5px 10px;color:#35507a}
 .bilingual-card span{font-size:17px;font-weight:900}
 @media(max-width:480px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-tile{min-height:56px;font-size:26px}}
+.catalog-listen{margin:10px 0;font-size:17px}
+.catalog-drum-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.catalog-drum{width:84px;height:84px;border-radius:50%;border:3px solid #e8dcc8;background:#fff8ec;font-size:44px;cursor:pointer}
+.catalog-drum:active{transform:scale(.94)}
+.catalog-claps{font-size:20px;font-weight:800;color:#453d58;min-width:90px}
+.catalog-abacus{display:grid;gap:10px;margin:14px 0;padding:14px;border:3px solid #b08968;border-radius:16px;background:#fff8ec}
+.catalog-abacus-row{display:flex;justify-content:space-between;gap:4px}
+.catalog-bead{width:34px;height:34px;border-radius:50%;border:2px solid #d9c7a7;background:#f3e5cf;cursor:pointer;transition:transform .15s,background .15s}
+.catalog-bead.moved{background:#e5484d;border-color:#c23338;transform:translateX(-6px)}
+.catalog-clock{position:relative;width:190px;height:190px;margin:14px auto;border:6px solid #6c5ce7;border-radius:50%;background:#fff}
+.catalog-clock-num{position:absolute;font-weight:1000;color:#453d58;font-size:20px}
+.catalog-clock-num.n12{top:6px;left:50%;transform:translateX(-50%)}
+.catalog-clock-num.n6{bottom:6px;left:50%;transform:translateX(-50%)}
+.catalog-clock-num.n3{right:10px;top:50%;transform:translateY(-50%)}
+.catalog-clock-num.n9{left:10px;top:50%;transform:translateY(-50%)}
+.catalog-hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:6px;background:#453d58}
+.catalog-hand.hour{width:8px;height:52px;margin-left:-4px}
+.catalog-hand.minute{width:5px;height:76px;margin-left:-2.5px;background:#e5484d}
+.catalog-clock-center{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#453d58}
+.catalog-faith{margin-top:18px}
+.catalog-story{margin-top:14px}
+@media(max-width:480px){.catalog-bead{width:27px;height:27px}.catalog-clock{width:160px;height:160px}}
