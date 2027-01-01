@@ -2,6 +2,12 @@
 
 Păstrează intrările în ordine cronologică inversă. Include doar lucrări reale și verificabile; nu completa rezultate de test presupuse.
 
+## 2027-01-01 — Muse — TASK-003, TASK-004
+- **Schimbare:** audit paritate 58 activități (docs/audit-task-003-activitati.md, tabel 58/58: 55 integrate / 3 parțiale / 0 neintegrate) și audit E2E cu 4 teste noi de traseu complet Gabriel/David/Liana + responsive mobil în e2e/app.spec.ts.
+- **Fișiere:** `docs/audit-task-003-activitati.md`, `e2e/app.spec.ts`, `AI_COORDINATION.md`, `TASKS.md`, `CHANGELOG_AI.md`.
+- **Verificare:** cele 4 teste E2E noi trec local (Playwright headless-shell), build trece, tsc ad-hoc pe spec trece, 52 teste unitare relevante trec; suita E2E completă de confirmat în CI. Fără deploy.
+- **Status:** needs-review.
+
 ## 2027-01-01 — ChatGPT — distribuire audit
 - **Schimbare:** transformarea constatărilor auditului inițial în sarcini verificabile cu responsabilități separate.
 - **Fișiere:** `TASKS.md`, `AI_COORDINATION.md`.
