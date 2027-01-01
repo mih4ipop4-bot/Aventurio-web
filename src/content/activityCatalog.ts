@@ -5,8 +5,8 @@
 // covering both the 7–10 and 11–12 tracks (Mihai's decision, 2027-01-01);
 // there is no fourth guide. The Liana label updates from 7+ to 8+ in the
 // interface at implementation time.
-// This catalog is data only: activities marked partial/new are NOT yet
-// implemented by this file.
+// Civic module „Micii Cetățeni / Little Citizens” (13 activities,
+// supplied by Mihai 2027-01-01) extends the catalog to 58, all existing.
 
 export type CatalogAgeGroup = '3-4' | '5-6' | '7-10' | '11-12'
 export type CatalogModule = 'learning' | 'games' | 'adventures' | 'stories' | 'creative' | 'faith'
@@ -975,5 +975,278 @@ export const activityCatalog: CatalogActivity[] = [
     "status": "existing",
     "guide": "liana",
     "section": "/credinta"
+  },
+  {
+    "id": "civic-magic-words-3-4",
+    "ageGroup": "3-4",
+    "module": "adventures",
+    "level": 1,
+    "title": {
+      "ro": "Cuvintele magice",
+      "en": "Magic Words"
+    },
+    "objective": {
+      "ro": "Alege cuvântul potrivit în mini-scene: Te rog, Mulțumesc, Iartă-mă, Bună ziua.",
+      "en": "Choose the right word in mini-scenes: Please, Thank you, Sorry, Good morning."
+    },
+    "mechanic": "scenario",
+    "starsReward": 3,
+    "estimatedMinutes": 4,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "gabriel",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-sharing-3-4",
+    "ageGroup": "3-4",
+    "module": "adventures",
+    "level": 1,
+    "title": {
+      "ro": "Împărțim și ne jucăm",
+      "en": "Sharing Time"
+    },
+    "objective": {
+      "ro": "Învață așteptatul rândului și împărțitul jucăriilor.",
+      "en": "Learn waiting your turn and sharing toys."
+    },
+    "mechanic": "scenario",
+    "starsReward": 3,
+    "estimatedMinutes": 4,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "gabriel",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-helpers-3-4",
+    "ageGroup": "3-4",
+    "module": "adventures",
+    "level": 1,
+    "title": {
+      "ro": "Cine ne ajută în oraș?",
+      "en": "Community Helpers"
+    },
+    "objective": {
+      "ro": "Asociază meseriile cu uneltele și vehiculele lor.",
+      "en": "Match community jobs with their tools and vehicles."
+    },
+    "mechanic": "match",
+    "starsReward": 3,
+    "estimatedMinutes": 4,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "gabriel",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-safe-crossing-5-6",
+    "ageGroup": "5-6",
+    "module": "adventures",
+    "level": 2,
+    "title": {
+      "ro": "Semaforul și trecerea",
+      "en": "Safe Crossing"
+    },
+    "objective": {
+      "ro": "Culorile semaforului și regulile de traversare pe zebră.",
+      "en": "Traffic-light colours and zebra-crossing rules."
+    },
+    "mechanic": "scenario",
+    "starsReward": 3,
+    "estimatedMinutes": 5,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "david",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-recycling-5-6",
+    "ageGroup": "5-6",
+    "module": "adventures",
+    "level": 2,
+    "title": {
+      "ro": "Reciclăm împreună",
+      "en": "Sort the Recycling"
+    },
+    "objective": {
+      "ro": "Sortează deșeurile în pubelele corecte.",
+      "en": "Sort waste into the correct bins."
+    },
+    "mechanic": "sort",
+    "starsReward": 3,
+    "estimatedMinutes": 5,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "david",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-good-friend-5-6",
+    "ageGroup": "5-6",
+    "module": "adventures",
+    "level": 2,
+    "title": {
+      "ro": "Prietenul bun",
+      "en": "Good Friend Quiz"
+    },
+    "objective": {
+      "ro": "Scenarii scurte despre ajutor și prietenie.",
+      "en": "Short scenarios about helping and friendship."
+    },
+    "mechanic": "scenario",
+    "starsReward": 3,
+    "estimatedMinutes": 5,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "david",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-class-rules-7-10",
+    "ageGroup": "7-10",
+    "module": "adventures",
+    "level": 3,
+    "title": {
+      "ro": "Constituția clasei",
+      "en": "Classroom Rules Builder"
+    },
+    "objective": {
+      "ro": "Alege cele 5 reguli corecte pentru un grup.",
+      "en": "Choose the 5 fair rules for a group."
+    },
+    "mechanic": "builder",
+    "starsReward": 3,
+    "estimatedMinutes": 6,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "liana",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-rights-duties-7-10",
+    "ageGroup": "7-10",
+    "module": "adventures",
+    "level": 3,
+    "title": {
+      "ro": "Drepturi și responsabilități",
+      "en": "Rights & Duties"
+    },
+    "objective": {
+      "ro": "Potrivește fiecare drept al copilului cu responsabilitatea lui.",
+      "en": "Match each child right with its responsibility."
+    },
+    "mechanic": "match",
+    "starsReward": 3,
+    "estimatedMinutes": 6,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "liana",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-junior-mayor-7-10",
+    "ageGroup": "7-10",
+    "module": "adventures",
+    "level": 3,
+    "title": {
+      "ro": "Simulare: Micii Primari",
+      "en": "Junior Mayor"
+    },
+    "objective": {
+      "ro": "Împarte bugetul de stele ale orașului între proiecte.",
+      "en": "Share the city-star budget between projects."
+    },
+    "mechanic": "management",
+    "starsReward": 3,
+    "estimatedMinutes": 8,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "liana",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-emergency-112-7-10",
+    "ageGroup": "7-10",
+    "module": "adventures",
+    "level": 3,
+    "title": {
+      "ro": "Urgențe și 112",
+      "en": "Emergency Helper"
+    },
+    "objective": {
+      "ro": "Când suni la 112, ce spui și ce nu e o urgență.",
+      "en": "When to call 112, what to say, and what is not an emergency."
+    },
+    "mechanic": "scenario",
+    "starsReward": 3,
+    "estimatedMinutes": 6,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "liana",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-voting-11-12",
+    "ageGroup": "11-12",
+    "module": "adventures",
+    "level": 4,
+    "title": {
+      "ro": "Cum funcționează votul și decizia de grup",
+      "en": "How Decisions Work"
+    },
+    "objective": {
+      "ro": "Vot majoritar, consens, argumentare și respect.",
+      "en": "Majority voting, consensus, argumentation and respect."
+    },
+    "mechanic": "scenario",
+    "starsReward": 3,
+    "estimatedMinutes": 8,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "liana",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-digital-citizen-11-12",
+    "ageGroup": "11-12",
+    "module": "adventures",
+    "level": 4,
+    "title": {
+      "ro": "Cetățenie digitală",
+      "en": "Digital Citizen"
+    },
+    "objective": {
+      "ro": "Date personale, parole, cyberbullying și mesaje suspecte.",
+      "en": "Personal data, passwords, cyberbullying and suspicious messages."
+    },
+    "mechanic": "scenario",
+    "starsReward": 3,
+    "estimatedMinutes": 8,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "liana",
+    "section": "/aventuri"
+  },
+  {
+    "id": "civic-volunteering-11-12",
+    "ageGroup": "11-12",
+    "module": "adventures",
+    "level": 4,
+    "title": {
+      "ro": "Voluntariat și buget participativ",
+      "en": "Volunteering & Participatory Budget"
+    },
+    "objective": {
+      "ro": "Alege o cauză comunitară și construiește un plan în 3 pași.",
+      "en": "Choose a community cause and build a 3-step plan."
+    },
+    "mechanic": "builder",
+    "starsReward": 3,
+    "estimatedMinutes": 10,
+    "offlineReady": true,
+    "status": "existing",
+    "guide": "liana",
+    "section": "/aventuri"
   }
 ]
