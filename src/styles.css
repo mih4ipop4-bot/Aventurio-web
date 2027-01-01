@@ -503,3 +503,12 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .catalog-thermometer-fill{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.55);border-right:3px solid #453d58;transition:width .3s}
 .catalog-spaceship{width:100%;max-width:420px;height:auto;display:block;margin:10px auto}
 @media(max-width:480px){.catalog-letter{min-height:38px;font-size:16px}.catalog-reading-text{font-size:16px}}
+
+/* Platform phase 1: accessibility & gentleness */
+.accessibility-bar{display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.5rem;padding-bottom:.25rem}
+.accessibility-bar button{border:2px solid #d8c9a3;background:#fffaf0;border-radius:999px;padding:.45rem .9rem;font-weight:700;cursor:pointer;min-height:44px}
+.accessibility-bar button.selected{background:#ffe9a8;border-color:#e0a800}
+.dyslexia-friendly{font-family:Verdana,'Comic Sans MS','Segoe UI',system-ui,sans-serif;letter-spacing:.06em;word-spacing:.12em;line-height:1.9;background:#fdf6e3;color:#33302a}
+.dyslexia-friendly p,.dyslexia-friendly li,.dyslexia-friendly button{line-height:1.9}
+.gentle-hint{background:#fff3cd;border:2px dashed #e0a800;border-radius:14px;padding:.6rem .9rem;font-weight:700}
+.screen-time-guide{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto}
