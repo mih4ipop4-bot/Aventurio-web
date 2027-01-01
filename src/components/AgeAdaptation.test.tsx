@@ -20,10 +20,10 @@ describe('age-adapted activities', () => {
     expect(container.querySelectorAll('.memory-card')).toHaveLength(6)
   })
 
-  it('Liana (7+) gets 6 memory pairs', async () => {
+  it('Liana (8+) gets 6 memory pairs', async () => {
     localStorage.setItem(GUIDE_STORAGE_KEY, 'liana')
     const { container } = render(<MemoryRouter initialEntries={['/jocuri']}><App /></MemoryRouter>)
-    expect(await screen.findByText(/adaptate pentru Liana • 7\+ ani/i)).toBeInTheDocument()
+    expect(await screen.findByText(/adaptate pentru Liana • 8\+ ani/i)).toBeInTheDocument()
     expect(container.querySelectorAll('.memory-card')).toHaveLength(12)
   })
 
