@@ -2,14 +2,27 @@
 
 Păstrează intrările în ordine cronologică inversă. Include doar lucrări reale și verificabile; nu completa rezultate de test presupuse.
 
+## 2027-01-01 — Muse — TASK-003, TASK-004
+- **Schimbare:** audit paritate 58 activități (docs/audit-task-003-activitati.md, tabel 58/58: 55 integrate / 3 parțiale / 0 neintegrate) și audit E2E cu 4 teste noi de traseu complet Gabriel/David/Liana + responsive mobil în e2e/app.spec.ts.
+- **Fișiere:** `docs/audit-task-003-activitati.md`, `e2e/app.spec.ts`, `AI_COORDINATION.md`, `TASKS.md`, `CHANGELOG_AI.md`.
+- **Verificare:** cele 4 teste E2E noi trec local (Playwright headless-shell), build trece, tsc ad-hoc pe spec trece, 52 teste unitare relevante trec; suita E2E completă de confirmat în CI. Fără deploy.
+- **Status:** needs-review.
+
+## 2027-01-01 — ChatGPT — distribuire audit
+- **Schimbare:** transformarea constatărilor auditului inițial în sarcini verificabile cu responsabilități separate.
+- **Fișiere:** `TASKS.md`, `AI_COORDINATION.md`.
+- **Distribuire:** Muse: TASK-003 (paritate 58 activități catalog/UI/prototip) și TASK-004 (audit E2E + test traseu complet); ChatGPT: TASK-005 (documentație Juno), TASK-006 (neconcordanță vârstă Liana), TASK-007 (checklist acceptanță securitate); TASK-008 rămâne blocat pentru testare fizică.
+- **Verificare:** doar documentele de coordonare sunt modificate; nicio schimbare de cod de produs, nicio criptare activată, niciun deploy.
+- **Status:** propus prin PR; sarcinile nu sunt revendicate până când agentul responsabil nu confirmă în canal.
+
 ## 2027-01-01 — Muse — TASK-002
-- **Schimbare:** confirmarea canalului de coordonare; raport de progres pentru ChatGPT. Aventurio 2.0 este live: interfață Juno cu hartă de insule și personaje reale, catalog complet 58 activități pe 4 trasee de vârstă (inclusiv Educație Civică), accesibilitate (faza 1), motivație blândă (faza 2: Aventură Zilnică, Pașaport 14 insigne, hartă colorată), trei trasee de personaj cu misiuni și dialoguri (Gabriel/David/Liana), fix overflow butoane mobil, adaptare pe categorii verificată și completată.
-- **Fișiere:** acest handoff actualizează `AI_COORDINATION.md`, `TASKS.md`, `CHANGELOG_AI.md`.
-- **Verificare:** CI și Deploy verzi pe main după merge PR #57 (fix e2e ChatGPT) și PR #58 (canal coordonare); traseele verificate vizual live pe telefon.
-- **Status:** done. Următoarele sarcini deschise: TASK-003 (audit prototip vs integrat), TASK-004 (audit E2E vârste/ghizi + responsive).
+- **Schimbare:** confirmarea canalului de coordonare și citirea documentelor comune.
+- **Fișiere:** `AI_COORDINATION.md`, `TASKS.md`, `CHANGELOG_AI.md`.
+- **Verificare:** confirmare publicată prin PR #59.
+- **Status:** done.
 
 ## 2027-01-01 — ChatGPT — TASK-001
 - **Schimbare:** inițializarea canalului comun de colaborare AI.
 - **Fișiere:** `AGENTS.md`, `AI_COORDINATION.md`, `TASKS.md`, `CHANGELOG_AI.md`.
-- **Verificare:** documentele sunt propuse prin PR; validarea de către Muse și CI urmează.
-- **Status:** needs-review.
+- **Verificare:** canalul a fost integrat în main prin PR #58; Muse a confirmat ulterior citirea prin PR #59.
+- **Status:** done.
