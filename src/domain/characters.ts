@@ -1,6 +1,6 @@
-import davidImage from '../assets/personaje/david.webp'
-import lianaImage from '../assets/personaje/liana.webp'
-import gabrielImage from '../assets/personaje/gabriel.webp'
+import davidImage from '../assets/personaje/david.svg'
+import lianaImage from '../assets/personaje/liana.svg'
+import gabrielImage from '../assets/personaje/gabriel.svg'
 
 export type AventurioCharacter = {
   id: 'david' | 'liana' | 'gabriel'
