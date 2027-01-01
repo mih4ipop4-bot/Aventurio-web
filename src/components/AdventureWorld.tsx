@@ -26,7 +26,7 @@ export const adventureMissions:Mission[]=[
 {id:'fair-reasoning',age:'older',icon:'⚖️',title:{ro:'Gândire echilibrată',en:'Balanced thinking'},detail:{ro:'Alege concluzia susținută de dovezi.',en:'Choose the conclusion supported by evidence.'},question:{ro:'Trei zile au fost ploioase. Ce concluzie este justificată?',en:'It rained for three days. Which conclusion is justified?'},options:[{ro:'Va ploua sigur tot anul',en:'It will definitely rain all year'},{ro:'În acele trei zile a plouat; avem nevoie de mai multe date pentru o tendință',en:'It rained on those three days; more data is needed for a trend'},{ro:'Nu mai există anotimpuri',en:'Seasons no longer exist'}],answer:1,explanation:{ro:'O concluzie bună nu depășește dovezile disponibile. Trei zile nu descriu singure clima.',en:'A sound conclusion does not go beyond the evidence. Three days alone do not describe the climate.'}}
 ]
 const groups=[{id:'early',label:{ro:'3–4 ani',en:'Ages 3–4'}},{id:'preschool',label:{ro:'5–6 ani',en:'Ages 5–6'}},{id:'primary',label:{ro:'7–10 ani',en:'Ages 7–10'}},{id:'older',label:{ro:'11–12 ani',en:'Ages 11–12'}}] as const
-function ageGroup(age:number){return age<=4?'early':age<=6?'preschool':age<=10?'primary':'older'}
+export function ageGroup(age:number){return age<=4?'early':age<=6?'preschool':age<=10?'primary':'older'}
 
 export function AdventureWorld(){
  const{i18n}=useTranslation(),language=i18n.language.startsWith('en')?'en':'ro'
