@@ -49,6 +49,16 @@ describe('Juno home interface', () => {
     expect(localStorage.getItem('aventurio-juno-guide')).toBe('liana')
   })
 
+  it('shows the real character portraits for the guides and team cards', () => {
+    const { container } = render(<MemoryRouter><JunoHome /></MemoryRouter>)
+    const sources = [...container.querySelectorAll('img')].map((img) => img.getAttribute('src') ?? '')
+    for (const name of ['david', 'liana', 'gabriel']) {
+      expect(sources.some((src) => src.includes(name))).toBe(true)
+    }
+    // guide face + 3 picker thumbs + 3 team cards
+    expect(sources.length).toBeGreaterThanOrEqual(7)
+  })
+
   it('shows real stars from the active profile progress, with island badges', async () => {
     useAppStore.setState({ activeProfileId: 'child-1' })
     profiles.mockResolvedValue([profile('child-1', 'Ana')])
