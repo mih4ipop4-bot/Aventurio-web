@@ -105,8 +105,8 @@ test('supports keyboard access to the skip link and main content', async ({ page
 
 test('supports keyboard operation of the game selector and quiz answers', async ({ page }) => {
   await page.goto('jocuri')
-  const logicButton = page.getByRole('button', { name: 'Gândește și descoperă' })
-  await logicButton.focus()
+  const logicLink = page.getByRole('link', { name: /Quiz de logică/i })
+  await logicLink.focus()
   await page.keyboard.press('Enter')
 
   const quiz = page.locator('.logic-card')
@@ -126,7 +126,7 @@ test('keeps interactive adventure missions usable on phone and tablet', async ({
     await page.addInitScript(() => localStorage.setItem('aventurio-juno-guide', 'gabriel'))
     await page.goto('aventuri')
     await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
-    await page.getByRole('button', { name: /Culorile pădurii/ }).click()
+    await page.getByRole('link', { name: /Culorile pădurii/ }).click()
     await expect(page.getByRole('heading', { name: 'Ce culoare are de obicei iarba?' })).toBeVisible()
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   }
@@ -259,10 +259,13 @@ test('keeps adventure progress offline and isolated between child profiles', asy
   })
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
   await context.setOffline(true)
-  await page.getByRole('button', { name: /Culorile pădurii/ }).click()
+  await page.getByRole('link', { name: /Culorile pădurii/ }).click()
   await page.getByRole('button', { name: 'Verde' }).click()
   await expect(page.getByText(/Iarba sănătoasă este de obicei verde/)).toBeVisible()
   await page.reload()
+  // Reload keeps the deep-linked mission page; return to the map before opening the parent area.
+  await expect(page.getByRole('heading', { name: 'Culorile pădurii' })).toBeVisible()
+  await page.getByRole('link', { name: /Toate misiunile/ }).click()
   await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
 
   // Open the parent dashboard from the adventure using the app's in-app navigation while offline.
@@ -352,8 +355,8 @@ test('keeps the expanded games and creative studio usable across phone, tablet a
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 900 }]) {
     await page.setViewportSize(viewport)
     await page.goto('jocuri')
-    await page.getByRole('button', { name: /Detectivul de cuvinte/ }).click()
-    await expect(page.getByRole('heading', { name: 'Detectivul de cuvinte' })).toBeVisible()
+    await page.getByRole('link', { name: /Detectivul de cuvinte/ }).click()
+    await expect(page.locator('.game-detail-heading h1')).toHaveText('Detectivul de cuvinte')
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
     await page.goto('atelier')

@@ -9,6 +9,9 @@ import { OfflineIndicator } from './components/OfflineIndicator'
 import { ScreenTimeGuard } from './components/ScreenTimeGuard'
 import { AccessibilityBar } from './components/AccessibilityBar'
 
+const AdventureExtrasPage = lazy(() => import('./components/AdventureExtrasPage').then((module) => ({ default: module.AdventureExtrasPage })))
+const MissionDetailPage = lazy(() => import('./components/MissionDetailPage').then((module) => ({ default: module.MissionDetailPage })))
+const GameDetailPage = lazy(() => import('./components/GameDetailPage').then((module) => ({ default: module.GameDetailPage })))
 const GamesHub = lazy(() => import('./components/GamesHub').then((module) => ({ default: module.GamesHub })))
 const LearningHub = lazy(() => import('./components/LearningHub').then((module) => ({ default: module.LearningHub })))
 const ParentDashboard = lazy(() => import('./components/ParentDashboard').then((module) => ({ default: module.ParentDashboard })))
@@ -50,7 +53,10 @@ function AppLayout() {
     <ScreenTimeGuard><Routes>
       <Route path="/" element={<JunoHome />} />
       <Route path="/aventuri" element={<AdventureWorld />} />
+      <Route path="/aventuri/misiuni/:missionId" element={<MissionDetailPage />} />
+      <Route path="/aventuri/activitati" element={<AdventureExtrasPage />} />
       <Route path="/jocuri" element={<GamesHub />} />
+      <Route path="/jocuri/:gameId" element={<GameDetailPage />} />
       <Route path="/invatare" element={<LearningHub />} />
       <Route path="/atelier" element={<DrawingStudio />} />
       <Route path="/povesti" element={<InteractiveStory />} />

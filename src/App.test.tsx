@@ -26,6 +26,21 @@ describe('Aventurio application foundation',()=>{
   const routes=[{path:'/aventuri',heading:/harta micilor aventuri/i},{path:'/atelier',heading:/desenează o lume minunată/i},{path:'/povesti',heading:/o poveste prinde viață/i},{path:'/credinta',heading:/bunătate, recunoștință și credință/i}]
   for(const route of routes){const{unmount}=render(<MemoryRouter initialEntries={[route.path]}><App/></MemoryRouter>);expect(await screen.findByRole('heading',{name:route.heading})).toBeInTheDocument();unmount()}
  })
+ it('opens each adventure mission on its own route',async()=>{
+  render(<MemoryRouter initialEntries={['/aventuri/misiuni/forest-colours']}><App/></MemoryRouter>)
+  expect(await screen.findByRole('heading',{name:'Culorile pădurii'})).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:/toate misiunile/i})).toHaveAttribute('href','/aventuri')
+ })
+ it('keeps the special adventure and civic activity collection reachable',async()=>{
+  render(<MemoryRouter initialEntries={['/aventuri/activitati']}><App/></MemoryRouter>)
+  expect(await screen.findByRole('heading',{name:/activități speciale/i})).toBeInTheDocument()
+  expect(screen.getByRole('heading',{name:/micii cetățeni/i})).toBeInTheDocument()
+ })
+ it('opens each game on its own route',async()=>{
+  render(<MemoryRouter initialEntries={['/jocuri/pattern']}><App/></MemoryRouter>)
+  expect(await screen.findByRole('heading',{name:'Șiruri și modele'})).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:/toate jocurile/i})).toHaveAttribute('href','/jocuri')
+ })
  it('shows the parent PIN setup before opening family settings',async()=>{
   render(<MemoryRouter initialEntries={['/parinti']}><App/></MemoryRouter>)
   expect(await screen.findByRole('heading',{name:/configurează accesul părinților/i})).toBeInTheDocument()
