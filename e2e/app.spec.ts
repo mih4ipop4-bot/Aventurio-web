@@ -263,6 +263,9 @@ test('keeps adventure progress offline and isolated between child profiles', asy
   await page.getByRole('button', { name: 'Verde' }).click()
   await expect(page.getByText(/Iarba sănătoasă este de obicei verde/)).toBeVisible()
   await page.reload()
+  // Reload keeps the deep-linked mission page; return to the map before opening the parent area.
+  await expect(page.getByRole('heading', { name: 'Culorile pădurii' })).toBeVisible()
+  await page.getByRole('link', { name: /Toate misiunile/ }).click()
   await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
 
   // Open the parent dashboard from the adventure using the app's in-app navigation while offline.
