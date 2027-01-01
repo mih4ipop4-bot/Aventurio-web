@@ -251,6 +251,74 @@ Lansarea publică se face doar când **toate** sunt bifate:
 | Domeniu de găzduire gratuit (GitHub Pages) | Limite, fără backend | Acceptat pentru lansare: totul e local; mutarea ulterioară nu schimbă datele utilizatorilor |
 | Așteptări de „aplicație în magazin” | Confuzie părinți | Comunicare clară: se instalează din browser (PWA), fără cont |
 
+
+## 10. Direcții de platformă Aventurio 2.0 — motivație, personalizare, accesibilitate, părinți (propunere Mihai, 2027-01-01)
+
+Principii neschimbate: **offline-first** (totul funcționează fără rețea după prima încărcare) și **privacy-first** (datele rămân pe dispozitiv, fără conturi, fără analitice, fără reclame). Diferența dintre „o colecție de exerciții” și o platformă pe care copiii revin zilnic stă în sistemele de mai jos — fiecare mapată pe starea reală din cod (verificat 2027-01-01 pe ramura `aventurio-interfata-juno`): **existing** = există, **partial** = există o bază de extins, **new** = de creat.
+
+### 10.1 Gamificare blândă (fără dependență sau presiune)
+
+| Direcție | Stare | Prioritate / fază | Efort | Dependențe |
+|---|---|---|---|---|
+| Mascotă/companion evolutiv: casa/grădina/nava ghidului crește cu stelele (fără monede reale, fără loot boxes) | **partial** — ghizii David/Liana/Gabriel cu portrete reale și stelele din progres există; evoluția vizuală e nouă | Medie / după lansare | M | Stele (există); praguri de creștere documentate; artă SVG pe etape |
+| Pașaportul Aventurierului: stickere/insigne tematice bilingve (Maestrul Diacriticelor, Explorator Spațial, 7 zile la rând) | **partial** — progresul per activitate și stelele există; insignele și colecția sunt noi | Mare / la lansare (v1 simplă) | M | Reguli de acordare derivate din progres existent, fără stocare paralelă; atenție la insignele de tip „zile la rând” (vezi reguli §10.7) |
+| Hartă a progresului pe lumi: insule/stații SVG care se colorează și se deblochează treptat | **partial** — harta Juno cu insule + insigne de stele și deblocarea nivelurilor din curriculum există; colorarea progresivă a lumilor e nouă | Mare / la lansare | M | Progres pe insule (există, `explorerStars`); praguri de colorare/deblocare blânde, fără blocarea conținutului de bază |
+
+### 10.2 Învățare adaptivă și retenție inteligentă (100% local)
+
+| Direcție | Stare | Prioritate / fază | Efort | Dependențe |
+|---|---|---|---|---|
+| Repetiție spațiată: greșelile reapar discret după 1, 3 și 7 zile (IndexedDB) | **new** — progresul stochează doar scor/terminat/`updatedAt` per activitate, nu greșelile pe itemi | Mare / după lansare (cere istoric) | L | Captarea greșelilor pe itemi în activități (schimbare de schemă + migrare testată); reguli de programare; backup include noile date |
+| Aventură Zilnică 3–5 minute: 1 limbă + 1 logică/mate + 1 curiozitate | **partial** — practica adaptivă pe vârste (citire+mate) există; compoziția zilnică și curiozitatea sunt noi | Mare / la lansare | M | Selectarea activităților pe categorie (există); conținut de curiozități RO/EN; fără penalizarea zilei sărite |
+| Dificultate automată: 3 greșeli consecutive → indiciu vizual + scădere temporară, fără mesaj negativ | **partial** — dificultatea pe ghid/vârstă și indicii punctuale există; regula celor 3 greșeli e nouă (notată deja ca rămasă în §5.2) | Mare / înainte de lansare | M | Numărarea greșelilor în sesiune (nu istoric lung); aplicare uniformă prin helper comun, nu per activitate |
+
+### 10.3 Accesibilitate și moduri senzoriale (3–12 ani)
+
+| Direcție | Stare | Prioritate / fază | Efort | Dependențe |
+|---|---|---|---|---|
+| Mod prietenos cu dislexia: font lizibil, spațiere mărită litere/rânduri, contrast blând crem/pastel | **new** — fontul actual e Nunito, fără mod dedicat; `prefers-reduced-motion` există | Mare / înainte de lansare | S–M | Setare în zona părinților + comutator vizibil; verificare contrast zi/noapte; fără font extern blocant (offline) |
+| Mod „Fără sunet / Liniște” și „Fără cronometru”, ușor de găsit | **partial** — comutatoare sunet/voce există în zona părinților; cronometrul e deja opțional (Înmulțirea); lipsește accesul rapid din zona copilului și un mod liniște unitar | Mare / înainte de lansare | S | Setările existente (`soundEnabled`, `voiceEnabled`); niciun sunet nu pornește singur în mod liniște |
+| Suport audio TTS pe butoanele importante pentru 3–5 ani | **partial** — `ReadAloudButton` există în povești, citire, vocabular, curriculum, credință; acoperirea butoanelor/instrucțiunilor e incompletă | Mare / înainte de lansare (fluxurile principale) | M | Vocea dispozitivului (degradare elegantă dacă lipsește, §9); etichete RO/EN pentru fiecare buton citit |
+
+### 10.4 Experiențe offline-real („de pe ecran în lumea reală”)
+
+| Direcție | Stare | Prioritate / fază | Efort | Dependențe |
+|---|---|---|---|---|
+| Fișe printabile generate local SVG/PDF: trasare, labirinturi, sudoku, diplome cu numele copilului | **partial** — salvarea SVG există (desen, curcubeu, casă, navă); fișele și diploma sunt noi | Medie / la lansare (v1: diplomă + 2–3 fișe) | M | Generare locală + CSS de printare (PDF prin printarea browserului, fără server); numele doar din profilul local |
+| Misiuni offline în casă/natură, bifate de părinte („Găsește 3 obiecte triunghiulare”) | **new** — faptele bune din Colțul credinței sunt cel mai apropiat model | Medie / după lansare | M | Catalog de misiuni RO/EN pe vârste; bifare de către părinte (PIN), stele fără umflare (o înregistrare per misiune) |
+| Calendar de lectură: cărți citite fizic notate, cu stele în Aventurio | **new** | Mică / după lansare | S–M | Introducere de către părinte; fără titluri impuse; stele plafonate ca la credință |
+
+### 10.5 Instrumente în Zona Părinților
+
+| Direcție | Stare | Prioritate / fază | Efort | Dependențe |
+|---|---|---|---|---|
+| Recomandări săptămânale automate din istoricul local („excelent la forme, de exersat scăderi 10–20”) | **partial** — raportul cu stele/categorii există; recomandările sunt noi, iar istoricul pe încercări nu se stochează încă | Mare / la lansare (v1 din scoruri existente), v2 după istoricul de greșeli | M | Reguli transparente, calculate local; fără etichete negative despre copil; depinde de §10.2 pentru precizie |
+| Planificator de rutină / limită flexibilă: școală vs weekend, mesaj prietenos de încheiere în locul blocării bruște | **partial** — limita zilnică și `ScreenTimeGuard` există; programul diferențiat și încheierea prietenoasă sunt noi | Mare / înainte de lansare (încheierea prietenoasă), restul la lansare | S–M | Setările existente; avertizare blândă înainte de limită; niciodată blocare în mijlocul unei activități fără anunț |
+| Backup criptat cu parolă (Web Crypto), backupul JSON actual fiind necriptat | **partial** — backup/restore JSON există și e verificat; criptarea e nouă | Medie / după lansare, legat de decizia stage 75 (§5.5) | M–L | Parolă doar a părintelui, recuperare imposibilă fără ea (spus cinstit); teste de migrare/rollback; nu blochează lansarea |
+
+### 10.6 Comunitate fără conturi online
+
+| Direcție | Stare | Prioritate / fază | Efort | Dependențe |
+|---|---|---|---|---|
+| Mod grădiniță/școală: vedere pentru educatori, setări pe clasă, fișe tematice | **new** — profilele multiple există, vederea de clasă nu | Mică / după lansare | L | Decizie de produs separată; fără date ale copiilor din clasă dincolo de necesar; fișele din §10.4 |
+| Pachete de conținut modulare JSON descărcabile („Animale din România”, „Spațiul Cosmic”) | **partial** — catalogul structurat există, conținutul e în cod; descărcarea/instalarea de pachete e nouă | Mică / după lansare | L | Găzduire și validare de schemă; tensiune cu offline-first — pachetele instalate trebuie să meargă offline; fără conținut terț neverificat |
+
+### 10.7 Reguli de siguranță pentru aceste sisteme
+
+1. **Fără dependență, fără presiune:** fără monede reale, loot boxes, recompense aleatorii, clasamente între copii sau mesaje de vinovăție („ai pierdut seria!”). Insignele de consecvență sărbătoresc, nu pedepsesc ziua sărită.
+2. **Nimic nu se pierde:** stelele, insignele și evoluția companionului nu scad niciodată; dificultatea scăzută temporar e ajutor, nu regres înregistrat.
+3. **Date doar locale:** greșelile, istoricul și recomandările rămân în IndexedDB pe dispozitiv; intră în backupul manual al părintelui, niciodată online; orice stocare nouă se documentează în `PRIVACY.md` (§6).
+4. **Părintele controlează:** modurile senzoriale, limitele și bifările offline sunt setate/bifate de părinte (PIN); copilul nu poate cumpăra, descărca sau partaja nimic.
+5. **Accesibilitatea nu e opțiune de marketing:** modurile din §10.3 se verifică pe dispozitive reale și cu cititor de ecran, ca restul fluxurilor (§5.6, §5.9).
+
+### 10.8 Ordinea recomandată de implementare
+
+1. **Înainte de lansare** (mic efort, mare încredere): dificultate automată blândă (§10.2), mod liniște + fără cronometru ușor de găsit, mod prietenos cu dislexia, TTS pe fluxurile principale, încheiere prietenoasă la limita de ecran.
+2. **La lansare** (motivul de revenire zilnică): Aventură Zilnică, Pașaportul Aventurierului v1, harta care se colorează, recomandări săptămânale v1 din scorurile existente, diplomă + fișe printabile v1, limită școală/weekend.
+3. **După lansare** (cer istoric sau decizii separate): repetiție spațiată (după captarea greșelilor), companion evolutiv, misiuni offline, calendar de lectură, backup criptat (cu decizia stage 75), mod grădiniță/școală, pachete modulare.
+
+Nicio direcție de aici nu blochează lansarea pentru 3–7 ani (§8); cele din faza 1 intră în checklist doar dacă sunt livrate și verificate ca restul (§6).
+
 ---
 
 *Plan viu: se actualizează la fiecare etapă închisă — ce s-a făcut se mută în §3, țintele atinse se bifează, numerele se re-inventariază din cod, nu din memorie.*
