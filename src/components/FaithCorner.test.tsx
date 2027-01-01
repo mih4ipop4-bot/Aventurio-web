@@ -34,7 +34,7 @@ describe('Faith corner progress', () => {
     fireEvent.click(deeds[0])
     expect(record).toHaveBeenCalledWith('child-1', 'faith-prayer', 100)
     expect(record).toHaveBeenCalledWith('child-1', 'faith-kindness', 100)
-    expect(screen.getAllByRole('button', { name: /bravo! făcut/i })).toHaveLength(2)
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /bravo! făcut/i })).toHaveLength(2))
     // The island badge and total grow from these records.
     const stars = explorerStars([entry('child-1', 'faith-prayer', 100), entry('child-1', 'faith-kindness', 100)])
     expect(stars.byIsland.faith).toBe(6)
@@ -47,6 +47,20 @@ describe('Faith corner progress', () => {
     render(<FaithCorner />)
     await waitFor(() => expect(screen.getByRole('button', { name: /bravo! făcut/i })).toBeDisabled())
     expect(record).not.toHaveBeenCalled()
+  })
+
+  it('does not mark an activity complete when persistence fails and allows retry', async () => {
+    useAppStore.setState({ activeProfileId: 'child-1' })
+    record.mockRejectedValueOnce(new Error('IndexedDB write failed'))
+    render(<FaithCorner />)
+    const prayer = await screen.findByRole('button', { name: /am spus rugăciunea/i })
+    fireEvent.click(prayer)
+    expect(await screen.findByRole('alert')).toHaveTextContent(/nu a putut fi salvată/i)
+    expect(screen.getByRole('button', { name: /am spus rugăciunea/i })).toBeEnabled()
+    record.mockResolvedValueOnce(undefined)
+    fireEvent.click(screen.getByRole('button', { name: /am spus rugăciunea/i }))
+    await waitFor(() => expect(screen.getByRole('button', { name: /bravo! făcut/i })).toBeDisabled())
+    expect(record).toHaveBeenCalledTimes(2)
   })
 
   it('without an active profile nothing is recorded and nothing breaks', async () => {
