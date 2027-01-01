@@ -33,3 +33,15 @@ describe('Aventurio application foundation',()=>{
   expect(screen.getByLabelText(/confirmă pin-ul/i)).toBeInTheDocument()
  })
 })
+
+
+describe('Future HTML modules catalogue',()=>{
+ it('opens the future modules page from its route and navigation',async()=>{
+  render(<MemoryRouter initialEntries={['/module-viitoare']}><App/></MemoryRouter>)
+  expect(await screen.findByRole('heading',{name:/module viitoare/i})).toBeInTheDocument()
+  expect(screen.getByRole('heading',{name:/puzzle-uri interactive/i})).toBeInTheDocument()
+  expect(screen.getByRole('heading',{name:/jocuri matematice/i})).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:/module viitoare/i})).toHaveAttribute('href','/module-viitoare')
+  expect(screen.getByText(/nu rulează încă jocuri html/i)).toBeInTheDocument()
+ })
+})
