@@ -31,6 +31,11 @@ describe('Aventurio application foundation',()=>{
   expect(await screen.findByRole('heading',{name:'Culorile pădurii'})).toBeInTheDocument()
   expect(screen.getByRole('link',{name:/toate misiunile/i})).toHaveAttribute('href','/aventuri')
  })
+ it('keeps the special adventure and civic activity collection reachable',async()=>{
+  render(<MemoryRouter initialEntries={['/aventuri/activitati']}><App/></MemoryRouter>)
+  expect(await screen.findByRole('heading',{name:/activități speciale/i})).toBeInTheDocument()
+  expect(screen.getByRole('heading',{name:/micii cetățeni/i})).toBeInTheDocument()
+ })
  it('opens each game on its own route',async()=>{
   render(<MemoryRouter initialEntries={['/jocuri/pattern']}><App/></MemoryRouter>)
   expect(await screen.findByRole('heading',{name:'Șiruri și modele'})).toBeInTheDocument()
