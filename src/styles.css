@@ -435,3 +435,20 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .backup-status{margin:12px 0 0;color:#438253}
 
 .age-category-badge{display:inline-block;margin:.35rem 0 0;padding:.3rem .7rem;border-radius:999px;background:rgba(45,212,191,.16);font-size:.85rem;font-weight:600}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.catalog-tile{min-height:64px;border:2px solid #eee8e2;border-radius:16px;background:#fff;font-size:30px;cursor:pointer}
+.catalog-tile.found{transform:scale(.96)}
+.catalog-tile.shape-tile{color:#6c5ce7}
+.catalog-tile.planet-tile{font-size:16px;font-weight:800;color:#453d58;padding:8px 4px}
+.catalog-outline{font-size:84px;line-height:1;text-align:center;color:#d9d2f5;margin:8px 0}
+.catalog-train{display:flex;align-items:center;gap:10px;font-size:34px;margin:12px 0;flex-wrap:wrap}
+.catalog-wagon{border:3px solid #b08968;border-radius:12px;padding:8px 12px;background:#fff8ec;font-size:26px;letter-spacing:2px}
+.catalog-word{display:flex;align-items:center;gap:14px;font-size:34px;color:#453d58;margin:12px 0}
+.catalog-word-emoji{font-size:52px}
+.catalog-equation{font-size:40px;font-weight:1000;color:#453d58;text-align:center;margin:14px 0}
+.catalog-timer{display:flex;gap:8px;align-items:center;font-weight:700;color:#554b68;margin-top:8px}
+.catalog-timer input{width:22px;height:22px}
+.catalog-orbit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:24px;margin:10px 0}
+.catalog-placed{font-size:15px;font-weight:800;background:#eef4ff;border-radius:999px;padding:5px 10px;color:#35507a}
+.bilingual-card span{font-size:17px;font-weight:900}
+@media(max-width:480px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-tile{min-height:56px;font-size:26px}}
