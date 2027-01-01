@@ -1,5 +1,8 @@
 # Securitate AVENTURIO
 
+## Checklist de acceptanță
+Pentru testele practice ale PIN-ului, IndexedDB, backupului JSON, scenariilor de pierdere/resetare și benchmarkului KDF, consultă [docs/SECURITY_ACCEPTANCE_CHECKLIST.md](docs/SECURITY_ACCEPTANCE_CHECKLIST.md). Checklistul nu activează criptarea și nu înlocuiește aprobarea separată a unei implementări.
+
 ## Raportarea problemelor
 Pentru o problemă de securitate, nu publicați date personale ale copiilor sau detalii exploatabile într-un issue public. Contactați administratorul repository-ului prin canal privat GitHub.
 
