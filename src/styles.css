@@ -220,6 +220,7 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .faith-values{max-width:850px;margin:35px auto 0}.faith-values>h2{text-align:center;color:#514861;font-size:21px}
 .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .value-grid article{padding:18px;border:1px solid #eee8e2;border-radius:17px;background:#fff;text-align:center}
+.faith-done-button{display:block;margin:14px auto 0;padding:10px 18px;border:2px solid #f2c94c;border-radius:999px;background:#fff8e1;color:#7a5b00;font-weight:700;cursor:pointer}.faith-done-button:disabled{opacity:.75;cursor:default;background:#fdf3d7}.faith-done-button:focus-visible{outline:3px solid #7c6bd9;outline-offset:2px}
 .value-grid article>span{font-size:28px}.value-grid h3{margin:9px 0 5px;color:#514861;font-size:14px}.value-grid p{margin:0;color:#92899b;font-size:11px;line-height:1.6}
 @media(max-width:620px){.mission-card{align-items:flex-start;flex-wrap:wrap}.mission-copy{flex-basis:calc(100% - 85px)}.mission-toggle{margin-left:42px}.drawing-actions{flex-wrap:wrap}.drawing-actions button{min-width:40%}.value-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mission-progress i{transition:none}}
