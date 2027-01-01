@@ -17,14 +17,14 @@ beforeEach(() => {
 describe('age-adapted activities', () => {
   it('Gabriel (3–4) gets 3 memory pairs and the category badge', async () => {
     localStorage.setItem(GUIDE_STORAGE_KEY, 'gabriel')
-    const { container } = render(<MemoryRouter initialEntries={['/jocuri']}><App /></MemoryRouter>)
+    const { container } = render(<MemoryRouter initialEntries={['/jocuri/memory']}><App /></MemoryRouter>)
     expect(await screen.findByText(/adaptate pentru Gabriel • 3–4 ani/i)).toBeInTheDocument()
     expect(container.querySelectorAll('.memory-card')).toHaveLength(6)
   })
 
   it('Liana (8+) gets 6 memory pairs', async () => {
     localStorage.setItem(GUIDE_STORAGE_KEY, 'liana')
-    const { container } = render(<MemoryRouter initialEntries={['/jocuri']}><App /></MemoryRouter>)
+    const { container } = render(<MemoryRouter initialEntries={['/jocuri/memory']}><App /></MemoryRouter>)
     expect(await screen.findByText(/adaptate pentru Liana • 8\+ ani/i)).toBeInTheDocument()
     expect(container.querySelectorAll('.memory-card')).toHaveLength(12)
   })
