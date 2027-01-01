@@ -1,0 +1,206 @@
+# AVENTURIO — Plan de dezvoltare
+
+> Document de lucru pentru repo-ul `mih4ipop4-bot/Aventurio-web`.
+> Întocmit la 1 ianuarie 2027, pe baza inventarului real din cod (ramura `main` + ramura `aventurio-interfata-juno`).
+> Convenție: **FAPT** = verificat în cod/la rulare; **ȚINTĂ** = propunere de atins, nu stare actuală.
+> Acest plan completează `DEVELOPMENT_ROADMAP.md` (istoricul etapelor 1–63) și nu îl înlocuiește.
+
+---
+
+## 1. Viziune și public țintă
+
+**Viziune:** un spațiu sigur, cald și fără reclame în care copiii mici joacă, învață și descoperă — în română și engleză, pe telefonul/tableta familiei, inclusiv fără internet — iar părinții văd progresul și controlează timpul de ecran.
+
+- **Public principal (ȚINTĂ de produs):** copii de **3–7 ani**, ghidați de David (6), Liana (7) și Gabriel (3).
+- **Public secundar (FAPT, deja în cod):** curriculum-ul acoperă patru benzi de vârstă — 3–4, 5–6, 7–10 și 11–12 ani. Conținutul pentru 8–12 ani rămâne, dar interfața și prioritățile de conținut se optimizează pentru 3–7 ani.
+- **Părinții** sunt utilizatori de prim rang: profile izolate per copil, PIN, raport de progres cu stele, limită zilnică de ecran, backup local.
+- **Valori:** fără pedepse în jocuri (greșeala se întâmpină blând și se poate reîncerca), fără chat, fără reclame, fără colectare de date personale, conținut potrivit vârstei și credinței familiei (Colțul credinței: rugăciune, valori, fapte bune).
+
+## 2. Starea actuală (FAPT, 1 ianuarie 2027)
+
+### 2.1 Ce e live
+- Site public pe GitHub Pages: https://mih4ipop4-bot.github.io/Aventurio-web/ (din `main`, deploy controlat — vezi §8).
+- Stack: Vite + React 19 + TypeScript + React Router, Tailwind v4, Zustand, Dexie/IndexedDB (date locale), i18next RO/EN, PWA (`vite-plugin-pwa`), Vitest + Testing Library + Playwright.
+- 8 rute: `/` (acasă), `/aventuri`, `/jocuri`, `/invatare`, `/atelier`, `/povesti`, `/credinta`, `/parinti` + pagină 404.
+- **Linkurile directe reparate și live (azi):** subpaginile deschise direct / reîncărcate / partajate nu mai dau 404 de GitHub Pages (redirect SPA prin `public/404.html` + restaurarea căii în `index.html`, lanț verificat HTTP).
+- Datele rămân pe dispozitiv (IndexedDB); fără cont, fără cloud, fără analitice. `PRIVACY.md`, `SECURITY.md`, `RELEASE_CHECKLIST.md`, `ACCEPTANCE_CHECKLIST.md`, `DEPLOYMENT.md` există în repo.
+
+### 2.2 Ce e pe ramura `aventurio-interfata-juno` (neintegrat în main)
+- **Interfața Juno integrată în React:** pagina principală nouă (`JunoHome`) — hartă cu 6 insule plutitoare spre rutele reale, alegerea ghidului (accent + salut, persistată local), mod zi/noapte, navigare mare tactilă, RO/EN pentru textele noi, echipa Aventurio păstrată.
+- **Stele din progresul real:** contor lângă ghid + insigne pe insule, derivate la citire din `progressRepository` cu aceeași regulă ca zona părinților (scor ≥90 → 3 stele, ≥70 → 2, >0 → 1); fără sistem paralel de puncte; izolare între profile păstrată; stare neutră fără profil activ.
+- **Colțul credinței legat la progres:** „Am spus rugăciunea” și „Am făcut asta azi” (bunătate, recunoștință, iertare) înregistrează completări `faith-*`; fără umflare la repetare.
+- **Verificare (FAPT):** 133/133 teste unitare trec (29 fișiere), build de producție trece (tsc + vite + PWA). CI-ul GitHub nu rulează pe această ramură prin design (doar `main`, `aventurio-development`, PR-uri spre `main`) — verdictul CI vine la PR.
+- **Prototipul standalone** (`prototype-interfata-juno/index.html`): 21 de activități jucabile, navigare pe pagini fără scroll lung, verificat activitate cu activitate în browser + audit de cod; defectele găsite au fost reparate (stea la „Numără stelele”, plasare garantată, PIN re-blocat, dublu-click, bara de jos pe mobil).
+
+### 2.3 Ce e neintegrat / deschis
+- **Stage 75** (`aventurio-stage-75-encryption-architecture`): 14 commit-uri peste main, CI roșu, fără PR. Propunerea de arhitectură de criptare e documentată (`docs/SECURITY_ENCRYPTION_PROPOSAL_STAGE_75.md`, evaluare KDF), dar implementarea nu e integrată și nu trebuie grăbită (vezi §6.5).
+- Etapele 67–74 sunt integrate în main prin PR-uri squash (#39–#54); ramurile vechi rămân doar istoric și pot fi șterse fără pierdere (doar cu acord explicit).
+- Ghidul ales nu schimbă încă dificultatea activităților reale (în prototip o face).
+- Butonul „Ascultă” depinde de vocile dispozitivului; pe unele browsere e indisponibil — degradare elegantă necesară și verificată pe dispozitive reale.
+- Footer fără pagini de contact/legal vizibile din interfață (documentele există în repo, nu în site).
+
+## 3. Etape făcute (istoric pe scurt)
+
+Detaliul complet: `DEVELOPMENT_ROADMAP.md` (etapele 1–63, cu jurnale) și istoricul PR-urilor.
+
+| Perioadă | Ce s-a făcut |
+|---|---|
+| Etapele 1–8 | Fundație: repo, rutare, stare, IndexedDB, RO/EN, personaje, motor de activități, profile/progres/părinți, offline + accesibilitate de bază |
+| Etapele 9–16 | Bibliotecă de învățare pe vârste, PIN părinți (PBKDF2), localizare completă, jocuri (memory, pattern), progres persistent, limită de ecran, alfabet complet cu diacritice, publicare GitHub Pages |
+| Etapele 17–21 | Citire cu voce, aritmetică + înțelegerea textului, întărire PWA, întreținere CI, integrare în `main` |
+| Etapele 22–36 | Curriculum 2.0: 4 benzi de vârstă, niveluri cu deblocare secvențială, formate multiple (alegere, adevărat/fals, pași ordonați, perechi, construire de cuvinte, răspuns numeric), citire/matematică practică, știință/geografie, misiuni creative ghidate, povești interactive cu ramificații |
+| Etapele 37–52 | Joc logic în bibliotecă, misiuni de aventură interactive, raport părinți cu stele, accesibilitate Playwright, backup/restore local validat, izolare profile verificată, ștergere profil cu confirmare, întărire limită de ecran (multi-tab, suspendare, rollover) |
+| Etapele 53–63 | Detectivul de cuvinte (dificultate după vârstă), povești noi, proiecte creative salvate, filtrare raport părinți, audit confidențialitate/securitate, acceptanță responsive + accesibilitate, release 2.0 |
+| Etapele 64–74 | (din PR-uri) backup confirmat, stocare UI sigură, izolare profile + audit, backup/rollback/validare, date familiale offline, amânarea citirii datelor copilului până la deblocarea PIN, audit acces părinți |
+| Stage 75 | Propunere arhitectură criptare + evaluare KDF — **neintegrat, CI roșu** |
+| 1 ian 2027 | Revizie site; reparare linkuri directe (live); inventar ramuri/CI; prototip interfață Juno cu activități reale, verificat și reparat; integrare React pe ramură separată; stele din progres real + Colțul credinței legat la progres; navigare pe pagini în prototip |
+
+## 4. Inventar mini-jocuri și activități (FAPT din cod)
+
+### 4.1 Aplicația reală (main)
+**Jocuri istețe — 4 mini-jocuri:** Găsește perechea (memory), Secvența/Pattern, Quiz de logică, Detectivul de cuvinte (dificultate după vârstă).
+
+**Învățare — 9 module:** traseu curriculum (4 benzi de vârstă × 8 niveluri = **32 de niveluri** cu provocări punctate și deblocare secvențială), numărare 1–10, trasare litere (31 de litere românești cu diacritice + cifre 0–9, multi-trăsătură), matematică adunare/scădere ghidată, înțelegerea textului citit, vocabular RO–EN, quiz de logică (partajat cu Jocuri), descoperire știință/geografie, practică adaptivă după vârstă.
+
+**Aventuri:** lume cu misiuni interactive pe vârste, cu feedback și progres per profil.
+**Povești:** povești interactive cu alegeri și consecințe (inclusiv teme știință/natură), citire cu voce opțională.
+**Atelier creativ:** studio de desen tactil (culori, pensulă, undo, șterge, export), misiuni creative ghidate pas cu pas, proiecte salvate local cu nume (redeschidere/ștergere).
+**Colțul credinței:** rugăciune scurtă + trei valori (bunătate, recunoștință, iertare); pe ramura Juno, completările se înregistrează în progres.
+**Părinți:** profile izolate, PIN PBKDF2, raport progres cu stele + filtrare pe arii, limită zilnică de ecran, backup/restore JSON local (fără PIN), setări (limbă, sunet, voce, mișcare redusă).
+
+**Teste (FAPT):** main — 26 fișiere de test unitar (~118 cazuri) + 17 teste e2e Playwright; ramura Juno — 29 fișiere, 133 cazuri, toate verzi local + build verde. CI: audit dependențe, typecheck, teste unitare, build, verificare PWA, e2e, benchmark KDF izolat.
+
+### 4.2 Prototipul Juno (21 de activități)
+Aventuri: 3 povești cu alegeri. Jocuri: Numără stelele, Găsește perechea, Cât face?, Forme și culori. Învățare: Litere vesele, Numără 1–10, Mai mare/mai mic, Culori în engleză. Atelier: desen liber, colorat contur, ștampile. Povești: 2 povești pagină cu pagină + întrebare. Credință: rugăciuni dimineață/seară, versetul zilei, fapte bune de bifat. Părinți: PIN demonstrativ + progres local.
+Rolul prototipului: dovadă de concept pentru interfață și idei de activități — **nu** se mută ca atare în aplicație; activitățile bune se reimplementează în React peste progresul real, doar unde aplicația nu are echivalent matur.
+
+### 4.3 Câte țintim la lansare și câte mai trebuie adăugate (ȚINTĂ)
+
+Principiu: **calitate și varietate pe vârste, nu număr umflat.** Aplicația are deja conținut matur; lipsurile reale sunt la 3–5 ani (activități foarte simple, fără citit) și la secțiunile subțiri (credință, povești scurte, jocuri senzoriale).
+
+| Secțiune | Acum (FAPT) | Țintă la lansare | De adăugat (concret) |
+|---|---|---|---|
+| Jocuri istețe | 4 | **8** | Numără stelele (din prototip, în React), Forme și culori, Puzzle simplu cu piese mari, Găsește diferența / „Ce lipsește?” |
+| Învățare | 9 module, 32 niveluri curriculum | 9 module + completări | Mai mare/mai mic (vizual), Culori în engleză cu pronunție, Sunete de animale/litere (audio), sortare după mărime/culoare pentru 3–4 ani |
+| Aventuri | misiuni pe vârste | +3 misiuni scurte 3–5 ani | Harta comorii, Prietenii din pădure, Misiunea zilei (adaptate din prototip, peste progres real) |
+| Povești | interactive cu ramificații | +4 povești scurte pagină cu pagină | 2 din prototip (David și steaua mică; Liana și ursulețul) + 2 noi, fiecare cu întrebare simplă și citire cu voce |
+| Atelier | desen + misiuni + proiecte | +2 | Colorează personajele (contururi David/Liana/Gabriel), Ștampile tematice |
+| Colțul credinței | rugăciune + 3 valori | +3 | Rugăciune de seară, Versetul zilei (rotit după dată, text verificat), Fapte bune de bifat azi (cu progres, fără umflare) |
+| Părinți | profil/PIN/raport/limită/backup | completări, nu module noi | Raport săptămânal simplu, export progres lizibil, ghid scurt „cum folosești Aventurio” |
+
+**Total de adăugat până la lansare: ~14 activități noi** (4 jocuri + 4 învățare + 3 aventuri + 4 povești − suprapuneri + 2 atelier + 3 credință, rotunjit), fiecare cu RO/EN, dificultate pe vârste, progres înregistrat și teste. Orice activitate nouă care nu trece cerințele din §7 nu intră, indiferent de număr.
+
+Pe vârste (ȚINTĂ de acoperire la lansare):
+- **3–4 ani:** cel puțin 8 activități fără citit (atinge, potrivește, colorează, numără până la 5, sunete) — azi cea mai subțire acoperire.
+- **5–6 ani:** cel puțin 12 activități (litere, numărare 1–10, forme, memory, povești cu întrebare).
+- **7 ani:** cel puțin 10 activități (citire scurtă, adunări, logică, detectiv de cuvinte, misiuni).
+- 8–12 ani: conținutul curriculum existent rămâne, fără investiție nouă înainte de lansare.
+
+## 5. Etapele următoare, în ordine
+
+### 5.1 Integrarea interfeței Juno (imediat)
+1. Deschidere PR `aventurio-interfata-juno` → `main` pentru verdict CI complet (audit, typecheck, unitare, build, PWA, e2e).
+2. Revizuire vizuală pe telefon real (hartă, insule, zi/noapte, navigare) înainte de merge.
+3. Merge doar cu CI verde; deploy live doar prin procedura controlată (§8), după acceptanța vizuală.
+4. După merge: ștergerea ramurilor vechi integrate (67–74) doar cu acord explicit; prototipul rămâne în repo ca referință sau se arhivează.
+
+### 5.2 Dificultate după ghid/vârstă
+- Ghidul ales (Gabriel/Liana/David) și/sau vârsta profilului activ setează dificultatea implicită a jocurilor (perechi la memory, intervale la numărare/adunări, lungime detectiv de cuvinte — modelul existent la Word Detective se generalizează).
+- Părintele poate suprascrie dificultatea din zona părinților; copilul nu e niciodată blocat de un nivel prea greu (ajutor blând după încercări).
+
+### 5.3 Conținut (activitățile din §4.3)
+- Ordine: mai întâi golurile 3–5 ani, apoi jocurile noi, poveștile, credința.
+- Fiecare activitate: text RO cu diacritice + EN, voce opțională, progres `recordCompletion`, stele după regula unică, teste unitare + verificare jucată efectiv în browser înainte de livrare.
+
+### 5.4 Profile, PIN, progres — finisaje
+- Verificare cap-coadă: creare profil → activitate → stele pe hartă → raport părinți → backup → restore pe alt browser.
+- Mesaje clare la erori de stocare (spațiu plin, date corupte) fără pierdere tăcută.
+- PIN: re-blocare la ieșirea din zona părinților și la reîncărcare (verificat deja în etapele 74), fără a prezenta PIN-ul ca criptare.
+
+### 5.5 Stage 75 — criptare (decizie separată, fără grabă)
+- Investigarea CI-ului roșu și citirea propunerii înainte de orice cod nou.
+- Decizie explicită: (a) se amână după lansare — datele sunt locale, minime, fără cloud; (b) se implementează doar backup criptat opțional; (c) criptare completă locală — doar cu testare de recuperare și fără risc de pierdere a progresului copiilor.
+- Nicio integrare parțială: ori etapă completă cu teste de migrare/rollback, ori rămâne propunere documentată.
+
+### 5.6 Accesibilitate
+- Ținte tactile ≥ 48px, contrast verificat zi/noapte, focus vizibil, navigare cu tastatura, `prefers-reduced-motion` respectat peste tot, etichete aria RO/EN, text lizibil la 200% zoom.
+- Verificare cu cititor de ecran pe fluxurile principale (hartă → activitate → părinți).
+
+### 5.7 Performanță și PWA/offline
+- Buget: prima încărcare rapidă pe telefon modest; chunk-uri împărțite (deja), imagini/emoji fără dependențe grele, fără fonturi externe blocante.
+- Offline real: după prima vizită, toate secțiunile și activitățile funcționează fără rețea; actualizarea service worker-ului nu pierde progresul; indicator offline clar pentru părinți.
+- Instalare ca aplicație (manifest, iconițe, splash) verificată pe Android + iOS.
+
+### 5.8 Legal, confidențialitate, contact
+- Pagini în site (nu doar în repo): Despre, Confidențialitate (pe înțelesul părinților), Contact, Termeni simpli.
+- Fără date personale ale copiilor dincolo de prenume/vârstă/avatar local; fără conturi, fără reclame, fără urmărire.
+- **Analitice: implicit fără.** Dacă vreodată se doresc statistici, doar agregate, anonime, fără identificatori, cu acordul părinților și documentat în pagina de confidențialitate — decizie separată, nu presupusă.
+
+### 5.9 Testare pe dispozitive reale și beta
+- Matrice minimă: Android modest + Android recent, iPhone, tabletă; Chrome/Safari; portrait/landscape.
+- Beta închis cu 5–10 familii (părinți cunoscuți): sarcini simple de observat (copilul găsește singur un joc? părintele creează profil și vede stelele?), colectare de probleme, o rundă de reparații.
+- Nicio lansare publică fără beta parcurs și problemele blocante închise.
+
+### 5.10 Lansare efectivă
+- Checklist go/no-go (§9) bifat integral; deploy controlat; verificare live după deploy (rute directe, PWA, offline, progres).
+- Anunț simplu pentru părinți (ce e, pentru ce vârste, că e gratuit/fără reclame/date locale) — fără promisiuni neverificate.
+
+## 6. Cerințe de calitate măsurabile
+
+O schimbare intră în `main` doar dacă toate sunt adevărate:
+- [ ] CI verde complet pe PR (audit dependențe, typecheck, teste unitare, build, verificare PWA, e2e).
+- [ ] Teste noi/actualizate pentru comportamentul schimbat; niciun test slăbit ca să treacă.
+- [ ] Zero erori de consolă pe fluxurile atinse, verificate în browser.
+- [ ] Activitățile noi/modificate **jucate efectiv** cap-coadă înainte de livrare (nu doar citite în cod): pornire, răspuns bun/greșit, terminare, stea, rejucare, întoarcere.
+- [ ] Mobil întâi: verificat la lățime de telefon; nimic acoperit de bara de navigare; butoane mari (≥48px), text netăiat.
+- [ ] Contrast suficient în mod zi și noapte; `prefers-reduced-motion` respectat.
+- [ ] RO complet cu diacritice corecte + EN complet pentru orice text nou (fără chei lipsă, fără text hardcodat într-o singură limbă).
+- [ ] Fără pedepse: greșeala nu scade scor/stele, nu blochează, feedback cald; fiecare joc are cale de terminare și rejucare.
+- [ ] Progres corect: o singură înregistrare per profil+activitate, stele după regula unică (≥90→3, ≥70→2, >0→1), izolare între profile, fără cifre inventate fără profil.
+- [ ] Offline: activitatea funcționează după prima încărcare, fără rețea.
+- [ ] Fără date noi colectate; orice stocare nouă documentată în `PRIVACY.md`.
+
+## 7. Reguli de respectat în proiect
+
+1. **Ramuri separate:** lucru nou pe ramură proprie; `main` primește doar prin PR cu CI verde. Niciun commit direct de funcționalitate pe `main`.
+2. **Deploy controlat:** publicarea live doar cu `AVENTURIO RELEASE 2.0` în mesajul de commit sau declanșare manuală, după acceptanță; verificarea live după fiecare deploy.
+3. **Siguranța copiilor întâi:** fără chat/comunicare între copii, fără reclame, fără linkuri externe din zona copilului, fără achiziții.
+4. **Date minime, locale:** fără conturi, fără cloud, fără analitice implicite; backup doar manual, de către părinte, cu avertisment că fișierul conține date ale copiilor.
+5. **PIN cinstit:** barieră de acces accidental, nu criptare; nu se promite mai mult decât face.
+6. **Conținut potrivit vârstei și credinței:** limbaj simplu, valori pozitive; textele din Colțul credinței (rugăciuni, versete) verificate din sursă tradițională, niciodată parafrazate ca text autentic.
+7. **Verificare înainte de livrare:** ce nu a fost jucat/testat se spune cinstit ca neverificat; estimările se marchează ca estimări.
+8. **O etapă o dată:** nu se începe o etapă nouă mare înainte ca precedenta să fie integrată sau închisă explicit; stage 75 nu blochează lansarea.
+9. **Istoric curat:** ramurile integrate se șterg doar cu acord explicit; deciziile importante se notează în roadmap/plan.
+10. **Fără regresii tăcute:** profilele, progresul și setările existente supraviețuiesc fiecărei actualizări (migrare testată sau format neschimbat).
+
+## 8. Criterii de lansare efectivă (go / no-go)
+
+Lansarea publică se face doar când **toate** sunt bifate:
+- [ ] Interfața Juno integrată în main, CI verde, live verificat (rute directe, hartă, stele reale).
+- [ ] Activitățile-țintă din §4.3 livrate sau lista redusă explicit, cu acordul proprietarului.
+- [ ] Acoperire pe vârste atinsă (§4.3) sau abateri asumate în scris.
+- [ ] Testare pe dispozitive reale (matricea §5.9) fără probleme blocante.
+- [ ] Beta cu părinți parcurs; problemele blocante reparate și retestate.
+- [ ] Pagini Despre / Confidențialitate / Contact în site; texte verificate.
+- [ ] PWA instalabilă + offline verificat pe Android și iOS.
+- [ ] Accesibilitate: fluxurile principale parcurse cu tastatura și cititor de ecran.
+- [ ] Backup/restore verificat cap-coadă; ștergerea profilului confirmată și sigură.
+- [ ] Performanță: încărcare acceptabilă pe telefon modest, fără erori de consolă.
+- [ ] Plan de revenire: se știe cum se revine la versiunea anterioară dacă deploy-ul strică ceva.
+- [ ] Decizia stage 75 luată explicit (amânat sau implementat complet) — nu rămasă în aer.
+
+## 9. Riscuri și mitigări
+
+| Risc | Impact | Mitigare |
+|---|---|---|
+| Vocile dispozitivului lipsesc (citire cu voce indisponibilă) | Activități mai greu de folosit de cei mici | Degradare elegantă, text mereu vizibil, părinte poate citi; verificat pe dispozitive reale |
+| Pierderea progresului (ștergere date browser, actualizare PWA) | Dezamăgire copii/părinți | Backup manual promovat în zona părinților; format stabil; teste de migrare |
+| Criptare stage 75 grăbită | Date blocate/pierdute ireversibil | Decizie separată, etapă completă cu rollback sau amânare (§5.5) |
+| Conținut prea greu pentru 3–4 ani | Abandon, frustrare | Dificultate după ghid/vârstă, ajutor blând, beta observat |
+| Cache vechi la utilizatori (PWA/service worker) | Versiune veche după lansare | Verificare actualizare SW în beta; mesaje clare de reîncărcare |
+| Domeniu de găzduire gratuit (GitHub Pages) | Limite, fără backend | Acceptat pentru lansare: totul e local; mutarea ulterioară nu schimbă datele utilizatorilor |
+| Așteptări de „aplicație în magazin” | Confuzie părinți | Comunicare clară: se instalează din browser (PWA), fără cont |
+
+---
+
+*Plan viu: se actualizează la fiecare etapă închisă — ce s-a făcut se mută în §3, țintele atinse se bifează, numerele se re-inventariază din cod, nu din memorie.*
