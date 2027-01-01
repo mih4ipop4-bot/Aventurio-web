@@ -79,7 +79,7 @@ export function JunoHome() {
         <h1 id="juno-title">{t('homePage.title')}</h1>
         <p className="juno-lead">{t('homePage.description')}</p>
         <div className="juno-guide-row">
-          <div className="juno-guide-face" aria-hidden="true">{guide.emoji}</div>
+          <div className="juno-guide-face" aria-hidden="true"><img src={guide.image} alt="" width={512} height={512} /></div>
           <p className="juno-bubble" role="status">{t(`homeJuno.greeting.${guide.id}`)}</p>
         </div>
         <div className="juno-stars-counter" aria-live="polite" aria-label={t('homeJuno.starsLabel')}>
@@ -106,7 +106,7 @@ export function JunoHome() {
                 aria-pressed={character.id === guideId}
                 onClick={() => setGuideId(character.id)}
               >
-                <span aria-hidden="true">{character.emoji}</span> {character.name}
+                <img className="juno-guide-thumb" src={character.image} alt="" width={512} height={512} aria-hidden="true" /> {character.name}
               </button>
             ))}
           </div>
