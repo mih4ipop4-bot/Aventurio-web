@@ -40,6 +40,42 @@ export function advanceTrace(
   return { progress, accepted: true, complete: progress >= 0.94 }
 }
 
+/**
+ * Samples a fast pointer movement into short steps so touch devices cannot
+ * skip too much of a horizontal, vertical, or diagonal guide between events.
+ */
+export function advanceTraceSegment(
+  from: TracePoint,
+  to: TracePoint,
+  path: ReadonlyArray<TracePoint>,
+  currentProgress: number,
+  tolerance = 24,
+  maxStep = 8
+): TraceResult {
+  const distance = Math.hypot(to.x - from.x, to.y - from.y)
+  if (!Number.isFinite(distance) || maxStep <= 0) {
+    return { progress: currentProgress, accepted: false, complete: false }
+  }
+  const steps = Math.max(1, Math.min(300, Math.ceil(distance / maxStep)))
+  let progress = currentProgress
+
+  for (let index = 1; index <= steps; index += 1) {
+    const ratio = index / steps
+    const sample = {
+      x: from.x + (to.x - from.x) * ratio,
+      y: from.y + (to.y - from.y) * ratio
+    }
+    const result = advanceTrace(sample, path, progress, tolerance)
+    if (!result.accepted) {
+      return { progress: currentProgress, accepted: false, complete: false }
+    }
+    progress = result.progress
+    if (result.complete) return result
+  }
+
+  return { progress, accepted: true, complete: progress >= 0.94 }
+}
+
 export const LETTER_L_PATH: ReadonlyArray<TracePoint> = [
   { x: 105, y: 55 },
   { x: 105, y: 245 },
