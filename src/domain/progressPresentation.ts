@@ -43,6 +43,19 @@ const fixedLabels:Record<string,{ro:ActivityPresentation;en:ActivityPresentation
 'misinformation-detectives-11-12':{ro:{title:'Detectivii Dezinformării',category:'Povești'},en:{title:'Misinformation Detectives',category:'Stories'}},
 'planet-poster-11-12':{ro:{title:'Posterul Planetei Mele',category:'Atelier creativ'},en:{title:'My Planet Poster',category:'Creative studio'}},
 'choices-responsibility-11-12':{ro:{title:'Alegeri și Responsabilitate',category:'Colțul credinței'},en:{title:'Choices and Responsibility',category:'Faith corner'}},
+'civic-magic-words-3-4':{ro:{title:'Cuvintele magice',category:'Micii Cetățeni'},en:{title:'Magic Words',category:'Little Citizens'}},
+'civic-sharing-3-4':{ro:{title:'Împărțim și ne jucăm',category:'Micii Cetățeni'},en:{title:'Sharing Time',category:'Little Citizens'}},
+'civic-helpers-3-4':{ro:{title:'Cine ne ajută în oraș?',category:'Micii Cetățeni'},en:{title:'Community Helpers',category:'Little Citizens'}},
+'civic-safe-crossing-5-6':{ro:{title:'Semaforul și trecerea',category:'Micii Cetățeni'},en:{title:'Safe Crossing',category:'Little Citizens'}},
+'civic-recycling-5-6':{ro:{title:'Reciclăm împreună',category:'Micii Cetățeni'},en:{title:'Sort the Recycling',category:'Little Citizens'}},
+'civic-good-friend-5-6':{ro:{title:'Prietenul bun',category:'Micii Cetățeni'},en:{title:'Good Friend Quiz',category:'Little Citizens'}},
+'civic-class-rules-7-10':{ro:{title:'Constituția clasei',category:'Micii Cetățeni'},en:{title:'Classroom Rules Builder',category:'Little Citizens'}},
+'civic-rights-duties-7-10':{ro:{title:'Drepturi și responsabilități',category:'Micii Cetățeni'},en:{title:'Rights & Duties',category:'Little Citizens'}},
+'civic-junior-mayor-7-10':{ro:{title:'Simulare: Micii Primari',category:'Micii Cetățeni'},en:{title:'Junior Mayor',category:'Little Citizens'}},
+'civic-emergency-112-7-10':{ro:{title:'Urgențe și 112',category:'Micii Cetățeni'},en:{title:'Emergency Helper',category:'Little Citizens'}},
+'civic-voting-11-12':{ro:{title:'Cum funcționează votul și decizia de grup',category:'Micii Cetățeni'},en:{title:'How Decisions Work',category:'Little Citizens'}},
+'civic-digital-citizen-11-12':{ro:{title:'Cetățenie digitală',category:'Micii Cetățeni'},en:{title:'Digital Citizen',category:'Little Citizens'}},
+'civic-volunteering-11-12':{ro:{title:'Voluntariat și buget participativ',category:'Micii Cetățeni'},en:{title:'Volunteering & Participatory Budget',category:'Little Citizens'}},
 'memory-match':{ro:{title:'Joc de memorie',category:'Jocuri'},en:{title:'Memory game',category:'Games'}},
 'pattern-sequence':{ro:{title:'Recunoașterea tiparelor',category:'Jocuri'},en:{title:'Pattern recognition',category:'Games'}},
 'logic-quiz-basic':{ro:{title:'Provocare de logică',category:'Jocuri'},en:{title:'Logic challenge',category:'Games'}},
@@ -54,6 +67,7 @@ export function getActivityPresentation(activityId:string,language:string):Activ
  const lang:ProgressLanguage=language.startsWith('en')?'en':'ro'
  const fixed=fixedLabels[activityId]
  if(fixed)return fixed[lang]
+ if(activityId.startsWith('civic-offline-missions-'))return lang==='ro'?{title:'Misiuni offline civice',category:'Micii Cetățeni'}:{title:'Civic offline missions',category:'Little Citizens'}
  if(activityId.startsWith('daily-adventure-'))return lang==='ro'?{title:'Aventura Zilnică',category:'Aventuri'}:{title:'Daily Adventure',category:'Adventures'}
  if(activityId.startsWith('adventure-mission-'))return lang==='ro'?{title:'Misiune de explorare',category:'Aventuri'}:{title:'Exploration mission',category:'Adventures'}
  if(activityId.startsWith('adventure-'))return lang==='ro'?{title:'Misiune de aventură',category:'Aventuri'}:{title:'Adventure mission',category:'Adventures'}
