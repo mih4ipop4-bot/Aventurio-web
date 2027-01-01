@@ -1,7 +1,8 @@
 # AVENTURIO — Plan de dezvoltare
 
 > Document de lucru pentru repo-ul `mih4ipop4-bot/Aventurio-web`.
-> Întocmit la 1 ianuarie 2027, pe baza inventarului real din cod (ramura `main` + ramura `aventurio-interfata-juno`).
+> Revizuit la 1 ianuarie 2027 după integrarea PR-urilor #61, #64 și #65 în `main`.
+> Istoricul de mai jos păstrează deciziile și stările de la data lor; secțiunile de stare curentă reflectă `main` după aceste integrări.
 > Convenție: **FAPT** = verificat în cod/la rulare; **ȚINTĂ** = propunere de atins, nu stare actuală.
 > Acest plan completează `DEVELOPMENT_ROADMAP.md` (istoricul etapelor 1–63) și nu îl înlocuiește.
 
@@ -25,19 +26,20 @@
 - **Linkurile directe reparate și live (azi):** subpaginile deschise direct / reîncărcate / partajate nu mai dau 404 de GitHub Pages (redirect SPA prin `public/404.html` + restaurarea căii în `index.html`, lanț verificat HTTP).
 - Datele rămân pe dispozitiv (IndexedDB); fără cont, fără cloud, fără analitice. `PRIVACY.md`, `SECURITY.md`, `RELEASE_CHECKLIST.md`, `ACCEPTANCE_CHECKLIST.md`, `DEPLOYMENT.md` există în repo.
 
-### 2.2 Ce e pe ramura `aventurio-interfata-juno` (neintegrat în main)
-- **Interfața Juno integrată în React:** pagina principală nouă (`JunoHome`) — hartă cu 6 insule plutitoare spre rutele reale, alegerea ghidului (accent + salut, persistată local), mod zi/noapte, navigare mare tactilă, RO/EN pentru textele noi, echipa Aventurio păstrată.
-- **Stele din progresul real:** contor lângă ghid + insigne pe insule, derivate la citire din `progressRepository` cu aceeași regulă ca zona părinților (scor ≥90 → 3 stele, ≥70 → 2, >0 → 1); fără sistem paralel de puncte; izolare între profile păstrată; stare neutră fără profil activ.
-- **Colțul credinței legat la progres:** „Am spus rugăciunea” și „Am făcut asta azi” (bunătate, recunoștință, iertare) înregistrează completări `faith-*`; fără umflare la repetare.
-- **Verificare (FAPT):** 133/133 teste unitare trec (29 fișiere), build de producție trece (tsc + vite + PWA). CI-ul GitHub nu rulează pe această ramură prin design (doar `main`, `aventurio-development`, PR-uri spre `main`) — verdictul CI vine la PR.
-- **Prototipul standalone** (`prototype-interfata-juno/index.html`): 21 de activități jucabile, navigare pe pagini fără scroll lung, verificat activitate cu activitate în browser + audit de cod; defectele găsite au fost reparate (stea la „Numără stelele”, plasare garantată, PIN re-blocat, dublu-click, bara de jos pe mobil).
+### 2.2 Interfața Juno și navigarea (integrate în `main`)
+- `JunoHome` este pagina principală activă; include harta, alegerea ghidului și progresul/stelele citite din depozitul real de progres.
+- Colțul credinței înregistrează completări în progresul local al profilului activ.
+- PR #64 a introdus pagini separate pentru fiecare misiune și joc: `/aventuri/misiuni/:missionId`, `/aventuri/activitati` și `/jocuri/:gameId`; hub-urile funcționează ca directoare, iar activitățile speciale din aventuri au fost păstrate.
+- PR #65 a aerisit pagina principală pe mobil, a grupat comenzile de accesibilitate într-un panou extensibil și a mărit țintele tactile din pagina de învățare. Secțiunile secundare ale paginii principale sunt restrânse inițial.
+- PR #61 a adăugat raportul static 58/58 pentru catalog: 55 integrate, 3 parțiale și 0 neintegrate; raportul semnalează liste UI hard-codate paralele cu catalogul și riscul de drift.
+- **Verificare:** PR-urile #61, #64 și #65 au trecut verificările CI de pe ramurile lor și au fost integrate în `main`. Rularea CI de pe `main` după ultima integrare trebuie verificată separat; integrarea nu înseamnă automat publicare.
 
-### 2.3 Ce e neintegrat / deschis
-- **Stage 75** (`aventurio-stage-75-encryption-architecture`): 14 commit-uri peste main, CI roșu, fără PR. Propunerea de arhitectură de criptare e documentată (`docs/SECURITY_ENCRYPTION_PROPOSAL_STAGE_75.md`, evaluare KDF), dar implementarea nu e integrată și nu trebuie grăbită (vezi §6.5).
-- Etapele 67–74 sunt integrate în main prin PR-uri squash (#39–#54); ramurile vechi rămân doar istoric și pot fi șterse fără pierdere (doar cu acord explicit).
-- Ghidul ales schimbă dificultatea activităților reale (vezi §5.2, făcut 2027-01-01).
-- Butonul „Ascultă” depinde de vocile dispozitivului; pe unele browsere e indisponibil — degradare elegantă necesară și verificată pe dispozitive reale.
-- Footer fără pagini de contact/legal vizibile din interfață (documentele există în repo, nu în site).
+### 2.3 Limitări și verificări rămase
+- Stage 75 rămâne propunere de arhitectură; criptarea datelor din IndexedDB nu este activă. Nu activa implementarea fără decizie explicită și benchmark pe Android modest + desktop.
+- PIN-ul local nu criptează datele. Backup-ul JSON este necriptat și poate conține prenume, vârste și progres; checklist-ul de acceptanță este în `docs/SECURITY_ACCEPTANCE_CHECKLIST.md`.
+- Testarea pe Android fizic, inclusiv instalare PWA, mod avion, orientare, trasare și restaurare backup după repornire, rămâne deschisă; CI Chromium nu o substituie.
+- Suportul audio extins rămâne amânat până la testarea integrală a aplicației, conform deciziei utilizatorului.
+- Publicarea GitHub Pages este controlată separat; un merge în `main` nu înseamnă deploy.
 
 ## 3. Etape făcute (istoric pe scurt)
 
@@ -68,7 +70,7 @@ Detaliul complet: `DEVELOPMENT_ROADMAP.md` (etapele 1–63, cu jurnale) și isto
 **Colțul credinței:** rugăciune scurtă + trei valori (bunătate, recunoștință, iertare); pe ramura Juno, completările se înregistrează în progres.
 **Părinți:** profile izolate, PIN PBKDF2, raport progres cu stele + filtrare pe arii, limită zilnică de ecran, backup/restore JSON local (fără PIN), setări (limbă, sunet, voce, mișcare redusă).
 
-**Teste (FAPT):** main — 26 fișiere de test unitar (~118 cazuri) + 17 teste e2e Playwright; ramura Juno — 29 fișiere, 133 cazuri, toate verzi local + build verde. CI: audit dependențe, typecheck, teste unitare, build, verificare PWA, e2e, benchmark KDF izolat.
+**Teste (FAPT):** inventarul de 58 de activități și starea de integrare sunt documentate în `docs/audit-task-003-activitati.md`; PR #61 a adăugat teste E2E pentru traseele ghizilor și responsive. Numărul și rezultatul curent al testelor se verifică în Actions pentru commitul `main`, nu se preiau din rapoarte istorice ale ramurilor.
 
 ### 4.2 Prototipul Juno (21 de activități)
 Aventuri: 3 povești cu alegeri. Jocuri: Numără stelele, Găsește perechea, Cât face?, Forme și culori. Învățare: Litere vesele, Numără 1–10, Mai mare/mai mic, Culori în engleză. Atelier: desen liber, colorat contur, ștampile. Povești: 2 povești pagină cu pagină + întrebare. Credință: rugăciuni dimineață/seară, versetul zilei, fapte bune de bifat. Părinți: PIN demonstrativ + progres local.
@@ -115,14 +117,14 @@ Concluzie: tot conținutul de activități al repo-ului e deja pe ramura Juno, p
 
 Catalogul amplu furnizat de Mihai e structurat în cod la `src/content/activityCatalog.ts` (58 de activități după modulul civic §4.6, schema lui: id, ageGroup, module, level, title/objective RO+EN, mechanic, starsReward 3, estimatedMinutes, offlineReady; extins minimal cu status existing/partial/new față de aplicația reală, guide și section). Validat prin `src/content/activityCatalog.test.ts` (id-uri unice, RO/EN complete, valori valide, numărători). **Catalogul e doar date — activitățile partial/new nu sunt implementate prin acest fișier.**
 
-**Ghizi și trasee (decizia lui Mihai, 2027-01-01): Gabriel = 3–4 ani, David = 5–6 ani, Liana = 8+** — Liana acoperă traseele 7–10 și 11–12 ca o singură categorie, fără al patrulea ghid și fără categorie separată pentru 11–12. Eticheta categoriei Liana se actualizează din „7+” în „8+” și în interfață la implementare (§5.2).
+**Ghizi și trasee (decizia lui Mihai, 2027-01-01): Gabriel = 3–4 ani, David = 5–6 ani, Liana = 7–10** — Liana acoperă traseele 7–10 și 11–12 ca o singură categorie, fără al patrulea ghid și fără categorie separată pentru 11–12. Eticheta categoriei Liana se actualizează din „7+” în „8+” și în interfață la implementare (§5.2).
 
 | Traseu | Ghid | Activități | existing | partial | new |
 |---|---|---|---|---|---|
 | 3–4 Exploratorii Mici | Gabriel | 12 | 12 | 0 | 0 |
 | 5–6 Descoperitorii | David | 14 | 14 | 0 | 0 |
-| 7–10 Căutătorii de Cunoaștere | Liana (8+) | 17 | 17 | 0 | 0 |
-| 11–12 Maieștrii Aventurii | Liana (8+) | 15 | 15 | 0 | 0 |
+| 7–10 Căutătorii de Cunoaștere | Liana (7–10) | 17 | 17 | 0 | 0 |
+| 11–12 Maieștrii Aventurii | Liana (7–10) | 15 | 15 | 0 | 0 |
 | **Total** | | **58** | **58** | **0** | **0** |
 
 Pe module: învățare 22, jocuri 8, aventuri 16 (inclusiv cele 13 civice §4.6), povești 4, atelier 4, credință 4. „Existing” = echivalent jucabil azi (Memorie Mini, Trasarea Literelor, Tipare de Pădure); „partial” = mecanică sau conținut apropiat există și se extinde; „new” = de creat de la zero. Catalogul înlocuiește lista scurtă din §4.3 ca sursă a activităților noi (~14+ până la lansare se aleg din el, restul după lansare).
@@ -140,7 +142,7 @@ Sub-modul în Lumea Aventurilor (card „Micii Cetățeni”, fără intrare nou
 
 - **3–4 (Gabriel):** Cuvintele magice, Împărțim și ne jucăm, Cine ne ajută în oraș?
 - **5–6 (David):** Semaforul și trecerea (semafor vizual), Reciclăm împreună (sortare în 4 pubele), Prietenul bun.
-- **7–10 (Liana 8+):** Constituția clasei (alege 5 reguli), Drepturi și responsabilități, Micii Primari (buget de stele ale orașului, fiecare proiect ≥1 stea), Urgențe și 112 (educativ, fără încurajarea apelurilor).
+- **7–10 (Liana 7–10):** Constituția clasei (alege 5 reguli), Drepturi și responsabilități, Micii Primari (buget de stele ale orașului, fiecare proiect ≥1 stea), Urgențe și 112 (educativ, fără încurajarea apelurilor).
 - **11–12 (Liana 8+):** Votul și decizia de grup, Cetățenie digitală, Voluntariat și buget participativ (cauză + plan în 3 pași).
 - **Insigne noi în Pașaport** (14 total): Eco-Erou ♻️, Pieton Atent 🚦, Cetățean Digital 🛡️, Prieten de Nădejde 🤝 — derivate din progresul real.
 - **Misiuni offline** bifabile de părinte (sortat reciclarea, mulțumit, ajutat la masă), stare locală zilnică, stea la toate trei, fără vinovăție pentru ziua sărită.
@@ -154,7 +156,7 @@ Sub-modul în Lumea Aventurilor (card „Micii Cetățeni”, fără intrare nou
 4. După merge: ștergerea ramurilor vechi integrate (67–74) doar cu acord explicit; prototipul rămâne în repo ca referință sau se arhivează.
 
 ### 5.2 Dificultate după ghid/vârstă — ✅ FĂCUT (2027-01-01, pe ramura `aventurio-interfata-juno`)
-Categorii aliniate benzilor curriculumului, mapate pe ghizi (`src/domain/ageCategories.ts`): **Gabriel = 3–4 ani (early), David = 5–6 ani (preschool), Liana = 8+ ani (primary + traseul 11–12, o singură categorie — decizia lui Mihai, 2027-01-01; eticheta din interfață se actualizează din „7+” în „8+” la implementare)**. Ghidul ales e categoria activă, citită la intrarea în activitate; dacă niciun ghid nu a fost ales vreodată, vârsta profilului activ sugerează ghidul inițial (sugestie, nu forțare — alegerea manuală nu e niciodată suprascrisă). Insignă discretă RO/EN în Jocuri și Învățare arată categoria; hub-ul de învățare pornește pe grupa ghidului. Fără cronometru pedepsitor la nicio vârstă; progresul/stelele/profilele/PIN-ul neatinse.
+Categorii aliniate benzilor curriculumului, mapate pe ghizi (`src/domain/ageCategories.ts`): **Gabriel = 3–4 ani (early), David = 5–6 ani (preschool), Liana = 8+ ani (primary + traseul 11–12, o singură categorie — decizia lui Mihai, 2027-01-01; eticheta din interfață este 7–10 ani)**. Ghidul ales e categoria activă, citită la intrarea în activitate; dacă niciun ghid nu a fost ales vreodată, vârsta profilului activ sugerează ghidul inițial (sugestie, nu forțare — alegerea manuală nu e niciodată suprascrisă). Insignă discretă RO/EN în Jocuri și Învățare arată categoria; hub-ul de învățare pornește pe grupa ghidului. Fără cronometru pedepsitor la nicio vârstă; progresul/stelele/profilele/PIN-ul neatinse.
 
 | Activitate | Gabriel 3–4 | David 5–6 | Liana 8+ |
 |---|---|---|---|
