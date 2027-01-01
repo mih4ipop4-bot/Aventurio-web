@@ -333,3 +333,8 @@ Nicio direcție de aici nu blochează lansarea pentru 3–7 ani (§8); cele din 
 ---
 
 *Plan viu: se actualizează la fiecare etapă închisă — ce s-a făcut se mută în §3, țintele atinse se bifează, numerele se re-inventariază din cod, nu din memorie.*
+
+
+## Lansare 2027-01-01
+
+Interfața Juno cu harta ținuturilor plutitoare, personajele reale David/Liana/Gabriel, catalogul complet de 58 de activități pe 4 trasee de vârstă (inclusiv Educația Civică — Micii Cetățeni), accesibilitatea (faza 1) și sistemele de motivație blândă (faza 2: Aventură Zilnică, Pașaport, hartă colorată) sunt publicate live.
