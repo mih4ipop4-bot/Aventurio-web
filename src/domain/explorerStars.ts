@@ -14,8 +14,8 @@ import { starsForScore } from './progressPresentation'
  * Per-island attribution follows the activityId prefixes the app already
  * writes (see progressPresentation categories). Activities that cannot be
  * attributed to an island still count toward the total, matching the
- * parents' dashboard total. The faith corner records no completions yet,
- * so its island simply shows no badge until such activities exist.
+ * parents' dashboard total. The faith corner writes faith-* completions
+ * (prayer said, kind deeds done), so its island earns a badge too.
  */
 export type IslandId = 'adventure' | 'games' | 'learning' | 'creative' | 'stories' | 'faith'
 
