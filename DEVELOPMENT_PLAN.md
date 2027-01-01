@@ -22,7 +22,7 @@
 ### 2.1 Ce e live
 - Site public pe GitHub Pages: https://mih4ipop4-bot.github.io/Aventurio-web/ (din `main`, deploy controlat — vezi §8).
 - Stack: Vite + React 19 + TypeScript + React Router, Tailwind v4, Zustand, Dexie/IndexedDB (date locale), i18next RO/EN, PWA (`vite-plugin-pwa`), Vitest + Testing Library + Playwright.
-- 8 rute: `/` (acasă), `/aventuri`, `/jocuri`, `/invatare`, `/atelier`, `/povesti`, `/credinta`, `/parinti` + pagină 404.
+- 8 zone principale: `/` (acasă), `/aventuri`, `/jocuri`, `/invatare`, `/atelier`, `/povesti`, `/credinta`, `/parinti`; în plus, rute dedicate pentru misiuni (`/aventuri/misiuni/:missionId`), activități speciale (`/aventuri/activitati`) și jocuri (`/jocuri/:gameId`), plus pagina 404.
 - **Linkurile directe reparate și live (azi):** subpaginile deschise direct / reîncărcate / partajate nu mai dau 404 de GitHub Pages (redirect SPA prin `public/404.html` + restaurarea căii în `index.html`, lanț verificat HTTP).
 - Datele rămân pe dispozitiv (IndexedDB); fără cont, fără cloud, fără analitice. `PRIVACY.md`, `SECURITY.md`, `RELEASE_CHECKLIST.md`, `ACCEPTANCE_CHECKLIST.md`, `DEPLOYMENT.md` există în repo.
 
@@ -60,11 +60,11 @@ Detaliul complet: `DEVELOPMENT_ROADMAP.md` (etapele 1–63, cu jurnale) și isto
 ## 4. Inventar mini-jocuri și activități (FAPT din cod)
 
 ### 4.1 Aplicația reală (main)
-**Jocuri istețe — 4 mini-jocuri:** Găsește perechea (memory), Secvența/Pattern, Quiz de logică, Detectivul de cuvinte (dificultate după vârstă).
+**Jocuri istețe:** director cu pagină separată pentru fiecare joc; inventarul catalogului este documentat în raportul de audit (58 ID-uri). Găsește perechea (memory), Secvența/Pattern, Quiz de logică, Detectivul de cuvinte (dificultate după vârstă).
 
 **Învățare — 9 module:** traseu curriculum (4 benzi de vârstă × 8 niveluri = **32 de niveluri** cu provocări punctate și deblocare secvențială), numărare 1–10, trasare litere (31 de litere românești cu diacritice + cifre 0–9, multi-trăsătură), matematică adunare/scădere ghidată, înțelegerea textului citit, vocabular RO–EN, quiz de logică (partajat cu Jocuri), descoperire știință/geografie, practică adaptivă după vârstă.
 
-**Aventuri:** lume cu misiuni interactive pe vârste, cu feedback și progres per profil.
+**Aventuri:** director de misiuni și pagină dedicată fiecărei misiuni, cu feedback și progres per profil; activitățile speciale sunt păstrate pe pagina de activități.
 **Povești:** povești interactive cu alegeri și consecințe (inclusiv teme știință/natură), citire cu voce opțională.
 **Atelier creativ:** studio de desen tactil (culori, pensulă, undo, șterge, export), misiuni creative ghidate pas cu pas, proiecte salvate local cu nume (redeschidere/ștergere).
 **Colțul credinței:** rugăciune scurtă + trei valori (bunătate, recunoștință, iertare); pe ramura Juno, completările se înregistrează în progres.
