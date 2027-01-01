@@ -3,6 +3,7 @@ import {useTranslation} from 'react-i18next'
 import {profileRepository} from '../data/profileRepository'
 import {progressRepository} from '../data/progressRepository'
 import {useAppStore} from '../state/useAppStore'
+import {activeAgeCategory} from '../domain/ageCategories'
 import {BridgeOfNumbersActivity,CastleEnigmaActivity} from './CatalogActivities3'
 import {EcoStationActivity} from './CatalogActivities5'
 import {CivicHub} from './CivicActivities'
@@ -31,7 +32,7 @@ export function AdventureWorld(){
  const activeProfileId=useAppStore(s=>s.activeProfileId)
  const[catalogMission,setCatalogMission]=useState<'bridge'|'castle'|'eco'>('bridge'),[profileAge,setProfileAge]=useState<number|null>(null),[completed,setCompleted]=useState<string[]>([]),[selectedId,setSelectedId]=useState(missions[0].id),[feedback,setFeedback]=useState<{id:string;correct:boolean;saveFailed?:boolean}|null>(null)
  useEffect(()=>{let cancelled=false;setCompleted([]);setFeedback(null);setSelectedId(missions[0].id);if(!activeProfileId){setProfileAge(null);return}void Promise.all([profileRepository.list(),progressRepository.listForProfile(activeProfileId)]).then(([profiles,items])=>{if(cancelled)return;setProfileAge(profiles.find(p=>p.id===activeProfileId)?.age??null);setCompleted(items.filter(item=>item.completed&&item.activityId.startsWith('adventure-mission-')).map(item=>item.activityId.replace('adventure-mission-','')))}).catch(()=>{if(!cancelled)setProfileAge(null)});return()=>{cancelled=true}},[activeProfileId])
- const visibleGroups=useMemo(()=>profileAge===null?groups:groups.filter(group=>group.id===ageGroup(profileAge)),[profileAge])
+ const visibleGroups=useMemo(()=>groups.filter(group=>group.id===(profileAge===null?activeAgeCategory().id:ageGroup(profileAge))),[profileAge])
  const visibleMissions=useMemo(()=>missions.filter(mission=>visibleGroups.some(group=>group.id===mission.age)),[visibleGroups])
  const doneCount=visibleMissions.filter(mission=>completed.includes(mission.id)).length
  const selected=visibleMissions.find(mission=>mission.id===selectedId)??visibleMissions[0]
