@@ -338,3 +338,13 @@ Nicio direcție de aici nu blochează lansarea pentru 3–7 ani (§8); cele din 
 ## Lansare 2027-01-01
 
 Interfața Juno cu harta ținuturilor plutitoare, personajele reale David/Liana/Gabriel, catalogul complet de 58 de activități pe 4 trasee de vârstă (inclusiv Educația Civică — Micii Cetățeni), accesibilitatea (faza 1) și sistemele de motivație blândă (faza 2: Aventură Zilnică, Pașaport, hartă colorată) sunt publicate live.
+
+## Trasee de personaj (2027-01-01)
+
+Personalizarea completă după personaj, peste adaptarea pe vârstă: trei trasee distincte, câte unul per ghid, pe pagina principală lângă ghidul ales (schimbarea ghidului schimbă traseul).
+
+- **Gabriel (3–4) — „Prima mea aventură”** (7 misiuni, 2 capitole): Cuvintele magice, Vânătoarea de Culori, Formele Fermecate → Sunetele Animalelor, Împărțim și ne jucăm, Ariciul, Cine a făcut soarele și florile. Dialoguri cu propoziții foarte scurte și calde.
+- **David (5–6) — „Descoperitorul”** (8 misiuni, 2 capitole): Cu ce literă începe, Silabe, Podul Cifrelor, Abac → Semaforul, Reciclarea, Casa din Forme, Bunătatea se Împarte. Ton curios și jucăuș.
+- **Liana (8+) — „Căutătoarea de cunoaștere”** (8 misiuni, 2 capitole): Harta României, Sistemul Solar, Enigma Castelului, Procente → Constituția clasei, Drepturi și responsabilități, Cetățenie digitală, Alegeri și Responsabilitate. Ton provocator și încurajator.
+
+Fiecare misiune are obiectiv în limbaj de copil și dialog al personajului înainte; dialog la începutul traseului, la final de capitol și la finalul călătoriei (bule cu portret, RO/EN, voce opțională respectând modul Liniște). Misiunile se bifează din progresul real existent (id-uri din catalog, neatinse), stațiile se colorează, următoarea misiune e evidențiată, accesul liber la activități rămâne deschis — fără blocări, fără pedepse. Cod: `src/domain/characterPaths.ts` + `src/components/CharacterPath.tsx`, cu teste de domeniu și componentă.
