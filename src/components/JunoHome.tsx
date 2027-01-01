@@ -7,11 +7,12 @@ import { progressRepository } from '../data/progressRepository'
 import { profileRepository } from '../data/profileRepository'
 import { useAppStore } from '../state/useAppStore'
 import { CharacterCard } from './CharacterCard'
+import { GUIDE_STORAGE_KEY, guideForAge, readGuideId } from '../domain/ageCategories'
 import './JunoHome.css'
 
 type GuideId = AventurioCharacter['id']
 
-const GUIDE_KEY = 'aventurio-juno-guide'
+const GUIDE_KEY = GUIDE_STORAGE_KEY
 const NIGHT_KEY = 'aventurio-juno-night'
 
 const islands = [
@@ -24,11 +25,7 @@ const islands = [
 ]
 
 function readGuide(): GuideId {
-  try {
-    const saved = window.localStorage.getItem(GUIDE_KEY)
-    if (saved === 'david' || saved === 'liana' || saved === 'gabriel') return saved
-  } catch { /* storage unavailable: fall back to default guide */ }
-  return 'david'
+  return readGuideId() ?? 'david'
 }
 
 function readNight(): boolean {
@@ -38,6 +35,7 @@ function readNight(): boolean {
 export function JunoHome() {
   const { t } = useTranslation()
   const [guideId, setGuideId] = useState<GuideId>(readGuide)
+  const [guideWasChosen] = useState(() => readGuideId() !== null)
   const [night, setNight] = useState<boolean>(readNight)
   const guide = characters.find((character) => character.id === guideId) ?? characters[0]
   const activeProfileId = useAppStore((state) => state.activeProfileId)
@@ -55,11 +53,15 @@ export function JunoHome() {
       .then(([progress, profiles]) => {
         if (cancelled) return
         setStars(explorerStars(progress))
-        setProfileName(profiles.find((profile) => profile.id === activeProfileId)?.name ?? null)
+        const profile = profiles.find((item) => item.id === activeProfileId)
+        setProfileName(profile?.name ?? null)
+        // Initial suggestion only: if no guide was ever chosen, start from
+        // the profile age's category; a manual choice is never overridden.
+        if (!guideWasChosen && profile) setGuideId(guideForAge(profile.age))
       })
       .catch(() => { if (!cancelled) setStars(null) })
     return () => { cancelled = true }
-  }, [activeProfileId])
+  }, [activeProfileId, guideWasChosen])
 
   useEffect(() => {
     try { window.localStorage.setItem(GUIDE_KEY, guideId) } catch { /* preference only */ }
