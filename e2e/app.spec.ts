@@ -121,6 +121,9 @@ test('supports keyboard operation of the game selector and quiz answers', async 
 test('keeps interactive adventure missions usable on phone and tablet', async ({ page }) => {
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
     await page.setViewportSize(viewport)
+    // AdventureWorld defaults to David (preschool) when no guide was selected.
+    // This test exercises Gabriel's early-age mission, so select him explicitly.
+    await page.addInitScript(() => localStorage.setItem('aventurio-juno-guide', 'gabriel'))
     await page.goto('aventuri')
     await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
     await page.getByRole('button', { name: /Culorile pădurii/ }).click()
