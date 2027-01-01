@@ -1,6 +1,14 @@
 export type ProgressLanguage='ro'|'en'
 export type ActivityPresentation={title:string;category:string}
 const fixedLabels:Record<string,{ro:ActivityPresentation;en:ActivityPresentation}>={
+'color-hunt-3-4':{ro:{title:'Vânătoarea de Culori',category:'Învățare'},en:{title:'Color Hunt',category:'Learning'}},
+'magic-shapes-3-4':{ro:{title:'Formele Fermecate',category:'Învățare'},en:{title:'Magic Shapes',category:'Learning'}},
+'number-train-3-4':{ro:{title:'Trenulețul Cifrelor',category:'Învățare'},en:{title:'Number Train',category:'Learning'}},
+'first-letter-5-6':{ro:{title:'Cu ce literă începe?',category:'Învățare'},en:{title:'First Letter Match',category:'Learning'}},
+'classic-memory-bilingual-5-6':{ro:{title:'Memorie bilingvă',category:'Jocuri'},en:{title:'Bilingual Memory',category:'Games'}},
+'times-table-7-10':{ro:{title:'Provocarea Înmulțirii',category:'Învățare'},en:{title:'Times Table Sprint',category:'Learning'}},
+'romania-map-7-10':{ro:{title:'Harta României',category:'Învățare'},en:{title:'Romania Explorer',category:'Learning'}},
+'solar-system-7-10':{ro:{title:'Sistemul Solar',category:'Învățare'},en:{title:'Solar System Builder',category:'Learning'}},
 'memory-match':{ro:{title:'Joc de memorie',category:'Jocuri'},en:{title:'Memory game',category:'Games'}},
 'pattern-sequence':{ro:{title:'Recunoașterea tiparelor',category:'Jocuri'},en:{title:'Pattern recognition',category:'Games'}},
 'logic-quiz-basic':{ro:{title:'Provocare de logică',category:'Jocuri'},en:{title:'Logic challenge',category:'Games'}},
