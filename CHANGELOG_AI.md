@@ -30,7 +30,7 @@ Păstrează intrările în ordine cronologică inversă. Include doar lucrări r
 
 ### 2027-01-01 — ChatGPT — TASK-005/006/007
 - **Schimbare:** documentația de stare actuală actualizată după PR #61/#64/#65; roadmap-ul consemnează integrarea paginilor individuale de misiuni/jocuri și îmbunătățirile mobile.
-- **Corecție vârstă:** categoria Liana/primary este etichetată consecvent 7–10 ani; minAge/maxAge și maparea vârstei 7 nu au fost schimbate. Testele verifică etichetele pentru vârstele 7 și 10.
+- **Corecție vârstă:** ghidul Liana este etichetat consecvent 7+ ani (categoria de dificultate primary rămâne 7–10 ani); minAge/maxAge și maparea vârstei 7 nu au fost schimbate. Testele verifică eticheta pentru vârstele 7 și 10 și maparea ghidului până la 12 ani.
 - **Securitate:** adăugat `docs/SECURITY_ACCEPTANCE_CHECKLIST.md` pentru PIN, IndexedDB, backup JSON, pierdere/resetare și benchmark KDF. Criptarea Stage 75 rămâne neactivă și necesită aprobare separată.
 - **Audio:** funcțiile audio extinse rămân amânate până la testarea integrală a aplicației.
 - **Branch:** `chore/age-docs-security-audit`; verificările CI urmează.
