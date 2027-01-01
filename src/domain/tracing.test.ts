@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { advanceTrace, LETTER_L_PATH } from './tracing'
+import { advanceTrace, advanceTraceSegment, LETTER_L_PATH } from './tracing'
 
 describe('guided letter tracing validation', () => {
   it('accepts a point near the beginning of the letter path', () => {
@@ -31,5 +31,26 @@ describe('guided letter tracing validation', () => {
       progress = result.progress
     }
     expect(progress).toBeGreaterThanOrEqual(0.94)
+  })
+
+  it('samples a fast vertical movement instead of losing the guide', () => {
+    const path = [{ x: 100, y: 40 }, { x: 100, y: 260 }]
+    const result = advanceTraceSegment(path[0], path[1], path, 0, 27, 8)
+    expect(result.accepted).toBe(true)
+    expect(result.complete).toBe(true)
+  })
+
+  it('samples a fast horizontal movement instead of losing the guide', () => {
+    const path = [{ x: 40, y: 150 }, { x: 260, y: 150 }]
+    const result = advanceTraceSegment(path[0], path[1], path, 0, 27, 8)
+    expect(result.accepted).toBe(true)
+    expect(result.complete).toBe(true)
+  })
+
+  it('still rejects a fast movement that leaves the guide', () => {
+    const path = [{ x: 40, y: 150 }, { x: 260, y: 150 }]
+    const result = advanceTraceSegment(path[0], { x: 260, y: 210 }, path, 0, 27, 8)
+    expect(result.accepted).toBe(false)
+    expect(result.progress).toBe(0)
   })
 })
