@@ -433,3 +433,5 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .backup-restore{margin-top:14px;padding:14px;border:1px solid #f0dfc7;border-radius:14px;background:#fffaf0}
 .backup-restore p,.backup-status{color:#6b6179;font-size:12px;line-height:1.6}
 .backup-status{margin:12px 0 0;color:#438253}
+
+.age-category-badge{display:inline-block;margin:.35rem 0 0;padding:.3rem .7rem;border-radius:999px;background:rgba(45,212,191,.16);font-size:.85rem;font-weight:600}
