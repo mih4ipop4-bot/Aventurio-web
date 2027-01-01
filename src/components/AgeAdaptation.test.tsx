@@ -5,6 +5,8 @@ import App from '../App'
 import i18n from '../i18n'
 import { useAppStore } from '../state/useAppStore'
 import { GUIDE_STORAGE_KEY } from '../domain/ageCategories'
+import { PercentQuestActivity } from './CatalogActivities5'
+import { ClassRulesActivity } from './CivicActivities'
 
 beforeEach(() => {
   localStorage.clear()
@@ -32,5 +34,25 @@ describe('age-adapted activities', () => {
     render(<MemoryRouter initialEntries={['/invatare']}><App /></MemoryRouter>)
     const select = await screen.findByLabelText(/grupa de vârstă/i) as HTMLSelectElement
     expect(select.value).toBe('early')
+  })
+
+  it('Gabriel (3–4) gets only 2 options in older-track quizzes, answer kept', () => {
+    localStorage.setItem(GUIDE_STORAGE_KEY, 'gabriel')
+    const { container } = render(<PercentQuestActivity />)
+    const buttons = container.querySelectorAll('.answer-options button')
+    expect(buttons).toHaveLength(2)
+    expect(screen.getByRole('button', { name: '90 lei' })).toBeInTheDocument()
+  })
+
+  it('Liana (8+) gets all options in older-track quizzes', () => {
+    localStorage.setItem(GUIDE_STORAGE_KEY, 'liana')
+    const { container } = render(<PercentQuestActivity />)
+    expect(container.querySelectorAll('.answer-options button')).toHaveLength(3)
+  })
+
+  it('Gabriel (3–4) builds a shorter class constitution', () => {
+    localStorage.setItem(GUIDE_STORAGE_KEY, 'gabriel')
+    render(<ClassRulesActivity />)
+    expect(screen.getByText(/Alege cele 3 reguli corecte/i)).toBeInTheDocument()
   })
 })
