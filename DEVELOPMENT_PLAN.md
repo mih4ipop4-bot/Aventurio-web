@@ -35,7 +35,7 @@
 ### 2.3 Ce e neintegrat / deschis
 - **Stage 75** (`aventurio-stage-75-encryption-architecture`): 14 commit-uri peste main, CI roșu, fără PR. Propunerea de arhitectură de criptare e documentată (`docs/SECURITY_ENCRYPTION_PROPOSAL_STAGE_75.md`, evaluare KDF), dar implementarea nu e integrată și nu trebuie grăbită (vezi §6.5).
 - Etapele 67–74 sunt integrate în main prin PR-uri squash (#39–#54); ramurile vechi rămân doar istoric și pot fi șterse fără pierdere (doar cu acord explicit).
-- Ghidul ales nu schimbă încă dificultatea activităților reale (în prototip o face).
+- Ghidul ales schimbă dificultatea activităților reale (vezi §5.2, făcut 2027-01-01).
 - Butonul „Ascultă” depinde de vocile dispozitivului; pe unele browsere e indisponibil — degradare elegantă necesară și verificată pe dispozitive reale.
 - Footer fără pagini de contact/legal vizibile din interfață (documentele există în repo, nu în site).
 
@@ -104,9 +104,21 @@ Pe vârste (ȚINTĂ de acoperire la lansare):
 3. Merge doar cu CI verde; deploy live doar prin procedura controlată (§8), după acceptanța vizuală.
 4. După merge: ștergerea ramurilor vechi integrate (67–74) doar cu acord explicit; prototipul rămâne în repo ca referință sau se arhivează.
 
-### 5.2 Dificultate după ghid/vârstă
-- Ghidul ales (Gabriel/Liana/David) și/sau vârsta profilului activ setează dificultatea implicită a jocurilor (perechi la memory, intervale la numărare/adunări, lungime detectiv de cuvinte — modelul existent la Word Detective se generalizează).
-- Părintele poate suprascrie dificultatea din zona părinților; copilul nu e niciodată blocat de un nivel prea greu (ajutor blând după încercări).
+### 5.2 Dificultate după ghid/vârstă — ✅ FĂCUT (2027-01-01, pe ramura `aventurio-interfata-juno`)
+Categorii aliniate benzilor curriculumului, mapate pe ghizi (`src/domain/ageCategories.ts`): **Gabriel = 3–4 ani (early), David = 5–6 ani (preschool), Liana = 7+ ani (primary)**. Ghidul ales e categoria activă, citită la intrarea în activitate; dacă niciun ghid nu a fost ales vreodată, vârsta profilului activ sugerează ghidul inițial (sugestie, nu forțare — alegerea manuală nu e niciodată suprascrisă). Insignă discretă RO/EN în Jocuri și Învățare arată categoria; hub-ul de învățare pornește pe grupa ghidului. Fără cronometru pedepsitor la nicio vârstă; progresul/stelele/profilele/PIN-ul neatinse.
+
+| Activitate | Gabriel 3–4 | David 5–6 | Liana 7+ |
+|---|---|---|---|
+| Găsește perechea | 3 perechi | 4 perechi | 6 perechi |
+| Ce urmează? (pattern) | 3 runde, 2 opțiuni | 5 runde, 3 opțiuni | 8 runde (3 tipare grele noi), 3 opțiuni |
+| Quiz de logică | 3 întrebări, 2 opțiuni | 4 întrebări, 3 opțiuni | 7 întrebări (șiruri numerice), 3 opțiuni |
+| Detectivul de cuvinte | 3 runde | 5 runde | 7 runde |
+| Matematică | 4 exerciții, sume ≤5, 2 opțiuni | 6 exerciții, ± până la 8, 3 opțiuni | 8 exerciții, două cifre + înmulțire, 3 opțiuni |
+| Numărare | 1–5, țintă 5, 2 opțiuni | 1–10, țintă 10, 3 opțiuni | 11–20, țintă 10, 3 opțiuni |
+| Citire și înțelegere | 2 texte, 2 opțiuni | 3 texte, 3 opțiuni | 3 texte, 3 opțiuni |
+| Vocabular RO–EN | cuvinte ≤5 litere | cuvinte ≤6 litere | toate cuvintele |
+
+Poveștile, atelierul, credința și aventurile rămân la fel pe vârste (conținut de explorat liber, fără parametri de dificultate; curriculumul și trasarea erau deja pe benzi de vârstă). Rămâne de făcut: suprascrierea dificultății de către părinte din zona părinților și ajutor blând după încercări repetate.
 
 ### 5.3 Conținut (activitățile din §4.3)
 - Ordine: mai întâi golurile 3–5 ani, apoi jocurile noi, poveștile, credința.
