@@ -13,7 +13,8 @@ describe('daily screen-time guard',()=>{
   render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={20}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
   expect(screen.getByText('Child activities')).toBeInTheDocument()
   await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument(),{timeout:2000})
-  expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
+  expect(screen.getByText(/Aventura de azi s-a terminat/i)).toBeInTheDocument()
+  expect(screen.getByText(/Ne revedem mâine/i)).toBeInTheDocument()
  })
  it('keeps the parent area available after the child limit is reached',()=>{
   localStorage.setItem(todayKey(),'1')
@@ -48,7 +49,8 @@ describe('daily screen-time guard',()=>{
   expect(screen.getByText('Child activities')).toBeInTheDocument()
   window.dispatchEvent(new StorageEvent('storage',{key:todayKey(),newValue:'1'}))
   await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument())
-  expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
+  expect(screen.getByText(/Aventura de azi s-a terminat/i)).toBeInTheDocument()
+  expect(screen.getByText(/Ne revedem mâine/i)).toBeInTheDocument()
  })
  it('reconciles persisted usage when a suspended tab becomes visible again',async()=>{
   Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'})
@@ -98,6 +100,7 @@ describe('screen-time storage fallback',()=>{
   vi.spyOn(Storage.prototype,'removeItem').mockImplementation(()=>{throw new DOMException('Storage blocked','SecurityError')})
   render(<MemoryRouter initialEntries={['/']}><ScreenTimeGuard tickIntervalMs={20}><p>Child activities</p></ScreenTimeGuard></MemoryRouter>)
   await waitFor(()=>expect(screen.getByRole('alertdialog')).toBeInTheDocument(),{timeout:1500})
-  expect(screen.getByText(/ai ajuns la limita zilnică/i)).toBeInTheDocument()
+  expect(screen.getByText(/Aventura de azi s-a terminat/i)).toBeInTheDocument()
+  expect(screen.getByText(/Ne revedem mâine/i)).toBeInTheDocument()
  })
 })
