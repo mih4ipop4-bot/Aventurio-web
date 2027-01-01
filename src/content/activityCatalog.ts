@@ -468,7 +468,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 8,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/invatare"
   },
@@ -489,7 +489,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 8,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/invatare"
   },
@@ -552,7 +552,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 7,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/invatare"
   },
@@ -699,7 +699,7 @@ export const activityCatalog: CatalogActivity[] = [
     "starsReward": 3,
     "estimatedMinutes": 10,
     "offlineReady": true,
-    "status": "partial",
+    "status": "existing",
     "guide": "liana",
     "section": "/atelier"
   },
