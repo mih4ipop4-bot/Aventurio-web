@@ -240,6 +240,30 @@ const badgeRules: BadgeRule[] = [
     title: { ro: 'Colecționar de Stele', en: 'Star Collector' },
     description: { ro: 'Adună 30 de stele de explorator.', en: 'Collect 30 explorer stars.' },
     count: (p) => explorerStars(p).total
+  },
+  {
+    id: 'eco-hero', icon: '♻️', target: 2,
+    title: { ro: 'Eco-Erou', en: 'Eco Hero' },
+    description: { ro: 'Termină 2 activități de mediu și reciclare.', en: 'Finish 2 environment and recycling activities.' },
+    count: (p) => completedMatching(p, (id) => id.startsWith('civic-recycling') || id.startsWith('eco-station') || id.startsWith('civic-volunteering'))
+  },
+  {
+    id: 'careful-pedestrian', icon: '🚦', target: 2,
+    title: { ro: 'Pieton Atent', en: 'Careful Pedestrian' },
+    description: { ro: 'Termină Semaforul și Urgențe și 112.', en: 'Finish Safe Crossing and Emergency Helper.' },
+    count: (p) => completedMatching(p, (id) => id.startsWith('civic-safe-crossing') || id.startsWith('civic-emergency-112'))
+  },
+  {
+    id: 'digital-citizen', icon: '🛡️', target: 2,
+    title: { ro: 'Cetățean Digital', en: 'Digital Citizen' },
+    description: { ro: 'Termină Cetățenia digitală și Detectivii Dezinformării.', en: 'Finish Digital Citizen and Misinformation Detectives.' },
+    count: (p) => completedMatching(p, (id) => id.startsWith('civic-digital-citizen') || id.startsWith('misinformation-detectives'))
+  },
+  {
+    id: 'reliable-friend', icon: '🤝', target: 3,
+    title: { ro: 'Prieten de Nădejde', en: 'Reliable Friend' },
+    description: { ro: 'Termină Cuvintele magice, Împărțim și Prietenul bun.', en: 'Finish Magic Words, Sharing Time and Good Friend.' },
+    count: (p) => completedMatching(p, (id) => id.startsWith('civic-magic-words') || id.startsWith('civic-sharing') || id.startsWith('civic-good-friend'))
   }
 ]
 
