@@ -27,8 +27,8 @@ export type ExplorerStars = {
 
 const islandPrefixes: Array<[IslandId, string[]]> = [
   ['adventure', ['adventure-']],
-  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective']],
-  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-']],
+  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory']],
+  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system']],
   ['creative', ['creative-']],
   ['stories', ['story-']],
   ['faith', ['faith-']]
