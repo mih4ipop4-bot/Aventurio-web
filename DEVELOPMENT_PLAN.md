@@ -111,6 +111,28 @@ Dovezi: niciun fișier (de niciun tip) de pe altă ramură nu lipsește din ramu
 
 Concluzie: tot conținutul de activități al repo-ului e deja pe ramura Juno, prin main. Activitățile noi de la lansare (§4.3) se creează noi (inspirate din prototip), nu se recuperează din ramuri. Ramurile vechi 67–74 pot fi șterse fără pierdere, la decizia proprietarului.
 
+### 4.5 Catalogul de activități bilingve (sursa activităților noi, 2027-01-01)
+
+Catalogul amplu furnizat de Mihai e structurat în cod la `src/content/activityCatalog.ts` (45 de activități, schema lui: id, ageGroup, module, level, title/objective RO+EN, mechanic, starsReward 3, estimatedMinutes, offlineReady; extins minimal cu status existing/partial/new față de aplicația reală, guide și section). Validat prin `src/content/activityCatalog.test.ts` (id-uri unice, RO/EN complete, valori valide, numărători). **Catalogul e doar date — activitățile partial/new nu sunt implementate prin acest fișier.**
+
+**Ghizi și trasee (decizia lui Mihai, 2027-01-01): Gabriel = 3–4 ani, David = 5–6 ani, Liana = 8+** — Liana acoperă traseele 7–10 și 11–12 ca o singură categorie, fără al patrulea ghid și fără categorie separată pentru 11–12. Eticheta categoriei Liana se actualizează din „7+” în „8+” și în interfață la implementare (§5.2).
+
+| Traseu | Ghid | Activități | existing | partial | new |
+|---|---|---|---|---|---|
+| 3–4 Exploratorii Mici | Gabriel | 9 | 1 | 5 | 3 |
+| 5–6 Descoperitorii | David | 11 | 2 | 7 | 2 |
+| 7–10 Căutătorii de Cunoaștere | Liana (8+) | 13 | 0 | 8 | 5 |
+| 11–12 Maieștrii Aventurii | Liana (8+) | 12 | 0 | 6 | 6 |
+| **Total** | | **45** | **3** | **26** | **16** |
+
+Pe module: învățare 22, jocuri 8, aventuri 3, povești 4, atelier 4, credință 4. „Existing” = echivalent jucabil azi (Memorie Mini, Trasarea Literelor, Tipare de Pădure); „partial” = mecanică sau conținut apropiat există și se extinde; „new” = de creat de la zero. Catalogul înlocuiește lista scurtă din §4.3 ca sursă a activităților noi (~14+ până la lansare se aleg din el, restul după lansare).
+
+**Ordine recomandată de implementare:**
+1. Întâi „partial” care refolosesc mecanici existente: Vânătoarea de Culori, Formele Fermecate, Trenulețul Cifrelor, Cu ce literă începe?, Memorie bilingvă, Provocarea Înmulțirii, Harta României, Sistemul Solar.
+2. Apoi „new” simple, cu impact pe vârstele subțiri: Sunetele Animalelor, Ce nu se potrivește?, Ariciul, Podul Cifrelor, Albinuța Maya.
+3. Apoi mecanici noi medii: Pizza Fracțiilor, Sudoku copii, Balanța Logică (extindere), Pilda Semănătorului, Expediția în Peșteră, Enigma Castelului.
+4. Traseul 11–12 (Liana 8+) după lansarea pentru 3–7 ani, în ordinea: Procente, Capitale, Gramatica, Algoritmi fără Cod, apoi Circuit, Arie/Perimetru, Criptogramă, Cuvinte Încrucișate, Detectivii Dezinformării, Stația Ecologică 2040.
+
 ## 5. Etapele următoare, în ordine
 
 ### 5.1 Integrarea interfeței Juno (imediat)
@@ -120,9 +142,9 @@ Concluzie: tot conținutul de activități al repo-ului e deja pe ramura Juno, p
 4. După merge: ștergerea ramurilor vechi integrate (67–74) doar cu acord explicit; prototipul rămâne în repo ca referință sau se arhivează.
 
 ### 5.2 Dificultate după ghid/vârstă — ✅ FĂCUT (2027-01-01, pe ramura `aventurio-interfata-juno`)
-Categorii aliniate benzilor curriculumului, mapate pe ghizi (`src/domain/ageCategories.ts`): **Gabriel = 3–4 ani (early), David = 5–6 ani (preschool), Liana = 7+ ani (primary)**. Ghidul ales e categoria activă, citită la intrarea în activitate; dacă niciun ghid nu a fost ales vreodată, vârsta profilului activ sugerează ghidul inițial (sugestie, nu forțare — alegerea manuală nu e niciodată suprascrisă). Insignă discretă RO/EN în Jocuri și Învățare arată categoria; hub-ul de învățare pornește pe grupa ghidului. Fără cronometru pedepsitor la nicio vârstă; progresul/stelele/profilele/PIN-ul neatinse.
+Categorii aliniate benzilor curriculumului, mapate pe ghizi (`src/domain/ageCategories.ts`): **Gabriel = 3–4 ani (early), David = 5–6 ani (preschool), Liana = 8+ ani (primary + traseul 11–12, o singură categorie — decizia lui Mihai, 2027-01-01; eticheta din interfață se actualizează din „7+” în „8+” la implementare)**. Ghidul ales e categoria activă, citită la intrarea în activitate; dacă niciun ghid nu a fost ales vreodată, vârsta profilului activ sugerează ghidul inițial (sugestie, nu forțare — alegerea manuală nu e niciodată suprascrisă). Insignă discretă RO/EN în Jocuri și Învățare arată categoria; hub-ul de învățare pornește pe grupa ghidului. Fără cronometru pedepsitor la nicio vârstă; progresul/stelele/profilele/PIN-ul neatinse.
 
-| Activitate | Gabriel 3–4 | David 5–6 | Liana 7+ |
+| Activitate | Gabriel 3–4 | David 5–6 | Liana 8+ |
 |---|---|---|---|
 | Găsește perechea | 3 perechi | 4 perechi | 6 perechi |
 | Ce urmează? (pattern) | 3 runde, 2 opțiuni | 5 runde, 3 opțiuni | 8 runde (3 tipare grele noi), 3 opțiuni |
@@ -135,8 +157,8 @@ Categorii aliniate benzilor curriculumului, mapate pe ghizi (`src/domain/ageCate
 
 Poveștile, atelierul, credința și aventurile rămân la fel pe vârste (conținut de explorat liber, fără parametri de dificultate; curriculumul și trasarea erau deja pe benzi de vârstă). Rămâne de făcut: suprascrierea dificultății de către părinte din zona părinților și ajutor blând după încercări repetate.
 
-### 5.3 Conținut (activitățile din §4.3)
-- Ordine: mai întâi golurile 3–5 ani, apoi jocurile noi, poveștile, credința.
+### 5.3 Conținut (activitățile din catalogul §4.5)
+- Ordine: cea recomandată în §4.5 — întâi „partial” pe mecanici existente și golurile 3–5 ani, apoi jocurile noi, poveștile, credința; traseul 11–12 după lansare.
 - Fiecare activitate: text RO cu diacritice + EN, voce opțională, progres `recordCompletion`, stele după regula unică, teste unitare + verificare jucată efectiv în browser înainte de livrare.
 
 ### 5.4 Profile, PIN, progres — finisaje
