@@ -26,12 +26,12 @@ export type ExplorerStars = {
 }
 
 const islandPrefixes: Array<[IslandId, string[]]> = [
-  ['adventure', ['adventure-']],
-  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory', 'odd-one-out']],
-  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system', 'animal-sounds', 'clap-syllables', 'abacus-math', 'telling-time']],
-  ['creative', ['creative-']],
-  ['stories', ['story-', 'hedgehog-leaf', 'maya-bee']],
-  ['faith', ['faith-', 'who-made-sun', 'kindness-shared']]
+  ['adventure', ['adventure-', 'bridge-of-numbers', 'castle-enigma']],
+  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory', 'odd-one-out', 'kids-sudoku', 'logic-scale']],
+  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system', 'animal-sounds', 'clap-syllables', 'abacus-math', 'telling-time', 'fraction-pizza']],
+  ['creative', ['creative-', 'finger-paint-rainbow', 'house-from-shapes']],
+  ['stories', ['story-', 'hedgehog-leaf', 'maya-bee', 'cave-expedition']],
+  ['faith', ['faith-', 'who-made-sun', 'kindness-shared', 'sower-parable']]
 ]
 
 export function islandForActivity(activityId: string): IslandId | null {
