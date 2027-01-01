@@ -128,7 +128,7 @@ Catalogul amplu furnizat de Mihai e structurat în cod la `src/content/activityC
 Pe module: învățare 22, jocuri 8, aventuri 3, povești 4, atelier 4, credință 4. „Existing” = echivalent jucabil azi (Memorie Mini, Trasarea Literelor, Tipare de Pădure); „partial” = mecanică sau conținut apropiat există și se extinde; „new” = de creat de la zero. Catalogul înlocuiește lista scurtă din §4.3 ca sursă a activităților noi (~14+ până la lansare se aleg din el, restul după lansare).
 
 **Ordine recomandată de implementare:**
-1. Întâi „partial” care refolosesc mecanici existente: Vânătoarea de Culori, Formele Fermecate, Trenulețul Cifrelor, Cu ce literă începe?, Memorie bilingvă, Provocarea Înmulțirii, Harta României, Sistemul Solar.
+1. ✅ FĂCUT (2027-01-01, lotul 1): Vânătoarea de Culori, Formele Fermecate, Trenulețul Cifrelor, Cu ce literă începe?, Memorie bilingvă, Provocarea Înmulțirii (cronometru opțional, dezactivat implicit), Harta României, Sistemul Solar — implementate în `src/components/CatalogActivities.tsx`, accesibile din hub-urile Învățare/Jocuri, progres pe id-urile din catalog, dificultate pe categorii de vârstă, RO/EN, status actualizat la `existing` în catalog. Eticheta Liana actualizată la 8+ în interfață.
 2. Apoi „new” simple, cu impact pe vârstele subțiri: Sunetele Animalelor, Ce nu se potrivește?, Ariciul, Podul Cifrelor, Albinuța Maya.
 3. Apoi mecanici noi medii: Pizza Fracțiilor, Sudoku copii, Balanța Logică (extindere), Pilda Semănătorului, Expediția în Peșteră, Enigma Castelului.
 4. Traseul 11–12 (Liana 8+) după lansarea pentru 3–7 ani, în ordinea: Procente, Capitale, Gramatica, Algoritmi fără Cod, apoi Circuit, Arie/Perimetru, Criptogramă, Cuvinte Încrucișate, Detectivii Dezinformării, Stația Ecologică 2040.
