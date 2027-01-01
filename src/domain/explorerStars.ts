@@ -1,0 +1,57 @@
+import type { ActivityProgress } from './models'
+import { starsForScore } from './progressPresentation'
+
+/**
+ * Explorer stars shown on the Juno home map.
+ *
+ * There is no separate points system: stars are derived on read from the
+ * real per-profile progress records (IndexedDB `progress` table, written by
+ * progressRepository.recordCompletion when an activity is finished), using
+ * exactly the same rule as the parents' dashboard — starsForScore(score)
+ * summed over completed activities. Nothing new is stored, so profile
+ * isolation and the stored format are untouched.
+ *
+ * Per-island attribution follows the activityId prefixes the app already
+ * writes (see progressPresentation categories). Activities that cannot be
+ * attributed to an island still count toward the total, matching the
+ * parents' dashboard total. The faith corner records no completions yet,
+ * so its island simply shows no badge until such activities exist.
+ */
+export type IslandId = 'adventure' | 'games' | 'learning' | 'creative' | 'stories' | 'faith'
+
+export type ExplorerStars = {
+  total: number
+  completedActivities: number
+  byIsland: Record<IslandId, number>
+}
+
+const islandPrefixes: Array<[IslandId, string[]]> = [
+  ['adventure', ['adventure-']],
+  ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective']],
+  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-']],
+  ['creative', ['creative-']],
+  ['stories', ['story-']],
+  ['faith', ['faith-']]
+]
+
+export function islandForActivity(activityId: string): IslandId | null {
+  for (const [island, prefixes] of islandPrefixes) {
+    if (prefixes.some((prefix) => activityId.startsWith(prefix))) return island
+  }
+  return null
+}
+
+export function explorerStars(progress: ActivityProgress[]): ExplorerStars {
+  const byIsland: Record<IslandId, number> = { adventure: 0, games: 0, learning: 0, creative: 0, stories: 0, faith: 0 }
+  let total = 0
+  let completedActivities = 0
+  for (const item of progress) {
+    if (!item.completed) continue
+    completedActivities += 1
+    const stars = starsForScore(item.score)
+    total += stars
+    const island = islandForActivity(item.activityId)
+    if (island) byIsland[island] += stars
+  }
+  return { total, completedActivities, byIsland }
+}
