@@ -16,6 +16,7 @@ export function getActivityPresentation(activityId:string,language:string):Activ
  if(activityId.startsWith('adventure-'))return lang==='ro'?{title:'Misiune de aventură',category:'Aventuri'}:{title:'Adventure mission',category:'Adventures'}
  if(activityId.startsWith('story-adventure-'))return lang==='ro'?{title:'Poveste cu alegeri',category:'Povești'}:{title:'Choose-your-path story',category:'Stories'}
  if(activityId.startsWith('story-'))return lang==='ro'?{title:'Poveste interactivă',category:'Povești'}:{title:'Interactive story',category:'Stories'}
+ if(activityId.startsWith('faith-'))return lang==='ro'?{title:activityId==='faith-prayer'?'Rugăciunea zilei':'Faptă bună',category:'Colțul credinței'}:{title:activityId==='faith-prayer'?'Prayer of the day':'Kind deed',category:'Faith corner'}
  if(activityId.startsWith('creative-'))return lang==='ro'?{title:'Misiune creativă',category:'Atelier creativ'}:{title:'Creative mission',category:'Creative studio'}
  if(activityId.startsWith('curriculum-'))return lang==='ro'?{title:'Nivel de învățare',category:'Învățare'}:{title:'Learning level',category:'Learning'}
  if(activityId.startsWith('discovery-'))return lang==='ro'?{title:activityId.endsWith('science')?'Descoperire: știință':'Descoperire: geografie',category:'Învățare'}:{title:activityId.endsWith('science')?'Discovery: science':'Discovery: geography',category:'Learning'}
