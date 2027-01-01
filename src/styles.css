@@ -619,3 +619,7 @@ button{max-width:100%}
 .game-detail-heading h1{margin:5px 0 0}
 .game-detail-page>.memory-game{margin-top:0}
 @media(max-width:600px){.individual-game-grid{grid-template-columns:1fr;gap:10px}.individual-game-card{min-height:86px;padding:13px}.mission-detail-page,.game-detail-page{padding-top:22px}.mission-detail-nav,.game-detail-nav{flex-direction:column}.game-detail-heading{gap:12px}.game-detail-heading .game-detail-icon{flex-basis:62px;width:62px;height:62px;font-size:30px}}
+
+.adventure-extras-link{display:flex;justify-content:center;margin:26px auto 42px}
+.adventure-extras-link a{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border:1px solid #e8def5;border-radius:16px;background:#f6f1ff;color:#79648f;text-decoration:none;font-size:12px;font-weight:900}
+.adventure-extras-page{padding-top:30px;padding-bottom:70px}
