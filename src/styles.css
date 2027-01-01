@@ -490,3 +490,16 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .catalog-sudoku-cell.selected{border-color:#6c5ce7;background:#efeaff}
 .catalog-sudoku-cell:disabled{cursor:default;opacity:1}
 @media(max-width:480px){.catalog-plank{min-width:44px;font-size:20px}.catalog-sudoku-cell{min-height:44px;font-size:20px}}
+.catalog-word-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.catalog-chip-found{background:#e6f4ea!important;color:#2b7a3d!important}
+.catalog-wordsearch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:440px;margin:12px auto}
+.catalog-letter{min-height:44px;border:2px solid #e7ddf5;border-radius:10px;background:#f7f3ff;font-size:19px;font-weight:900;color:#453d58;cursor:pointer;padding:0}
+.catalog-letter.selected{border-color:#6c5ce7;background:#efeaff;transform:scale(1.06)}
+.catalog-letter.found{border-color:#46a758;background:#e6f4ea;color:#2b7a3d}
+.catalog-reading-text{font-size:17px;line-height:1.65;color:#453d58;background:#fffdf6;border:2px solid #f0e6d2;border-radius:14px;padding:14px 16px;margin:10px 0}
+.catalog-lab{display:grid;gap:8px;justify-items:center;text-align:center;margin:14px 0;padding:16px;border:3px solid #bfe3f5;border-radius:16px;background:#f2faff;color:#453d58}
+.catalog-lab-icon{font-size:64px;line-height:1}
+.catalog-thermometer{width:100%;max-width:360px;height:16px;border-radius:999px;background:linear-gradient(90deg,#3e7bfa,#ffd43b,#e5484d);overflow:hidden;position:relative}
+.catalog-thermometer-fill{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.55);border-right:3px solid #453d58;transition:width .3s}
+.catalog-spaceship{width:100%;max-width:420px;height:auto;display:block;margin:10px auto}
+@media(max-width:480px){.catalog-letter{min-height:38px;font-size:16px}.catalog-reading-text{font-size:16px}}
