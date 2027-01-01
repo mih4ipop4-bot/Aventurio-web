@@ -733,3 +733,12 @@
 - PR #53 passed dependency audits, TypeScript, unit tests, production build, PWA verification and Playwright E2E; squash-merged as ddb218d483400b8c1ef6ff6c2ac5c22b24f68217.
 - Development branch synchronized to the verified main commit. No public deployment was triggered.
 - This is defense-in-depth only. IndexedDB records remain unencrypted at rest; direct access to browser/device storage is not stopped by the parent PIN.
+
+
+## Post-Stage-63 integration log — 1 January 2027
+
+- **PR #64 — individual mission and game pages:** merged into `main` as `3b7ad7259b4a9e55c420b722f1598591ccfb30f2`. Each adventure mission and game has a dedicated route; special adventure activities remain reachable through the extras page. PR CI passed; the main CI run for that merge passed. Public deployment was skipped.
+- **PR #65 — mobile homepage usability:** merged into `main` as `e526b95930637ab54e797ce830c58d1a1ad63d71`. Hero layering, mobile navigation, collapsed secondary homepage sections, grouped accessibility controls and larger learning touch targets were updated. PR CI passed; main CI verification was still running at the next recorded check. Public deployment was skipped.
+- **PR #61 — activity parity and guide journey audit:** merged into `main` as `f89b7868643da84f0e83eb63ea5f901f1c46a3e5`. Static audit covers all 58 catalog IDs: 55 integrated, 3 partial, 0 not integrated. Four E2E journey/responsive tests were added. PR CI passed; main CI verification was still running at the next recorded check. Public deployment was skipped.
+- **Age-label correction (in progress on a follow-up PR):** the primary category already mapped ages 7–10 and `guideForAge(7)` selected Liana, but the displayed label said “8+”. The consistent label is “7–10 ani”; no age routing or curriculum assignment is changed.
+- **Acceptance boundary:** audio enhancements remain deferred until full application testing. Physical Android/browser acceptance and the security checklist remain separate from automated CI.
