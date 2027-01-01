@@ -37,6 +37,6 @@ describe('individual game pages', () => {
     render(<MemoryRouter initialEntries={['/jocuri/detective']}><App /></MemoryRouter>)
     expect(await screen.findAllByText('Detectivul de cuvinte')).toHaveLength(2)
     expect(document.querySelector('.game-detail-heading h1')).toHaveTextContent('Detectivul de cuvinte')
-    expect(document.querySelector('.game-detail-page .catalog-card')).toBeInTheDocument()
+    expect(document.querySelector('.game-detail-page .learning-card.logic-card')).toBeInTheDocument()
   })
 })
