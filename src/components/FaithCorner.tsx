@@ -30,6 +30,8 @@ export function FaithCorner() {
   const { t } = useTranslation()
   const activeProfileId = useAppStore((s) => s.activeProfileId)
   const [done, setDone] = useState<string[]>([])
+  const [pending, setPending] = useState<string[]>([])
+  const [saveError, setSaveError] = useState(false)
   const prayerTitle = t('faithPage.prayerTitle')
   const prayerText = t('faithPage.prayerText')
 
@@ -47,21 +49,34 @@ export function FaithCorner() {
     return () => { cancelled = true }
   }, [activeProfileId])
 
-  function complete(activityId: string) {
-    if (done.includes(activityId)) return
-    setDone((current) => [...current, activityId])
-    if (activeProfileId) void progressRepository.recordCompletion(activeProfileId, activityId, 100)
+  async function complete(activityId: string) {
+    if (done.includes(activityId) || pending.includes(activityId)) return
+    setSaveError(false)
+    if (!activeProfileId) {
+      setDone((current) => [...current, activityId])
+      return
+    }
+    setPending((current) => [...current, activityId])
+    try {
+      // Persist first: never show a completed activity before IndexedDB confirms it.
+      await progressRepository.recordCompletion(activeProfileId, activityId, 100)
+      setDone((current) => [...current, activityId])
+    } catch {
+      setSaveError(true)
+    } finally {
+      setPending((current) => current.filter((id) => id !== activityId))
+    }
   }
 
   const doneButton = (activityId: string, label: string) => (
     <button
       type="button"
       className="faith-done-button"
-      disabled={done.includes(activityId)}
+      disabled={done.includes(activityId) || pending.includes(activityId)}
       aria-pressed={done.includes(activityId)}
       onClick={() => complete(activityId)}
     >
-      {done.includes(activityId) ? `⭐ ${t('faithPage.done')}` : label}
+      {done.includes(activityId) ? `⭐ ${t('faithPage.done')}` : pending.includes(activityId) ? t('faithPage.saving') : label}
     </button>
   )
 
@@ -80,6 +95,7 @@ export function FaithCorner() {
         <ReadAloudButton text={prayerTitle + '. ' + prayerText} />
         {doneButton('faith-prayer', t('faithPage.prayerDone'))}
       </section>
+      {saveError && <p className="error-message" role="alert">{t('faithPage.saveError')}</p>}
       <section className="faith-values">
         <h2>{t('faithPage.valuesTitle')}</h2>
         <div className="value-grid">
