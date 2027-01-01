@@ -17,10 +17,10 @@ describe('age-adaptive Word Detective (guide category)',()=>{
   render(<WordDetectiveGame/>)
   expect(screen.getByText(/Runda 1\/5/)).toBeInTheDocument()
  })
- it('offers seven rounds with Liana (7+)',()=>{
+ it('offers seven rounds with Liana (8+)',()=>{
   localStorage.setItem(GUIDE_STORAGE_KEY,'liana')
   render(<WordDetectiveGame/>)
   expect(screen.getByText(/Runda 1\/7/)).toBeInTheDocument()
-  expect(screen.getByText(/7\+ ani/)).toBeInTheDocument()
+  expect(screen.getByText(/8\+ ani/)).toBeInTheDocument()
  })
 })
