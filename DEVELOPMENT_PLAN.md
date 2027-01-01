@@ -119,17 +119,17 @@ Catalogul amplu furnizat de Mihai e structurat în cod la `src/content/activityC
 
 | Traseu | Ghid | Activități | existing | partial | new |
 |---|---|---|---|---|---|
-| 3–4 Exploratorii Mici | Gabriel | 9 | 1 | 5 | 3 |
-| 5–6 Descoperitorii | David | 11 | 2 | 7 | 2 |
-| 7–10 Căutătorii de Cunoaștere | Liana (8+) | 13 | 0 | 8 | 5 |
+| 3–4 Exploratorii Mici | Gabriel | 9 | 7 | 2 | 0 |
+| 5–6 Descoperitorii | David | 11 | 8 | 2 | 1 |
+| 7–10 Căutătorii de Cunoaștere | Liana (8+) | 13 | 5 | 3 | 5 |
 | 11–12 Maieștrii Aventurii | Liana (8+) | 12 | 0 | 6 | 6 |
-| **Total** | | **45** | **3** | **26** | **16** |
+| **Total** | | **45** | **20** | **13** | **12** |
 
 Pe module: învățare 22, jocuri 8, aventuri 3, povești 4, atelier 4, credință 4. „Existing” = echivalent jucabil azi (Memorie Mini, Trasarea Literelor, Tipare de Pădure); „partial” = mecanică sau conținut apropiat există și se extinde; „new” = de creat de la zero. Catalogul înlocuiește lista scurtă din §4.3 ca sursă a activităților noi (~14+ până la lansare se aleg din el, restul după lansare).
 
 **Ordine recomandată de implementare:**
 1. ✅ FĂCUT (2027-01-01, lotul 1): Vânătoarea de Culori, Formele Fermecate, Trenulețul Cifrelor, Cu ce literă începe?, Memorie bilingvă, Provocarea Înmulțirii (cronometru opțional, dezactivat implicit), Harta României, Sistemul Solar — implementate în `src/components/CatalogActivities.tsx`, accesibile din hub-urile Învățare/Jocuri, progres pe id-urile din catalog, dificultate pe categorii de vârstă, RO/EN, status actualizat la `existing` în catalog. Eticheta Liana actualizată la 8+ în interfață.
-2. Apoi „new” simple, cu impact pe vârstele subțiri: Sunetele Animalelor, Ce nu se potrivește?, Ariciul, Podul Cifrelor, Albinuța Maya.
+2. ✅ FĂCUT (2027-01-01, lotul 2): Sunetele Animalelor (ton WebAudio + onomatopee citită, fără fișiere audio externe), Ce nu se potrivește?, Desparte în silabe cu toba virtuală, Adunări pe Degete & Abac 1–20, Ceasul Poveștilor, Ariciul care și-a pierdut frunza, Albinuța Maya, Cine a făcut soarele și florile?, Bunătatea se Împarte — implementate în `src/components/CatalogActivities2.tsx`, accesibile din hub-urile Învățare/Jocuri, selectorul Povești și Colțul credinței, progres pe id-urile din catalog, dificultate pe categorii, RO/EN, status `existing` (20/45). Rămâne din această treaptă: Podul Cifrelor (aventuri).
 3. Apoi mecanici noi medii: Pizza Fracțiilor, Sudoku copii, Balanța Logică (extindere), Pilda Semănătorului, Expediția în Peșteră, Enigma Castelului.
 4. Traseul 11–12 (Liana 8+) după lansarea pentru 3–7 ani, în ordinea: Procente, Capitale, Gramatica, Algoritmi fără Cod, apoi Circuit, Arie/Perimetru, Criptogramă, Cuvinte Încrucișate, Detectivii Dezinformării, Stația Ecologică 2040.
 
