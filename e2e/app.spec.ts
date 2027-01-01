@@ -553,7 +553,7 @@ for (const journey of guideJourneys) {
     // the explorer stars show the completed activity and the path station
     // is ticked.
     await page.reload()
-    await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Activități speciale' })).toBeVisible()
     await page.goto('./')
     await page.locator('details.juno-home-more > summary').click()
     await expect(guidePicker.getByRole('button', { name: journey.guide, exact: true })).toHaveAttribute('aria-pressed', 'true')
