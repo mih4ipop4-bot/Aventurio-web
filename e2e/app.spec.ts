@@ -105,8 +105,8 @@ test('supports keyboard access to the skip link and main content', async ({ page
 
 test('supports keyboard operation of the game selector and quiz answers', async ({ page }) => {
   await page.goto('jocuri')
-  const logicButton = page.getByRole('button', { name: 'Gândește și descoperă' })
-  await logicButton.focus()
+  const logicLink = page.getByRole('link', { name: /Quiz de logică/i })
+  await logicLink.focus()
   await page.keyboard.press('Enter')
 
   const quiz = page.locator('.logic-card')
@@ -126,7 +126,7 @@ test('keeps interactive adventure missions usable on phone and tablet', async ({
     await page.addInitScript(() => localStorage.setItem('aventurio-juno-guide', 'gabriel'))
     await page.goto('aventuri')
     await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
-    await page.getByRole('button', { name: /Culorile pădurii/ }).click()
+    await page.getByRole('link', { name: /Culorile pădurii/ }).click()
     await expect(page.getByRole('heading', { name: 'Ce culoare are de obicei iarba?' })).toBeVisible()
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   }
@@ -352,7 +352,7 @@ test('keeps the expanded games and creative studio usable across phone, tablet a
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 900 }]) {
     await page.setViewportSize(viewport)
     await page.goto('jocuri')
-    await page.getByRole('button', { name: /Detectivul de cuvinte/ }).click()
+    await page.getByRole('link', { name: /Detectivul de cuvinte/ }).click()
     await expect(page.getByRole('heading', { name: 'Detectivul de cuvinte' })).toBeVisible()
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
