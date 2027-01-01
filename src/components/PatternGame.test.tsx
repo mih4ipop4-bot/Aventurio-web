@@ -18,6 +18,6 @@ describe('Forest Patterns catalog activity',()=>{
   render(<MemoryRouter initialEntries={['/jocuri/pattern']}><App/></MemoryRouter>)
   expect(await screen.findByRole('heading',{name:/ce urmează/i})).toBeInTheDocument()
   expect(screen.getByText('🍎 🍐 🍎 🍐 ?')).toBeInTheDocument()
-  expect(screen.getByText('🍃 🍄 🍃 🍄 ?')).toBeInTheDocument()
+  await screen.getByRole('button',{name:/următorul tipar/i}).click()\n  expect(screen.getByText('🍃 🍄 🍃 🍄 ?')).toBeInTheDocument()
  })
 })
