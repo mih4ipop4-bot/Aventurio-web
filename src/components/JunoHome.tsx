@@ -10,6 +10,7 @@ import { CharacterCard } from './CharacterCard'
 import { ReadAloudButton } from './ReadAloudButton'
 import { GUIDE_STORAGE_KEY, guideForAge, readGuideId } from '../domain/ageCategories'
 import { DailyAdventure, ExplorerPassport } from './PlatformPhase2'
+import { CharacterPath } from './CharacterPath'
 import { islandGlow } from '../domain/platformPhase2'
 import type { ActivityProgress } from '../domain/models'
 import './JunoHome.css'
@@ -132,6 +133,8 @@ export function JunoHome() {
       </section>
 
       <DailyAdventure guideId={guideId} profileId={activeProfileId} progress={progressList} onCompleted={() => setProgressTick((tick) => tick + 1)} />
+
+      <CharacterPath guideId={guideId} progress={progressList} />
 
       <section className="juno-map" id="harta" aria-labelledby="juno-map-heading">
         <h2 id="juno-map-heading">{t('homePage.worldTitle')}</h2>
