@@ -65,3 +65,42 @@ a.juno-stars-empty:focus-visible{outline:3px solid var(--juno-accent);outline-of
 
 .juno-guide-face img{width:100%;height:100%;object-fit:cover}
 .juno-guide-thumb{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px}
+
+/* Phase 2: daily adventure, passport, island glow */
+.daily-adventure{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:26px auto 0;max-width:900px;padding:22px 26px;border-radius:32px;background:linear-gradient(135deg,#fff3d6,#ffe3ec);border:2px solid #ffd9a8;box-shadow:0 12px 26px #ffb84d33}
+.daily-adventure h2{margin:0 0 4px;font-size:24px;color:#39334f}
+.daily-adventure-copy p{margin:0;color:#6d6484;font-size:14px}
+.daily-days{font-weight:900;color:#8a5a00!important;margin-top:6px!important}
+.daily-start,.daily-next{min-height:56px;padding:14px 28px;border:none;border-radius:30px;background:linear-gradient(135deg,#ffb84d,#ff8a5c);color:#fff;font-size:17px;font-weight:1000;box-shadow:0 10px 22px #ff8a5c55;cursor:pointer}
+.daily-start:hover,.daily-next:hover{transform:translateY(-2px)}
+.daily-start:focus-visible,.daily-next:focus-visible,.daily-option:focus-visible,.passport-print button:focus-visible{outline:3px solid var(--juno-accent);outline-offset:2px}
+.daily-done{font-size:16px;font-weight:1000;color:#4d7a3a;margin:0}
+.daily-panel{flex:1 1 100%;background:#ffffffd9;border-radius:24px;padding:20px;text-align:center}
+.daily-step{margin:0;color:#92899b;font-size:13px;font-weight:900}
+.daily-kind{margin:6px 0 0;color:#e2608c;font-weight:1000;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.daily-prompt{font-size:22px;font-weight:1000;color:#39334f;margin:12px auto;max-width:560px;line-height:1.5}
+.daily-options{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.daily-option{min-height:56px;min-width:110px;padding:12px 22px;border-radius:24px;border:2px solid #e7ddf0;background:#fff;color:#45405c;font-size:17px;font-weight:1000;cursor:pointer}
+.daily-option:hover{border-color:var(--juno-accent)}
+.daily-option.correct{background:#e4f6df;border-color:#7bc47f;color:#2e5b2e}
+.daily-feedback{font-size:16px;font-weight:900;color:#45405c}
+.passport{padding-top:44px;text-align:center}
+.passport h2{font-size:27px;letter-spacing:-1px;color:#39334f;margin:0 0 6px}
+.passport-hint{color:#92899b;font-size:13px;margin:0 0 6px}
+.passport-count{font-weight:1000;color:#8a5a00;margin:0 0 20px}
+.passport-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;text-align:center}
+.passport-badge{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px;border-radius:28px;background:#fff;border:2px solid #eee5dc}
+.passport-badge.earned{border-color:#ffd95e;background:linear-gradient(180deg,#fffbe8,#fff3d6);box-shadow:0 10px 22px #ffb84d33}
+.passport-badge.locked{opacity:.72}
+.passport-icon{font-size:40px}
+.passport-badge strong{color:#39334f;font-size:15px}
+.passport-badge small{color:#8d8498;line-height:1.5}
+.passport-state{font-size:12px;font-weight:1000;color:#6b5a1e}
+.passport-print{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.passport-print button{min-height:50px;padding:11px 22px;border-radius:26px;border:2px solid #e7ddf0;background:#fff;color:#554e6e;font-size:15px;font-weight:1000;cursor:pointer}
+.passport-print button:hover{border-color:var(--juno-accent);transform:translateY(-2px)}
+.juno-island.glow-0{filter:saturate(.55) brightness(1.02)}
+.juno-island.glow-1{filter:saturate(.9)}
+.juno-island.glow-2{filter:saturate(1.25);box-shadow:0 14px 30px #ffb84d44}
+.juno-island.glow-3{filter:saturate(1.5) brightness(1.05);box-shadow:0 16px 36px #ffb84d77;border-color:#ffd95e}
+@media(prefers-reduced-motion:reduce){.daily-start,.daily-next,.passport-print button{transition:none}}
