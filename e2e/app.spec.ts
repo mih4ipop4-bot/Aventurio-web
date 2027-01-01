@@ -50,7 +50,7 @@ test('completes a full age-adapted learning mission', async ({ page }) => {
 test('switches the learning path to English', async ({ page }) => {
   await page.goto('invatare')
   await page.getByRole('button', { name: 'EN', exact: true }).click()
-  await page.getByLabel('Choose age group').selectOption('early')
+  await page.getByLabel('Choose an age group').selectOption('early')
   const curriculum = page.locator('.curriculum-path').first()
   await expect(curriculum.getByRole('heading', { name: 'Missions and levels' })).toBeVisible()
   await curriculum.getByRole('button', { name: 'Start' }).click()
