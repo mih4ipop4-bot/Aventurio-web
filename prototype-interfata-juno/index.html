@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Aventurio — Joacă. Învață. Descoperă.</title>
+<style>
+  :root{
+    --accent:#0e9f8a; --accent-dark:#06705f; --accent-soft:#d7f5ee;
+    --ink:#12304a; --ink-soft:#3d5a73; --paper:#ffffff;
+    --sky1:#7ed6f2; --sky2:#c9f2e4; --sky3:#e9f9d8;
+    --cloud:#ffffff; --panel:#ffffff; --panel-ink:#12304a;
+    --trail:rgba(18,48,74,.55);
+    --shadow:0 14px 34px rgba(10,60,90,.22);
+    --radius:28px;
+  }
+  body.night{
+    --sky1:#0b1e4b; --sky2:#173a6e; --sky3:#2a2a63;
+    --cloud:#22355f; --panel:#16294d; --panel-ink:#f2f7ff;
+    --ink:#f2f7ff; --ink-soft:#c3d4ee;
+    --trail:rgba(255,233,168,.75);
+    --shadow:0 14px 34px rgba(0,0,20,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif;
+    background:var(--sky2);
+    min-height:100vh; overflow-x:hidden;
+    padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transition:background .6s ease,color .6s ease;
+  }
+  button{font:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,a:focus-visible{outline:4px solid var(--accent);outline-offset:3px;border-radius:16px}
+
+  /* ---------- cer: soare/lună, nori, stele ---------- */
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);
+    transition:background .6s ease}
+  .sun{
+    position:absolute;top:34px;right:5vw;width:104px;height:104px;border-radius:50%;
+    background:radial-gradient(circle at 38% 38%,#fff8cf,#ffd94d 62%,#ffb52e);
+    box-shadow:0 0 0 18px rgba(255,217,77,.28),0 0 70px 26px rgba(255,197,66,.45);
+    transition:all .6s ease;
+  }
+  body.night .sun{
+    background:radial-gradient(circle at 68% 32%,#fdfdf4 0 58%,#d9e2f2 100%);
+    box-shadow:0 0 0 14px rgba(220,232,255,.14),0 0 54px 16px rgba(190,210,255,.35);
+  }
+  body.night .sun::after{content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 34% 60%,rgba(160,175,205,.55) 0 12%,transparent 13%),
+               radial-gradient(circle at 58% 78%,rgba(160,175,205,.45) 0 9%,transparent 10%),
+               radial-gradient(circle at 76% 52%,rgba(160,175,205,.4) 0 7%,transparent 8%)}
+  .cloud{position:absolute;background:var(--cloud);border-radius:999px;opacity:.92;
+    animation:drift linear infinite;transition:background .6s ease}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .cloud::before{width:55%;height:170%;left:14%;top:-95%}
+  .cloud::after{width:38%;height:120%;right:12%;top:-60%}
+  .c1{width:150px;height:42px;top:70px;left:-170px;animation-duration:75s}
+  .c2{width:105px;height:32px;top:180px;left:-130px;animation-duration:105s;animation-delay:-40s;opacity:.75}
+  .c3{width:190px;height:50px;top:300px;left:-220px;animation-duration:130s;animation-delay:-80s;opacity:.6}
+  .c4{width:90px;height:28px;top:26px;left:-110px;animation-duration:90s;animation-delay:-18s;opacity:.8}
+  @keyframes drift{to{transform:translateX(calc(100vw + 460px))}}
+  .sky-stars{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+  body.night .sky-stars{opacity:1}
+  .sky-stars i{position:absolute;color:#ffe9a8;font-style:normal;animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px 18px 10px}
+
+  /* ---------- bara de sus ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .safe-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.88);
+    color:#12304a;font-weight:800;padding:11px 18px;border-radius:999px;font-size:1rem;box-shadow:var(--shadow)}
+  body.night .safe-badge{background:rgba(22,41,77,.9);color:#f2f7ff}
+  .safe-badge .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);flex:none}
+  .mode-btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:10px 22px;
+    border:3px solid rgba(255,255,255,.85);border-radius:999px;background:#12304a;color:#fff;
+    font-weight:800;font-size:1.05rem;box-shadow:var(--shadow)}
+  body.night .mode-btn{background:#ffd94d;color:#12304a;border-color:#fff3c4}
+  .mode-btn:active{transform:scale(.97)}
+
+  /* ---------- titlu + salut ---------- */
+  .hero{text-align:center;padding:34px 6px 6px}
+  .hero h1{margin:0;font-size:clamp(2.5rem,8.5vw,5rem);line-height:1.04;font-weight:900;letter-spacing:-.01em;
+    text-shadow:0 3px 0 rgba(255,255,255,.45)}
+  body.night .hero h1{text-shadow:0 3px 0 rgba(0,0,30,.4)}
+  .hero h1 .w1{color:#0b7d6b}.hero h1 .w2{color:#e4572e}.hero h1 .w3{color:#6c4bd8}
+  body.night .hero h1 .w1{color:#4fe3c3}body.night .hero h1 .w2{color:#ffb59d}body.night .hero h1 .w3{color:#c4b0ff}
+  .hero p{margin:16px auto 0;max-width:640px;font-size:clamp(1.12rem,3.4vw,1.4rem);font-weight:700;color:var(--ink)}
+  .hero p .sub{display:block;margin-top:6px;font-size:.92em;font-weight:600;color:var(--ink-soft)}
+
+  /* ---------- alegerea ghidului ---------- */
+  .guides{margin:30px auto 4px;max-width:880px}
+  .guides h2{text-align:center;margin:0 0 16px;font-size:clamp(1.3rem,4vw,1.7rem);font-weight:900}
+  .guide-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .guide{
+    border:4px solid rgba(255,255,255,.9);background:rgba(255,255,255,.92);color:#12304a;
+    border-radius:var(--radius);padding:18px 10px 16px;text-align:center;min-height:56px;
+    box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease,background .18s ease;
+  }
+  body.night .guide{background:rgba(22,41,77,.94);color:#f2f7ff;border-color:rgba(255,255,255,.25)}
+  .guide:hover{transform:translateY(-4px)}
+  .guide[aria-pressed="true"]{border-color:var(--g);transform:translateY(-6px) scale(1.03);
+    box-shadow:0 18px 38px rgba(10,60,90,.3),0 0 0 5px var(--g-soft)}
+  .guide svg{width:92px;height:92px;max-width:26vw}
+  .guide .name{display:block;font-size:1.45rem;font-weight:900;margin-top:6px}
+  .guide .meta{display:block;font-weight:700;color:#3d5a73;margin-top:2px;font-size:.98rem;line-height:1.3}
+  body.night .guide .meta{color:#c3d4ee}
+  .guide .pick{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:999px;
+    background:var(--g);color:#fff;font-weight:900;font-size:.95rem;opacity:0;transform:scale(.8);transition:all .18s ease}
+  .guide[aria-pressed="true"] .pick{opacity:1;transform:scale(1)}
+
+  .speech{max-width:760px;margin:24px auto 0;display:flex;gap:14px;align-items:flex-start}
+  .speech .face{flex:none;width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid var(--accent);
+    display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+  .speech .face svg{width:60px;height:60px}
+  .bubble{position:relative;background:var(--panel);color:var(--panel-ink);border-radius:24px;
+    padding:16px 20px;font-size:1.14rem;font-weight:700;line-height:1.45;box-shadow:var(--shadow);flex:1}
+  .bubble::before{content:"";position:absolute;left:-12px;top:26px;border:7px solid transparent;
+    border-right:12px solid var(--panel);border-left:0}
+  .bubble b{color:var(--accent-dark)}
+  body.night .bubble b{color:#4fe3c3}
+
+  .progress{display:flex;justify-content:center;margin:22px 0 2px}
+  .progress span{background:rgba(18,48,74,.92);color:#fff;font-weight:900;font-size:1.08rem;
+    padding:12px 24px;border-radius:999px;box-shadow:var(--shadow)}
+  .progress .star{color:#ffd94d}
+
+  /* ---------- harta cu insule ---------- */
+  .map{position:relative;height:780px;margin-top:14px}
+  .trail{position:absolute;inset:0;width:100%;height:100%}
+  .trail path{fill:none;stroke:var(--trail);stroke-width:9;stroke-linecap:round;
+    stroke-dasharray:2 26;animation:march 26s linear infinite}
+  @keyframes march{to{stroke-dashoffset:-540}}
+  .isle{
+    position:absolute;width:238px;background:none;border:0;padding:0;text-align:center;
+    transition:filter .2s ease;
+  }
+  .isle .land,.isle .rock{animation:bob 4.6s ease-in-out infinite;animation-delay:inherit}
+  .isle:hover{filter:brightness(1.06)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+  .isle .land{
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:26px 16px 34px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 30%,var(--top1),var(--top2) 78%);
+    border:4px solid rgba(255,255,255,.85);
+    box-shadow:inset 0 -14px 0 rgba(0,0,0,.13),var(--shadow);
+    position:relative;z-index:2;
+  }
+  .isle .icon{font-size:3rem;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+  .isle .label{background:#fff;color:#12304a;font-weight:900;font-size:1.22rem;line-height:1.15;
+    padding:8px 18px;border-radius:999px;box-shadow:0 5px 14px rgba(10,60,90,.25)}
+  .isle .rock{display:block;width:58%;height:74px;margin:-16px auto 0;position:relative;z-index:1;
+    background:linear-gradient(180deg,#a9744f,#7c4f30 70%,#5f3a21);
+    clip-path:polygon(0 0,100% 0,72% 62%,52% 100%,30% 64%)}
+  .isle .flag{position:absolute;top:-30px;right:26px;font-size:2rem;opacity:0;transform:rotate(14deg) scale(.6);
+    transition:all .25s ease;z-index:3}
+  .isle[aria-expanded="true"] .flag{opacity:1;transform:rotate(0) scale(1)}
+  .isle[aria-expanded="true"] .land{border-color:#ffd94d;box-shadow:inset 0 -14px 0 rgba(0,0,0,.13),0 0 0 6px rgba(255,217,77,.55),var(--shadow)}
+  .i1{left:3%;top:1%;--top1:#8fe388;--top2:#35b558;animation-delay:0s}
+  .i2{left:66%;top:9%;--top1:#ffd166;--top2:#f08c1e;animation-delay:-.8s}
+  .i3{left:10%;top:33%;--top1:#7cc7ff;--top2:#2f7fe0;animation-delay:-1.6s}
+  .i4{left:60%;top:42%;--top1:#ffabcf;--top2:#e05299;animation-delay:-2.3s}
+  .i5{left:4%;top:64%;--top1:#c3a6ff;--top2:#7a4fe0;animation-delay:-3s}
+  .i6{left:62%;top:72%;--top1:#ffe9a8;--top2:#e8a93d;animation-delay:-3.7s}
+
+  /* ---------- panoul ținutului ---------- */
+  .panel{background:var(--panel);color:var(--panel-ink);border-radius:34px;box-shadow:var(--shadow);
+    padding:28px clamp(20px,4.5vw,42px) 32px;margin:6px auto 0;max-width:920px;
+    border-top:12px solid var(--accent);transition:border-color .3s ease}
+  .panel .kicker{font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.92rem;color:var(--accent-dark)}
+  body.night .panel .kicker{color:#4fe3c3}
+  .panel h2{margin:6px 0 8px;font-size:clamp(1.8rem,5.5vw,2.6rem);font-weight:900;line-height:1.12}
+  .panel .desc{font-size:1.16rem;line-height:1.55;font-weight:600;margin:0 0 20px;max-width:680px}
+  .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+  .act{display:flex;align-items:center;gap:13px;text-align:left;min-height:72px;
+    border:3px solid var(--accent-soft);background:transparent;color:inherit;border-radius:22px;
+    padding:13px 17px;font-weight:800;font-size:1.08rem;line-height:1.3;transition:all .18s ease}
+  body.night .act{border-color:rgba(255,255,255,.28)}
+  .act:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .act .a-ico{font-size:1.9rem;flex:none}
+  .act .a-star{margin-left:auto;font-size:1.5rem;color:#c9d6e4;flex:none;transition:all .2s ease}
+  .act.done{border-color:#ffd94d;background:rgba(255,217,77,.16)}
+  .act.done .a-star{color:#f5b301;transform:scale(1.25) rotate(18deg)}
+  .panel .hint{margin:18px 0 0;font-weight:700;color:var(--ink-soft);font-size:1rem}
+  body.night .panel .hint{color:#c3d4ee}
+  .play-cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:64px;
+    padding:14px 30px;border:0;border-radius:999px;background:var(--accent);color:#fff;
+    font-weight:900;font-size:1.2rem;box-shadow:0 10px 24px rgba(10,60,90,.3)}
+  .play-cta:active{transform:scale(.97)}
+
+  /* ---------- mini-joc: numără stelele ---------- */
+  .game{max-width:920px;margin:44px auto 0}
+  .game h2{text-align:center;margin:0;font-size:clamp(1.8rem,5.5vw,2.6rem);font-weight:900}
+  .game .g-sub{text-align:center;font-weight:700;font-size:1.12rem;margin:10px auto 20px;max-width:620px;color:var(--ink)}
+  .skybox{position:relative;height:290px;border-radius:34px;overflow:hidden;box-shadow:var(--shadow);
+    background:radial-gradient(ellipse at 78% 18%,#2c4a8a 0%,transparent 55%),
+               linear-gradient(180deg,#0a1c44,#173a6e 70%,#24507f);
+    border:4px solid rgba(255,255,255,.75)}
+  .skybox .moonlet{position:absolute;top:20px;right:26px;width:52px;height:52px;border-radius:50%;
+    background:radial-gradient(circle at 68% 32%,#fdfdf4 0 58%,#cfdbf0);pointer-events:none}
+  .gstar{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:0;background:none;
+    color:#ffd94d;line-height:1;display:grid;place-items:center;
+    text-shadow:0 0 14px rgba(255,217,77,.9);animation:twinkle 2.4s ease-in-out infinite;
+    transition:color .2s ease,transform .2s ease}
+  .gstar.counted{color:#4fe3c3;text-shadow:0 0 16px rgba(79,227,195,.95);animation:none;transform:scale(1.18)}
+  .g-count{text-align:center;font-weight:900;font-size:1.15rem;margin:16px 0 4px;min-height:1.5em}
+  .answers{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .ans{min-width:104px;min-height:76px;padding:12px 26px;border-radius:24px;border:4px solid #fff;
+    background:#12304a;color:#fff;font-size:2rem;font-weight:900;box-shadow:var(--shadow);transition:all .18s ease}
+  .ans:hover{transform:translateY(-3px)}
+  .ans.right{background:#0e9f8a;border-color:#b8ffe9}
+  .ans.wrong{background:#d64541;border-color:#ffd2cf;animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .g-feedback{text-align:center;font-size:1.25rem;font-weight:900;min-height:1.6em;margin:18px 0 0}
+  .g-row{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+  .g-score{font-weight:900;font-size:1.08rem;background:rgba(18,48,74,.92);color:#fff;
+    padding:11px 22px;border-radius:999px}
+  .g-score .star{color:#ffd94d}
+  .new-sky{min-height:58px;padding:12px 28px;border:0;border-radius:999px;background:var(--accent);
+    color:#fff;font-weight:900;font-size:1.12rem;box-shadow:0 10px 24px rgba(10,60,90,.3)}
+  .new-sky:active{transform:scale(.97)}
+
+  /* ---------- zona părinților ---------- */
+  .parents{max-width:920px;margin:52px auto 0;text-align:center}
+  .parents-btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 26px;
+    border:2px solid rgba(18,48,74,.4);border-radius:999px;background:rgba(255,255,255,.55);
+    color:var(--ink);font-weight:800;font-size:1.02rem}
+  body.night .parents-btn{border-color:rgba(255,255,255,.4);background:rgba(22,41,77,.6)}
+  .pin-box{margin:20px auto 0;max-width:420px;background:var(--panel);color:var(--panel-ink);
+    border-radius:30px;box-shadow:var(--shadow);padding:26px 24px 30px}
+  .pin-box h3{margin:0 0 6px;font-size:1.45rem;font-weight:900}
+  .pin-box p{margin:0 0 18px;font-weight:600;line-height:1.5;color:var(--ink-soft)}
+  body.night .pin-box p{color:#c3d4ee}
+  .pin-dots{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
+  .pin-dots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--accent);transition:background .15s ease}
+  .pin-dots i.full{background:var(--accent)}
+  .pin-dots.shake{animation:shake .4s ease}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:300px;margin:0 auto}
+  .key{min-height:64px;border-radius:20px;border:3px solid var(--accent-soft);background:transparent;
+    color:inherit;font-size:1.6rem;font-weight:900}
+  body.night .key{border-color:rgba(255,255,255,.28)}
+  .key:active{background:var(--accent-soft)}
+  .pin-msg{min-height:1.5em;font-weight:900;margin:16px 0 0;font-size:1.05rem}
+  .parents-info{text-align:left;margin-top:6px}
+  .parents-info ul{margin:0;padding-left:22px;line-height:1.75;font-weight:600;font-size:1.05rem}
+  .reset-btn{margin-top:18px;min-height:54px;padding:11px 24px;border-radius:999px;border:0;
+    background:#d64541;color:#fff;font-weight:900;font-size:1.02rem}
+  [hidden]{display:none !important}
+
+  footer{text-align:center;padding:44px 16px 8px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  footer .brand{font-weight:900;color:var(--ink);font-size:1.15rem}
+
+  /* ---------- navigare mare jos (telefon) ---------- */
+  .dock{position:fixed;left:50%;transform:translateX(-50%);z-index:5;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:8px;background:rgba(18,48,74,.94);border-radius:999px;padding:9px;
+    box-shadow:0 16px 36px rgba(0,20,50,.4);max-width:calc(100vw - 20px)}
+  .dock button{min-height:58px;padding:10px 24px;border:0;border-radius:999px;background:transparent;
+    color:#fff;font-weight:900;font-size:1.06rem;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+  .dock button:active{background:var(--accent)}
+
+  @media (max-width:680px){
+    .sun{width:72px;height:72px;top:78px;right:4vw}
+    .guide-row{gap:9px}
+    .guide{padding:14px 5px 12px;border-width:3px}
+    .guide svg{width:66px;height:66px}
+    .guide .name{font-size:1.18rem}
+    .guide .meta{font-size:.86rem}
+    .map{height:1120px}
+    .isle{width:172px}
+    .isle .icon{font-size:2.3rem}
+    .isle .label{font-size:1.02rem;padding:7px 13px}
+    .isle .land{padding:20px 10px 28px}
+    .isle .rock{height:56px}
+    .i1{left:0;top:0}.i2{left:52%;top:14%}.i3{left:2%;top:31%}
+    .i4{left:50%;top:47%}.i5{left:0;top:64%}.i6{left:50%;top:79%}
+    .dock button{padding:10px 17px;font-size:.98rem}
+    .ans{min-width:88px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="sky-stars" id="skyStars"></div>
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="cloud c3"></div><div class="cloud c4"></div>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="safe-badge"><span class="dot" aria-hidden="true"></span>Spațiu sigur pentru micii exploratori</span>
+    <button class="mode-btn" id="modeBtn" type="button" aria-pressed="false">
+      <span id="modeIcon" aria-hidden="true">🌙</span><span id="modeText">Mod de noapte</span>
+    </button>
+  </div>
+
+  <header class="hero">
+    <h1><span class="w1">Joacă.</span> <span class="w2">Învață.</span> <span class="w3">Descoperă.</span></h1>
+    <p id="greeting">Bine ai venit în Aventurio!
+      <span class="sub">Alege-ți ghidul și pornește pe harta ținuturilor plutitoare.</span>
+    </p>
+  </header>
+
+  <section class="guides" aria-labelledby="guidesTitle">
+    <h2 id="guidesTitle">Cine te însoțește azi?</h2>
+    <div class="guide-row" role="group" aria-label="Alege personajul ghid">
+      <button class="guide" type="button" data-guide="david" aria-pressed="true"
+              style="--g:#0e9f8a;--g-soft:rgba(14,159,138,.35)">
+        <svg viewBox="0 0 100 100" role="img" aria-label="David, cu șapcă de explorator">
+          <circle cx="50" cy="56" r="34" fill="#f6c48b"/>
+          <path d="M16 52a34 34 0 0 1 68 0z" fill="#0e9f8a"/>
+          <rect x="10" y="48" width="80" height="10" rx="5" fill="#06705f"/>
+          <circle cx="50" cy="34" r="7" fill="#ffd94d"/>
+          <circle cx="38" cy="62" r="4.5" fill="#12304a"/><circle cx="62" cy="62" r="4.5" fill="#12304a"/>
+          <path d="M38 76q12 10 24 0" stroke="#12304a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <circle cx="27" cy="72" r="6" fill="#ffb59d" opacity=".8"/><circle cx="73" cy="72" r="6" fill="#ffb59d" opacity=".8"/>
+        </svg>
+        <span class="name">David</span>
+        <span class="meta">6 ani · explorator curajos</span>
+        <span class="pick">Ghidul tău ✓</span>
+      </button>
+      <button class="guide" type="button" data-guide="liana" aria-pressed="false"
+              style="--g:#e05299;--g-soft:rgba(224,82,153,.35)">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Liana, cu fundă roz și păr lung">
+          <path d="M18 96V48a32 32 0 0 1 64 0v48q-16-10-32 0q-16-10-32 0z" fill="#6b3a1f"/>
+          <circle cx="50" cy="54" r="30" fill="#f9d2a8"/>
+          <path d="M20 50a30 30 0 0 1 60 0q-15-14-30-6q-15-8-30 6z" fill="#6b3a1f"/>
+          <g fill="#e05299"><ellipse cx="70" cy="20" rx="13" ry="8" transform="rotate(-24 70 20)"/>
+          <ellipse cx="86" cy="30" rx="13" ry="8" transform="rotate(28 86 30)"/><circle cx="78" cy="26" r="6" fill="#b83a7c"/></g>
+          <circle cx="39" cy="58" r="4.5" fill="#12304a"/><circle cx="61" cy="58" r="4.5" fill="#12304a"/>
+          <path d="M39 71q11 9 22 0" stroke="#12304a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <circle cx="29" cy="67" r="6" fill="#ffb59d" opacity=".85"/><circle cx="71" cy="67" r="6" fill="#ffb59d" opacity=".85"/>
+        </svg>
+        <span class="name">Liana</span>
+        <span class="meta">7 ani · creatoare de povești</span>
+        <span class="pick">Ghidul tău ✓</span>
+      </button>
+      <button class="guide" type="button" data-guide="gabriel" aria-pressed="false"
+              style="--g:#f08c1e;--g-soft:rgba(240,140,30,.38)">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Gabriel, micul curios cu un fir de păr în sus">
+          <circle cx="50" cy="58" r="32" fill="#f6c48b"/>
+          <path d="M50 26q2-16 16-18" stroke="#12304a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M20 48a32 32 0 0 1 60 0q-8-16-30-16q-22 0-30 16z" fill="#12304a"/>
+          <circle cx="38" cy="62" r="5.5" fill="#12304a"/><circle cx="62" cy="62" r="5.5" fill="#12304a"/>
+          <circle cx="40" cy="60" r="1.8" fill="#fff"/><circle cx="64" cy="60" r="1.8" fill="#fff"/>
+          <ellipse cx="50" cy="79" rx="8" ry="6" fill="#12304a"/>
+          <circle cx="26" cy="73" r="7" fill="#ffb59d" opacity=".85"/><circle cx="74" cy="73" r="7" fill="#ffb59d" opacity=".85"/>
+        </svg>
+        <span class="name">Gabriel</span>
+        <span class="meta">3 ani · micul curios</span>
+        <span class="pick">Ghidul tău ✓</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="speech">
+    <div class="face" id="speechFace" aria-hidden="true"></div>
+    <div class="bubble" id="speechBubble" aria-live="polite"></div>
+  </div>
+
+  <div class="progress" aria-live="polite">
+    <span><span class="star" aria-hidden="true">★</span> Stele de explorator: <b id="starTotal">0</b></span>
+  </div>
+
+  <nav class="map" id="harta" aria-label="Harta ținuturilor Aventurio">
+    <svg class="trail" viewBox="0 0 1000 780" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M150 110 C 420 60, 620 130, 790 200 C 950 265, 420 300, 250 380
+               C 90 455, 560 470, 740 540 C 900 600, 420 640, 210 700 C 90 738, 560 720, 760 690"/>
+    </svg>
+    <button class="isle i1" type="button" data-section="aventuri" aria-expanded="false" aria-controls="panel">
+      <span class="flag" aria-hidden="true">🚩</span>
+      <span class="land"><span class="icon" aria-hidden="true">🗺️</span><span class="label">Lumea Aventurilor</span></span>
+      <span class="rock" aria-hidden="true"></span>
+    </button>
+    <button class="isle i2" type="button" data-section="jocuri" aria-expanded="false" aria-controls="panel">
+      <span class="flag" aria-hidden="true">🚩</span>
+      <span class="land"><span class="icon" aria-hidden="true">🧩</span><span class="label">Jocuri istețe</span></span>
+      <span class="rock" aria-hidden="true"></span>
+    </button>
+    <button class="isle i3" type="button" data-section="invatare" aria-expanded="false" aria-controls="panel">
+      <span class="flag" aria-hidden="true">🚩</span>
+      <span class="land"><span class="icon" aria-hidden="true">🔢</span><span class="label">Învățare</span></span>
+      <span class="rock" aria-hidden="true"></span>
+    </button>
+    <button class="isle i4" type="button" data-section="atelier" aria-expanded="false" aria-controls="panel">
+      <span class="flag" aria-hidden="true">🚩</span>
+      <span class="land"><span class="icon" aria-hidden="true">🎨</span><span class="label">Atelier creativ</span></span>
+      <span class="rock" aria-hidden="true"></span>
+    </button>
+    <button class="isle i5" type="button" data-section="povesti" aria-expanded="false" aria-controls="panel">
+      <span class="flag" aria-hidden="true">🚩</span>
+      <span class="land"><span class="icon" aria-hidden="true">📖</span><span class="label">Povești</span></span>
+      <span class="rock" aria-hidden="true"></span>
+    </button>
+    <button class="isle i6" type="button" data-section="credinta" aria-expanded="false" aria-controls="panel">
+      <span class="flag" aria-hidden="true">🚩</span>
+      <span class="land"><span class="icon" aria-hidden="true">🕯️</span><span class="label">Colțul credinței</span></span>
+      <span class="rock" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <section class="panel" id="panel" aria-live="polite" tabindex="-1"></section>
+
+  <section class="game" id="joc" aria-labelledby="gameTitle">
+    <h2 id="gameTitle">⭐ Numără stelele</h2>
+    <p class="g-sub">Privește cerul și atinge fiecare stea ca s-o numeri, apoi apasă numărul potrivit.</p>
+    <div class="skybox" id="skybox">
+      <div class="moonlet" aria-hidden="true"></div>
+    </div>
+    <p class="g-count" id="gCount" aria-live="polite">Ai atins 0 stele.</p>
+    <div class="answers" id="answers" role="group" aria-label="Alege câte stele sunt"></div>
+    <p class="g-feedback" id="gFeedback" aria-live="polite"></p>
+    <div class="g-row">
+      <span class="g-score"><span class="star" aria-hidden="true">★</span> Răspunsuri bune: <b id="gScore">0</b></span>
+      <button class="new-sky" id="newSky" type="button">☁️ Alt cer</button>
+    </div>
+  </section>
+
+  <section class="parents" id="parinti" aria-labelledby="parentsTitle">
+    <h2 id="parentsTitle" hidden>Zona părinților</h2>
+    <button class="parents-btn" id="parentsBtn" type="button" aria-expanded="false" aria-controls="pinBox">
+      🔒 Pentru părinți
+    </button>
+    <div class="pin-box" id="pinBox" hidden>
+      <div id="pinEntry">
+        <h3>Zona părinților</h3>
+        <p>Introdu PIN-ul de 4 cifre. <br>(Prototip demonstrativ — PIN-ul este <b>1234</b>.)</p>
+        <div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="keypad" id="keypad" role="group" aria-label="Tastatură PIN"></div>
+        <p class="pin-msg" id="pinMsg" aria-live="polite"></p>
+      </div>
+      <div class="parents-info" id="parentsInfo" hidden>
+        <h3>Bine ați venit! 👋</h3>
+        <ul>
+          <li><b>Spațiu sigur:</b> fără reclame, fără chat, fără linkuri către exterior pentru copii.</li>
+          <li><b>Potrivit vârstei:</b> activități gândite pentru 3–7 ani, cu butoane mari și text puțin.</li>
+          <li><b>Progresul de azi:</b> <span id="parentsStars">0 stele de explorator</span>, <span id="parentsScore">0 răspunsuri bune</span> la „Numără stelele”.</li>
+          <li><b>Mod de noapte:</b> culori blânde pentru poveștile de seară.</li>
+        </ul>
+        <button class="reset-btn" id="resetBtn" type="button">↺ Resetează stelele</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="brand">Aventurio</span><br>
+    Joacă. Învață. Descoperă. — un spațiu sigur pentru micii exploratori, alături de David, Liana și Gabriel.
+  </footer>
+</div>
+
+<div class="dock" role="navigation" aria-label="Navigare rapidă">
+  <button type="button" data-go="harta">🗺️ Hartă</button>
+  <button type="button" data-go="joc">⭐ Joc</button>
+  <button type="button" data-go="parinti">🔒 Părinți</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ---------- stele decorative pe cerul de noapte ---------- */
+  var skyStars = $("#skyStars"), i, s;
+  for (i = 0; i < 70; i++){
+    s = document.createElement("i");
+    s.textContent = "✦";
+    s.style.left = (Math.random()*98) + "%";
+    s.style.top = (Math.random()*70) + "%";
+    s.style.fontSize = (9 + Math.random()*13) + "px";
+    s.style.animationDelay = (-Math.random()*2.6) + "s";
+    skyStars.appendChild(s);
+  }
+
+  /* ---------- ghizi ---------- */
+  var GUIDES = {
+    david:   { name:"David",   accent:"#0e9f8a", dark:"#06705f", soft:"#d7f5ee",
+               min:5, max:9,
+               greeting:"Salut! Eu sunt David, exploratorul curajos. Hai să pornim în aventură!",
+               speech:"<b>David:</b> Apasă pe un ținut plutitor și îți arăt ce comori ascunde. Urmează traseul punctat!" },
+    liana:   { name:"Liana",   accent:"#e05299", dark:"#b83a7c", soft:"#ffe0ef",
+               min:7, max:12,
+               greeting:"Bună! Eu sunt Liana și inventez povești. Azi tu ești eroul poveștii!",
+               speech:"<b>Liana:</b> Fiecare ținut e un capitol nou. Pe care îl deschidem mai întâi?" },
+    gabriel: { name:"Gabriel", accent:"#f08c1e", dark:"#b25f06", soft:"#ffe9d2",
+               min:3, max:5,
+               greeting:"Bună! Eu sunt Gabriel, micul curios. Uau, câte insule colorate!",
+               speech:"<b>Gabriel:</b> Atinge o insulă mare și colorată. Eu număr stelele cu tine, încet-încet." }
+  };
+  var guide = "david";
+  var faceHost = $("#speechFace");
+
+  function setGuide(key){
+    guide = key;
+    var g = GUIDES[key], root = document.documentElement.style;
+    root.setProperty("--accent", g.accent);
+    root.setProperty("--accent-dark", g.dark);
+    root.setProperty("--accent-soft", g.soft);
+    $$(".guide").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-guide") === key ? "true" : "false");
+    });
+    var btn = $('.guide[data-guide="' + key + '"]');
+    faceHost.innerHTML = "";
+    faceHost.appendChild(btn.querySelector("svg").cloneNode(true));
+    $("#greeting").firstChild.textContent = g.greeting + " ";
+    $("#speechBubble").innerHTML = g.speech;
+    newRound();
+  }
+  $$(".guide").forEach(function(b){
+    b.addEventListener("click", function(){ setGuide(b.getAttribute("data-guide")); });
+  });
+
+  /* ---------- zi / noapte ---------- */
+  var modeBtn = $("#modeBtn");
+  modeBtn.addEventListener("click", function(){
+    var night = document.body.classList.toggle("night");
+    modeBtn.setAttribute("aria-pressed", night ? "true" : "false");
+    $("#modeIcon").textContent = night ? "☀️" : "🌙";
+    $("#modeText").textContent = night ? "Mod de zi" : "Mod de noapte";
+    $("#speechBubble").innerHTML = night
+      ? "<b>" + GUIDES[guide].name + ":</b> S-a lăsat seara peste Aventurio. E vremea poveștilor și a stelelor. 🌙"
+      : "<b>" + GUIDES[guide].name + ":</b> Bună dimineața! Soarele a răsărit peste ținuturi. ☀️";
+  });
+
+  /* ---------- ținuturi ---------- */
+  var SECTIONS = {
+    aventuri:{ title:"Lumea Aventurilor", kicker:"Ținutul verde al exploratorilor",
+      desc:"Hărți ale comorii, misiuni scurte și prieteni din pădure. Fiecare misiune terminată aprinde o stea de explorator.",
+      say:"<b>%g%:</b> Aici începe fiecare expediție. Busola mea arată spre comoară!",
+      acts:[["🧭","Harta comorii"],["🎒","Misiunea zilei"],["🦊","Prietenii din pădure"]] },
+    jocuri:{ title:"Jocuri istețe", kicker:"Ținutul auriu al minților curioase",
+      desc:"Jocuri scurte de logică, memorie și numărat, fără cronometru și fără pedepse — doar încercări vesele.",
+      say:"<b>%g%:</b> Jocul meu preferat e chiar mai jos: Numără stelele. Îl încercăm?",
+      acts:[["⭐","Numără stelele"],["🃏","Găsește perechea"],["🔺","Puzzle cu forme"]],
+      cta:"⭐ Joacă „Numără stelele”" },
+    invatare:{ title:"Învățare", kicker:"Ținutul albastru al descoperirilor",
+      desc:"Litere, numere și primele cuvinte în engleză, prin joacă și repetiție blândă, în ritmul fiecărui copil.",
+      say:"<b>%g%:</b> Aici învățăm câte puțin în fiecare zi. Puțin și des bate mult și rar!",
+      acts:[["🔤","Litere vesele"],["🔢","Numere de la 1 la 20"],["🌍","Engleză prin joacă"]] },
+    atelier:{ title:"Atelier creativ", kicker:"Ținutul roz al imaginației",
+      desc:"Desen, culoare și meșterit cu degetele. Nu există desen greșit — există doar idei care cresc.",
+      say:"<b>%g%:</b> Ia o culoare și fă o pată mare de bucurie. Eu aduc foile!",
+      acts:[["✏️","Desenează liber"],["🖍️","Colorează personajele"],["✂️","Meșterește din hârtie"]] },
+    povesti:{ title:"Povești", kicker:"Ținutul mov al serilor liniștite",
+      desc:"Povești originale cu David, Liana și Gabriel, de citit sau de ascultat înainte de culcare.",
+      say:"<b>%g%:</b> A fost odată ca niciodată… un copil curajos. Adică tu!",
+      acts:[["🌙","Povești de seară"],["🐻","Aventurile prietenilor"],["🎧","Ascultă o poveste"]] },
+    credinta:{ title:"Colțul credinței", kicker:"Ținutul luminos al inimii",
+      desc:"Rugăciuni scurte pentru copii, povești din Biblie spuse cu blândețe și cântece de mulțumire.",
+      say:"<b>%g%:</b> Aici vorbim încet și cu inima deschisă. Mulțumim pentru ziua de azi. 🕯️",
+      acts:[["🙏","Rugăciunea de dimineață"],["📜","Povești din Biblie"],["🎵","Cântece de mulțumire"]] }
+  };
+  var done = {};       /* activități bifate cu stea */
+  var panel = $("#panel");
+
+  function starTotal(){
+    return Object.keys(done).filter(function(k){ return done[k]; }).length;
+  }
+  function refreshProgress(){
+    var n = starTotal();
+    $("#starTotal").textContent = n;
+    $("#parentsStars").textContent = n + (n === 1 ? " stea de explorator" : " stele de explorator");
+  }
+
+  function openSection(key, scroll){
+    var sec = SECTIONS[key];
+    $$(".isle").forEach(function(b){
+      b.setAttribute("aria-expanded", b.getAttribute("data-section") === key ? "true" : "false");
+    });
+    var acts = sec.acts.map(function(a, idx){
+      var id = key + "-" + idx;
+      return '<button type="button" class="act' + (done[id] ? " done" : "") + '" data-act="' + id +
+             '" aria-pressed="' + (done[id] ? "true" : "false") + '">' +
+             '<span class="a-ico" aria-hidden="true">' + a[0] + '</span><span>' + a[1] + '</span>' +
+             '<span class="a-star" aria-hidden="true">★</span></button>';
+    }).join("");
+    panel.innerHTML =
+      '<div class="kicker">' + sec.kicker + '</div>' +
+      '<h2>' + sec.title + '</h2>' +
+      '<p class="desc">' + sec.desc + '</p>' +
+      '<div class="acts">' + acts + '</div>' +
+      (sec.cta ? '<button type="button" class="play-cta" id="playCta">' + sec.cta + '</button>' : "") +
+      '<p class="hint">Apasă pe o activitate ca s-o marchezi cu o stea ★ când o termini.</p>';
+    $("#speechBubble").innerHTML = sec.say.replace("%g%", GUIDES[guide].name);
+    $$(".act", panel).forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-act");
+        done[id] = !done[id];
+        b.classList.toggle("done", !!done[id]);
+        b.setAttribute("aria-pressed", done[id] ? "true" : "false");
+        refreshProgress();
+      });
+    });
+    var cta = $("#playCta");
+    if (cta) cta.addEventListener("click", function(){
+      $("#joc").scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+    if (scroll) panel.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }
+  $$(".isle").forEach(function(b){
+    b.addEventListener("click", function(){ openSection(b.getAttribute("data-section"), true); });
+  });
+
+  /* ---------- mini-joc: numără stelele ---------- */
+  var skybox = $("#skybox"), answers = $("#answers"),
+      feedback = $("#gFeedback"), countLabel = $("#gCount");
+  var target = 0, touched = 0, score = 0, locked = false;
+
+  function shuffled(arr){
+    for (var j = arr.length - 1; j > 0; j--){
+      var k = Math.floor(Math.random() * (j + 1)), t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+    }
+    return arr;
+  }
+  function newRound(){
+    var g = GUIDES[guide];
+    target = g.min + Math.floor(Math.random() * (g.max - g.min + 1));
+    touched = 0; locked = false;
+    $$(".gstar", skybox).forEach(function(el){ el.remove(); });
+    var placed = [], guard = 0;
+    while (placed.length < target && guard++ < 400){
+      var x = 8 + Math.random() * 84, y = 14 + Math.random() * 72;
+      var ok = placed.every(function(p){
+        return Math.abs(p[0] - x) > 13 || Math.abs(p[1] - y) > 20;
+      });
+      if (!ok) continue;
+      placed.push([x, y]);
+      var star = document.createElement("button");
+      star.type = "button";
+      star.className = "gstar";
+      star.textContent = "★";
+      star.style.left = x + "%"; star.style.top = y + "%";
+      star.style.fontSize = (26 + Math.random() * 16) + "px";
+      star.style.animationDelay = (-Math.random() * 2.4) + "s";
+      star.setAttribute("aria-label", "Stea — apasă ca s-o numeri");
+      star.setAttribute("aria-pressed", "false");
+      star.addEventListener("click", function(){
+        if (locked) return;
+        var on = star.classList.toggle("counted");
+        star.setAttribute("aria-pressed", on ? "true" : "false");
+        touched += on ? 1 : -1;
+        countLabel.textContent = "Ai atins " + touched + (touched === 1 ? " stea." : " stele.");
+      });
+      skybox.appendChild(star);
+    }
+    countLabel.textContent = "Ai atins 0 stele.";
+    feedback.textContent = "Câte stele vezi pe cer?";
+    var options = [target];
+    while (options.length < 3){
+      var cand = target + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 2));
+      if (cand >= 1 && options.indexOf(cand) === -1) options.push(cand);
+    }
+    answers.innerHTML = "";
+    shuffled(options).forEach(function(n){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ans"; b.textContent = n;
+      b.setAttribute("aria-label", n + " stele");
+      b.addEventListener("click", function(){
+        if (locked) return;
+        if (n === target){
+          locked = true;
+          b.classList.add("right");
+          score++;
+          $("#gScore").textContent = score;
+          $("#parentsScore").textContent = score + (score === 1 ? " răspuns bun" : " răspunsuri bune");
+          feedback.textContent = "🎉 Bravo! Sunt chiar " + target + " stele. " + GUIDES[guide].name + " e mândru de tine!";
+          setTimeout(newRound, 2200);
+        } else {
+          b.classList.add("wrong");
+          feedback.textContent = "Aproape! Mai numără o dată, încet, atingând fiecare stea. 💪";
+          setTimeout(function(){ b.classList.remove("wrong"); }, 650);
+        }
+      });
+      answers.appendChild(b);
+    });
+  }
+  $("#newSky").addEventListener("click", newRound);
+
+  /* ---------- zona părinților (PIN demonstrativ) ---------- */
+  var parentsBtn = $("#parentsBtn"), pinBox = $("#pinBox"),
+      pinDots = $("#pinDots"), pinMsg = $("#pinMsg"), pin = "";
+  var keypad = $("#keypad");
+  ["1","2","3","4","5","6","7","8","9","⌫","0","✓"].forEach(function(k){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "key"; b.textContent = k;
+    b.setAttribute("aria-label", k === "⌫" ? "Șterge ultima cifră" : k === "✓" ? "Verifică PIN-ul" : "Cifra " + k);
+    b.addEventListener("click", function(){
+      if (k === "⌫") pin = pin.slice(0, -1);
+      else if (k === "✓") checkPin();
+      else if (pin.length < 4) pin += k;
+      drawDots();
+      if (pin.length === 4 && k !== "⌫") checkPin();
+    });
+    keypad.appendChild(b);
+  });
+  function drawDots(){
+    $$("i", pinDots).forEach(function(d, idx){ d.classList.toggle("full", idx < pin.length); });
+  }
+  function checkPin(){
+    if (pin.length < 4){ pinMsg.textContent = "PIN-ul are 4 cifre."; return; }
+    if (pin === "1234"){
+      $("#pinEntry").hidden = true;
+      $("#parentsInfo").hidden = false;
+      refreshProgress();
+    } else {
+      pinMsg.textContent = "PIN greșit. Mai încearcă o dată.";
+      pinDots.classList.remove("shake"); void pinDots.offsetWidth; pinDots.classList.add("shake");
+      pin = ""; drawDots();
+    }
+  }
+  parentsBtn.addEventListener("click", function(){
+    var open = pinBox.hidden;
+    pinBox.hidden = !open;
+    parentsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) pinBox.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+  $("#resetBtn").addEventListener("click", function(){
+    done = {}; score = 0;
+    $("#gScore").textContent = "0";
+    $("#parentsScore").textContent = "0 răspunsuri bune";
+    $$(".act.done").forEach(function(b){ b.classList.remove("done"); b.setAttribute("aria-pressed","false"); });
+    refreshProgress();
+  });
+
+  /* ---------- navigare rapidă ---------- */
+  $$(".dock button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.getElementById(b.getAttribute("data-go"))
+        .scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+  });
+
+  /* ---------- pornire ---------- */
+  setGuide("david");
+  openSection("aventuri", false);
+  refreshProgress();
+})();
+</script>
+</body>
+</html>
