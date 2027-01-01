@@ -42,6 +42,7 @@ export function getActivityPresentation(activityId:string,language:string):Activ
  const lang:ProgressLanguage=language.startsWith('en')?'en':'ro'
  const fixed=fixedLabels[activityId]
  if(fixed)return fixed[lang]
+ if(activityId.startsWith('daily-adventure-'))return lang==='ro'?{title:'Aventura Zilnică',category:'Aventuri'}:{title:'Daily Adventure',category:'Adventures'}
  if(activityId.startsWith('adventure-mission-'))return lang==='ro'?{title:'Misiune de explorare',category:'Aventuri'}:{title:'Exploration mission',category:'Adventures'}
  if(activityId.startsWith('adventure-'))return lang==='ro'?{title:'Misiune de aventură',category:'Aventuri'}:{title:'Adventure mission',category:'Adventures'}
  if(activityId.startsWith('story-adventure-'))return lang==='ro'?{title:'Poveste cu alegeri',category:'Povești'}:{title:'Choose-your-path story',category:'Stories'}
