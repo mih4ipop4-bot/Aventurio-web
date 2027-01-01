@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { useAppStore } from '../state/useAppStore'
 import { progressRepository } from '../data/progressRepository'
 import { playUiSound } from '../utils/sound'
-import { activeAgeCategory } from '../domain/ageCategories'
+import { activeAgeCategory, limitOptions } from '../domain/ageCategories'
 import { localDayKey } from '../domain/platformPhase2'
 import { CatalogCard, praise, tryAgain, useComplete, useEn } from './CatalogActivities'
 
@@ -67,8 +67,12 @@ function CivicQuiz({ rounds, activityId, doneRo, doneEn, visual }: {
       </p>
       {visual?.(round)}
       <div className="answer-options">
-        {(en ? current.optionsEn : current.optionsRo).map((option, index) => (
-          <button key={option} type="button" onClick={() => choose(index)}>{option}</button>
+        {limitOptions(
+          (en ? current.optionsEn : current.optionsRo).map((_, index) => index),
+          current.answer,
+          activeAgeCategory().id === 'early' ? 2 : activeAgeCategory().id === 'preschool' ? 3 : 99,
+        ).map((index) => (
+          <button key={index} type="button" onClick={() => choose(index)}>{(en ? current.optionsEn : current.optionsRo)[index]}</button>
         ))}
       </div>
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
@@ -280,7 +284,8 @@ export function ClassRulesActivity() {
   const [feedback, setFeedback] = useState('')
   const complete = useComplete('civic-class-rules-7-10')
   const soundEnabled = useSound()
-  const finished = picked.length >= 5
+  const target = activeAgeCategory().id === 'early' ? 3 : activeAgeCategory().id === 'preschool' ? 4 : 5
+  const finished = picked.length >= target
 
   function tap(index: number) {
     if (finished || picked.includes(index)) return
@@ -288,7 +293,7 @@ export function ClassRulesActivity() {
       playUiSound(soundEnabled, 'success')
       const next = [...picked, index]
       setPicked(next); setFeedback(praise(en))
-      if (next.length >= 5) complete(100)
+      if (next.length >= target) complete(100)
     } else {
       playUiSound(soundEnabled, 'tap')
       setFeedback(en ? 'Hmm, that rule would not help the class. Try another! 💪' : 'Hmm, regula asta nu ar ajuta clasa. Încearcă alta! 💪')
@@ -300,7 +305,7 @@ export function ClassRulesActivity() {
       <p className="learning-description">
         {finished
           ? (en ? 'Your class constitution is ready: listening, respect, help, order, punctuality! 📜' : 'Constituția clasei e gata: ascultare, respect, ajutor, ordine, punctualitate! 📜')
-          : (en ? `Choose the 5 fair rules for a happy class (${picked.length}/5 chosen).` : `Alege cele 5 reguli corecte pentru o clasă fericită (${picked.length}/5 alese).`)}
+          : (en ? `Choose the ${target} fair rules for a happy class (${picked.length}/${target} chosen).` : `Alege cele ${target} reguli corecte pentru o clasă fericită (${picked.length}/${target} alese).`)}
       </p>
       <div className="civic-rule-list">
         {classRules.map((rule, index) => (
