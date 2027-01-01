@@ -605,7 +605,7 @@
     atelier:{ title:"Atelier creativ", kicker:"Ținutul roz al imaginației",
       desc:"Desen, culoare și meșterit cu degetele. Nu există desen greșit — există doar idei care cresc.",
       say:"<b>%g%:</b> Ia o culoare și fă o pată mare de bucurie. Eu aduc foile!",
-      acts:[["✏️","Desenează liber"],["🖍️","Colorează personajele"],["✂️","Meșterește din hârtie"]] },
+      acts:[["✏️","Desenează liber"],["🖍️","Colorează personajele"],["⭐","Meșterește cu ștampile"]] },
     povesti:{ title:"Povești", kicker:"Ținutul mov al serilor liniștite",
       desc:"Povești originale cu David, Liana și Gabriel, de citit sau de ascultat înainte de culcare.",
       say:"<b>%g%:</b> A fost odată ca niciodată… un copil curajos. Adică tu!",
@@ -679,7 +679,7 @@
   /* ---------- mini-joc: numără stelele ---------- */
   var skybox = $("#skybox"), answers = $("#answers"),
       feedback = $("#gFeedback"), countLabel = $("#gCount");
-  var target = 0, touched = 0, score = store.score || 0, locked = false;
+  var target = 0, touched = 0, score = store.score || 0, locked = false, roundTimer = null;
 
   function shuffled(arr){
     for (var j = arr.length - 1; j > 0; j--){
@@ -688,18 +688,18 @@
     return arr;
   }
   function newRound(){
+    if (roundTimer){ clearTimeout(roundTimer); roundTimer = null; }
     var g = GUIDES[guide];
     target = g.min + Math.floor(Math.random() * (g.max - g.min + 1));
     touched = 0; locked = false;
     $$(".gstar", skybox).forEach(function(el){ el.remove(); });
-    var placed = [], guard = 0;
-    while (placed.length < target && guard++ < 400){
-      var x = 8 + Math.random() * 84, y = 14 + Math.random() * 72;
-      var ok = placed.every(function(p){
-        return Math.abs(p[0] - x) > 13 || Math.abs(p[1] - y) > 20;
-      });
-      if (!ok) continue;
-      placed.push([x, y]);
+    /* plasare garantată: grilă 4x3 cu jitter — exact `target` stele, mereu */
+    var cells = [];
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) cells.push([14 + c * 24, 22 + r * 28]);
+    shuffled(cells);
+    for (var si = 0; si < target; si++){
+      var x = cells[si][0] + (Math.random() * 12 - 6),
+          y = cells[si][1] + (Math.random() * 16 - 8);
       var star = document.createElement("button");
       star.type = "button";
       star.className = "gstar";
@@ -735,11 +735,13 @@
         if (n === target){
           locked = true;
           b.classList.add("right");
-          score++; store.games = (store.games || 0) + 1;
+          score++;
+          if (!done["jocuri-0"]) award("jocuri-0");
+          else store.games = (store.games || 0) + 1;
           $("#gScore").textContent = score; saveProgress(); refreshProgress();
           $("#parentsScore").textContent = score + (score === 1 ? " răspuns bun" : " răspunsuri bune");
           feedback.textContent = "🎉 Bravo! Sunt chiar " + target + " stele. " + GUIDES[guide].name + " e mândru de tine!";
-          setTimeout(newRound, 2200);
+          roundTimer = setTimeout(newRound, 2200);
         } else {
           b.classList.add("wrong");
           feedback.textContent = "Aproape! Mai numără o dată, încet, atingând fiecare stea. 💪";
@@ -786,16 +788,23 @@
   parentsBtn.addEventListener("click", function(){
     var open = pinBox.hidden;
     pinBox.hidden = !open;
+    if (!open){ /* re-blocare: redeschiderea cere PIN din nou */
+      pin = ""; drawDots(); pinMsg.textContent = "";
+      $("#pinEntry").hidden = false; $("#parentsInfo").hidden = true;
+    }
     parentsBtn.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) pinBox.scrollIntoView({ behavior:"smooth", block:"nearest" });
   });
   $("#resetBtn").addEventListener("click", function(){
-    done = {}; score = 0; store = { done:{}, score:0, games:0, deeds:{} };
+    done = {}; score = 0;
+    store = { done:{}, score:0, games:0, deeds:{ date:new Date().toISOString().slice(0,10), done:{} } };
     try { localStorage.removeItem("aventurio-juno-v1"); } catch(e){}
     $("#gScore").textContent = "0";
     $("#parentsScore").textContent = "0 răspunsuri bune";
     $$(".act.done").forEach(function(b){ b.classList.remove("done"); b.setAttribute("aria-pressed","false"); });
     refreshProgress();
+    if (currentAct && currentAct.key === "credinta" && currentAct.idx === 2)
+      launchActivity(currentAct.key, currentAct.idx, currentAct.id, true);
   });
 
   /* ---------- navigare rapidă ---------- */
@@ -822,8 +831,10 @@
   function head(title, desc){
     return '<h3>' + title + '</h3><p class="a-desc">' + desc + '</p>';
   }
+  var currentAct = null;
   function launchActivity(key, idx, id, silent){
     var box = actBox(); if (!box) return;
+    currentAct = { key:key, idx:idx, id:id };
     if (key === "aventuri") return adventure(box, idx, id);
     if (key === "jocuri"){
       if (idx === 0){
@@ -870,7 +881,7 @@
       { e:"🧣", t:"Am găsit eșarfa! Vulpița sare de bucurie și vă invită la ceai de fructe.", c:[["🍓 Bem ceai cu prietenii",1]] } ] }
   ];
   function adventure(box, idx, id){
-    var adv = ADVENTURES[Math.min(idx, ADVENTURES.length - 1)], step = 0;
+    var adv = ADVENTURES[Math.min(idx, ADVENTURES.length - 1)], step = 0, lockUntil = 0;
     function render(){
       var s = adv.steps[step];
       box.innerHTML = head(adv.title, "Pasul " + (step + 1) + " din " + adv.steps.length + ". Alege ce face eroul!") +
@@ -881,6 +892,7 @@
         }).join("") + '</div><p class="a-feedback" aria-live="polite"></p>';
       $$(".big-choice", box).forEach(function(b){
         b.addEventListener("click", function(){
+          if (Date.now() < lockUntil) return;
           var good = s.c[+b.getAttribute("data-i")][1];
           if (!good){
             b.classList.add("wrong");
@@ -888,6 +900,7 @@
             setTimeout(function(){ b.classList.remove("wrong"); }, 650);
             return;
           }
+          lockUntil = Date.now() + 450;
           step++;
           if (step >= adv.steps.length){
             award(id);
@@ -938,8 +951,9 @@
     });
   }
   function sumGame(box, id){
-    var max = diff() === 1 ? 3 : diff() === 2 ? 5 : 9, rounds = 0, good = 0;
+    var max = diff() === 1 ? 3 : diff() === 2 ? 5 : 9, rounds = 0, good = 0, busy = false;
     function round(){
+      busy = false;
       var a = 1 + Math.floor(Math.random() * max), b = 1 + Math.floor(Math.random() * max);
       var ans = a + b, opts = [ans];
       while (opts.length < 3){
@@ -954,7 +968,9 @@
         }).join("") + '</div><p class="a-feedback" aria-live="polite"></p>';
       $$(".ans", box).forEach(function(btn){
         btn.addEventListener("click", function(){
+          if (busy) return;
           if (+btn.getAttribute("data-n") === ans){
+            busy = true;
             btn.classList.add("right"); good++; rounds++;
             $(".a-feedback", box).textContent = praise();
             setTimeout(function(){
@@ -984,8 +1000,9 @@
       { n:"inima roz", e:"💗" }, { n:"pătratul verde", e:"🟩" },
       { n:"cercul galben", e:"🟡" }, { n:"diamantul albastru", e:"🔷" }
     ];
-    var rounds = 0;
+    var rounds = 0, busy = false;
     function round(){
+      busy = false;
       var target = items[Math.floor(Math.random() * items.length)];
       var opts = [target];
       while (opts.length < (diff() === 1 ? 3 : 4)){
@@ -999,7 +1016,9 @@
         }).join("") + '</div><p class="a-feedback" aria-live="polite"></p>';
       $$(".shape-opt", box).forEach(function(btn){
         btn.addEventListener("click", function(){
+          if (busy) return;
           if (btn.getAttribute("data-e") === target.e){
+            busy = true;
             btn.classList.add("right"); rounds++;
             $(".a-feedback", box).textContent = praise();
             setTimeout(function(){
@@ -1087,8 +1106,9 @@
     });
   }
   function compare(box, id){
-    var rounds = 0;
+    var rounds = 0, busy = false;
     function round(){
+      busy = false;
       var max = diff() === 1 ? 5 : diff() === 2 ? 10 : 20;
       var a = 1 + Math.floor(Math.random() * max), b = 1 + Math.floor(Math.random() * max);
       if (a === b) b = b % max + 1;
@@ -1100,9 +1120,11 @@
         }).join("") + '</div><p class="a-feedback" aria-live="polite"></p>';
       $$(".ans", box).forEach(function(btn){
         btn.addEventListener("click", function(){
+          if (busy) return;
           var v = +btn.getAttribute("data-n");
           var ok = askBigger ? v === Math.max(a,b) : v === Math.min(a,b);
           if (ok){
+            busy = true;
             btn.classList.add("right"); rounds++;
             $(".a-feedback", box).textContent = praise();
             setTimeout(function(){
@@ -1128,8 +1150,9 @@
   function englishColors(box, id){
     var colors = [["roșu","red","🔴"],["albastru","blue","🔵"],["verde","green","🟢"],
       ["galben","yellow","🟡"],["roz","pink","🩷"],["portocaliu","orange","🟠"]];
-    var rounds = 0;
+    var rounds = 0, busy = false;
     function round(){
+      busy = false;
       var target = colors[Math.floor(Math.random() * colors.length)];
       var opts = [target];
       while (opts.length < 3){
@@ -1144,7 +1167,9 @@
         }).join("") + '</div><p class="a-feedback" aria-live="polite"></p>';
       $$(".shape-opt", box).forEach(function(btn){
         btn.addEventListener("click", function(){
+          if (busy) return;
           if (btn.getAttribute("data-en") === target[1]){
+            busy = true;
             btn.classList.add("right"); rounds++;
             $(".a-feedback", box).textContent = "Yes! " + target[0] + " = " + target[1] + ". 🎉";
             if (window.speechSynthesis){
@@ -1238,7 +1263,7 @@
     var stamps = ["⭐","🌸","💛","🦋","🌈","🍎"], stampIdx = 0;
     canvas.addEventListener("pointerdown", function(ev){
       ev.preventDefault(); canvas.setPointerCapture(ev.pointerId);
-      var p = pos(ev); drew = true;
+      var p = pos(ev); if (mode === "brush") drew = true;
       if (mode === "stamp"){
         ctx.font = "84px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(stamps[stampIdx++ % stamps.length], p[0], p[1]);
@@ -1365,7 +1390,7 @@
       ["🙏","Am spus mulțumesc"],["🧹","Am ajutat la strânsul jucăriilor"],
       ["💬","Am spus un cuvânt bun"],["🐦","Am avut grijă de un animal sau o floare"]];
     var today = new Date().toISOString().slice(0, 10);
-    if (!store.deeds || store.deeds.date !== today) store.deeds = { date: today, done: {} };
+    if (!store.deeds || store.deeds.date !== today || !store.deeds.done) store.deeds = { date: today, done: {} };
     function render(){
       var n = Object.keys(store.deeds.done).filter(function(k){ return store.deeds.done[k]; }).length;
       box.innerHTML = head("💛 Fapte bune azi","Bifează faptele bune făcute azi. Fiecare faptă bună aprinde o lumină!") +
