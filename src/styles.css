@@ -110,8 +110,8 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .learning-action{display:block;width:100%;border:0;border-radius:14px;padding:12px 15px;background:#f4effb;color:#77658f;font-size:12px;font-weight:900}
 .counting-stars{min-height:172px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px;padding:20px;border-radius:18px;background:linear-gradient(145deg,#fff9e9,#fff1ed)}
 .counting-stars span{font-size:clamp(35px,5vw,48px);filter:drop-shadow(0 3px 2px #e6b96b35)}
-.answer-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.answer-options button{height:53px;border:1px solid #eee8e2;border-radius:15px;background:#fff;color:#554b68;font-size:20px;font-weight:1000}
+.answer-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:10px;margin-top:16px;align-items:stretch}
+.answer-options button{height:auto;min-height:56px;min-width:0;padding:10px 8px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;line-height:1.25;border:1px solid #eee8e2;border-radius:15px;background:#fff;color:#554b68;font-size:clamp(15px,4.2vw,20px);font-weight:1000;cursor:pointer}
 .answer-options button.correct{border-color:#9bd3a5;background:#eaf7eb;color:#37814a}
 .answer-options button.incorrect{border-color:#f1b1a7;background:#fff0ee;color:#c45c50}
 .quiz-feedback{margin:10px 0 2px}
@@ -530,7 +530,7 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .civic-light.on-yellow{background:#f5b301;box-shadow:0 0 14px #f5b301}
 .civic-light.on-green{background:#46a758;box-shadow:0 0 14px #46a758}
 .civic-zebra{color:#fff;font-weight:800;font-size:14px}
-.civic-bins{grid-template-columns:repeat(2,1fr)}
+.civic-bins{grid-template-columns:repeat(2,minmax(0,1fr))}
 .civic-rule-list{display:grid;gap:10px;margin-top:14px}
 .civic-rule{min-height:56px;border:2px solid #eee8e2;border-radius:16px;background:#fff;color:#554b68;font-size:16px;font-weight:800;padding:10px 14px;text-align:left;cursor:pointer}
 .civic-rule.picked{border-color:#9bd3a5;background:#eaf7eb;color:#37814a}
@@ -545,3 +545,42 @@ h1{margin:17px 0 15px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-s
 .civic-offline-list{display:grid;gap:10px;margin-top:12px}
 .civic-offline-item{min-height:56px;border:2px solid #eee8e2;border-radius:16px;background:#fff;color:#554b68;font-size:16px;font-weight:800;padding:10px 14px;text-align:left;cursor:pointer}
 .civic-offline-item.done{border-color:#9bd3a5;background:#eaf7eb;color:#37814a}
+
+
+/* Fix: answer buttons must grow with their text (mobile overflow) */
+/* Global safety: no button text may overflow its button, no button its card */
+button{max-width:100%}
+.answer-options button,.curriculum-options button,.curriculum-match-column button,.curriculum-word-tiles button,.curriculum-true-false button,.adaptive-subjects button,.adventure-answers button,.story-choice,.civic-rule,.civic-offline-item,.civic-confirm,.game-selector button,.catalog-tile,.catalog-band-buttons button,.catalog-sudoku-cell,.catalog-letter,.accessibility-bar button,.faith-done-button,.learning-action,.restart-button,.read-aloud-button,.start-button,.parent-button,.profile-confirm-actions button,.curriculum-level-action button,.curriculum-back,.creative-mission,.drawing-actions button,.backup-actions button,.value-card,.mission-toggle{height:auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto;line-height:1.3}
+.curriculum-options button,.curriculum-match-column button{display:flex;align-items:center;justify-content:center;text-align:center}
+.adventure-answers button{display:flex;align-items:center;justify-content:flex-start;text-align:left;min-height:48px}
+.story-choice{gap:10px}
+.story-choice>*,.profile-copy,.mission-copy,.curriculum-level-copy,.character-copy{min-width:0;overflow-wrap:break-word}
+.game-selector button,.accessibility-bar button{min-height:44px}
+.catalog-tile{padding:8px 6px}
+.drawing-actions button{flex:1 1 0}
+.profile-confirm-actions button{padding-top:10px;padding-bottom:10px}
+.value-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vocabulary-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mission-progress{grid-template-columns:auto minmax(0,1fr)}
+.catalog-word,.catalog-equation,.catalog-cipher,.catalog-bridge,.catalog-train{max-width:100%;overflow-wrap:break-word}
+.catalog-word{flex-wrap:wrap}
+.quiz-feedback,.trace-feedback{margin-top:14px}
+@media(max-width:760px){.parent-layout,.learning-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.curriculum-options,.adaptive-options,.creative-mission-list,.value-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+  .answer-options{gap:8px}
+  .answer-options button{min-height:52px;padding:10px 6px;font-size:15px}
+  .civic-bins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .civic-traffic{width:auto;max-width:100%;flex-wrap:wrap}
+  .civic-mayor-row{flex-wrap:wrap}
+  .catalog-robot-grid{grid-template-columns:repeat(5,minmax(0,52px))}
+  .catalog-crossword{max-width:100%}
+  .catalog-crossword-cell{width:min(40px,15vw);height:min(40px,15vw)}
+  .catalog-equation{font-size:32px}
+  .catalog-cipher{font-size:26px;letter-spacing:.1em}
+  .catalog-word{font-size:28px}
+  .curriculum-true-false button{min-width:min(110px,100%)}
+  .profile-item{flex-wrap:wrap}
+  .header-actions{flex-wrap:wrap}
+}
