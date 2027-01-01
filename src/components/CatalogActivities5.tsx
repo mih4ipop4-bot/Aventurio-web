@@ -6,7 +6,7 @@
 import { useRef, useState } from 'react'
 import { useAppStore } from '../state/useAppStore'
 import { playUiSound } from '../utils/sound'
-import { activeAgeCategory } from '../domain/ageCategories'
+import { activeAgeCategory, limitOptions } from '../domain/ageCategories'
 import { CatalogCard, praise, tryAgain, useComplete, useEn } from './CatalogActivities'
 
 function useSound() {
@@ -61,8 +61,12 @@ function QuizFlow({ rounds, activityId, doneRo, doneEn, visual }: {
       </p>
       {visual?.(round)}
       <div className="answer-options">
-        {(en ? current.optionsEn : current.optionsRo).map((option, index) => (
-          <button key={option} type="button" onClick={() => choose(index)}>{option}</button>
+        {limitOptions(
+          (en ? current.optionsEn : current.optionsRo).map((_, index) => index),
+          current.answer,
+          activeAgeCategory().id === 'early' ? 2 : activeAgeCategory().id === 'preschool' ? 3 : 99,
+        ).map((index) => (
+          <button key={index} type="button" onClick={() => choose(index)}>{(en ? current.optionsEn : current.optionsRo)[index]}</button>
         ))}
       </div>
       <p className="quiz-feedback" aria-live="polite">{feedback}</p>
@@ -287,8 +291,12 @@ export function WorldCapitalsActivity() {
             </button>
           )}
           <div className="answer-options">
-            {(en ? current.optionsEn : current.optionsRo).map((option, index) => (
-              <button key={option} type="button" onClick={() => choose(index)}>{option}</button>
+            {limitOptions(
+              (en ? current.optionsEn : current.optionsRo).map((_, index) => index),
+              current.answer,
+              activeAgeCategory().id === 'early' ? 2 : activeAgeCategory().id === 'preschool' ? 3 : 99,
+            ).map((index) => (
+              <button key={index} type="button" onClick={() => choose(index)}>{(en ? current.optionsEn : current.optionsRo)[index]}</button>
             ))}
           </div>
         </>
@@ -558,8 +566,12 @@ export function BilingualCrosswordGame() {
         <>
           <p className="learning-description"><strong>{en ? current.clueEn : current.clueRo}</strong></p>
           <div className="answer-options">
-            {(en ? current.optionsEn : current.optionsRo).map((option, index) => (
-              <button key={option} type="button" onClick={() => choose(index)}>{option}</button>
+            {limitOptions(
+              (en ? current.optionsEn : current.optionsRo).map((_, index) => index),
+              current.answer,
+              activeAgeCategory().id === 'early' ? 2 : activeAgeCategory().id === 'preschool' ? 3 : 99,
+            ).map((index) => (
+              <button key={index} type="button" onClick={() => choose(index)}>{(en ? current.optionsEn : current.optionsRo)[index]}</button>
             ))}
           </div>
         </>
@@ -598,8 +610,10 @@ export function CaesarCipherGame() {
   const current = cipherRounds[Math.min(round, count - 1)]
   const word = en ? current.wordEn : current.wordRo
   const coded = shiftWord(word, current.shift)
-  const options = [word, shiftWord(word, current.shift + 1), shiftWord(word, 26 - current.shift)]
+  const allOptions = [word, shiftWord(word, current.shift + 1), shiftWord(word, 26 - current.shift)]
     .filter((v, i, a) => a.indexOf(v) === i)
+  // Gabriel (3–4) chooses between two words; older children get three.
+  const options = activeAgeCategory().id === 'early' ? allOptions.slice(0, 2) : allOptions
   const answerIndex = options.indexOf(word)
 
   function choose(option: number) {
