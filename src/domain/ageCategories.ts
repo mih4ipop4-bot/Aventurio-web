@@ -1,7 +1,7 @@
 // Age categories for activity difficulty, aligned with the existing
 // curriculum tracks (early 3–4, preschool 5–6, primary 7–10) and mapped
 // to the guides: Gabriel (3) → early, David (6) → preschool,
-// Liana (8+) → primary. The chosen guide is the active category; it is
+// Liana (7+) → primary. The chosen guide is the active category; it is
 // persisted by JunoHome under GUIDE_STORAGE_KEY and read here when an
 // activity mounts, so changing the guide applies on next entry.
 // If no guide was ever chosen, JunoHome suggests one from the active
@@ -49,7 +49,7 @@ export const ageCategories: AgeCategory[] = [
   },
   {
     id: 'primary', guideId: 'liana', guideName: 'Liana', minAge: 7, maxAge: 10,
-    labelRo: '8+ ani', labelEn: 'Ages 8+',
+    labelRo: '7+ ani', labelEn: 'Ages 7+',
     params: { memoryPairs: 6, patternRounds: 8, patternOptions: 3, logicRounds: 7, logicOptions: 3, detectiveRounds: 7, countingMax: 20, countingGoal: 10, readingPassages: 3, readingOptions: 3, vocabularyMaxLetters: 99 }
   }
 ]

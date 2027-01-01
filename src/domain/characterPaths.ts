@@ -1,5 +1,5 @@
 // Character paths (trasee de personaj): one distinct journey per guide —
-// Gabriel (3–4), David (5–6), Liana (8+) — with chapters, missions,
+// Gabriel (3–4), David (5–6), Liana (7+) — with chapters, missions,
 // dialogues and child-language objectives. Missions point at existing
 // catalog activities (same progress ids), so a finished activity ticks
 // its mission automatically; nothing new is recorded and free access to

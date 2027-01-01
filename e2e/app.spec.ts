@@ -507,6 +507,7 @@ for (const journey of guideJourneys) {
     // Select the guide explicitly on the home map (never rely on the
     // default or on the profile-age suggestion).
     await page.goto('./')
+    await page.locator('details.juno-home-more > summary').click()
     const guidePicker = page.getByRole('group', { name: 'Alege ghidul tău' })
     const guideButton = guidePicker.getByRole('button', { name: journey.guide, exact: true })
     await guideButton.click()
@@ -526,8 +527,16 @@ for (const journey of guideJourneys) {
     await station.getByRole('link', { name: /Mergi la misiune/ }).click()
     await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
     await expect(page.getByRole('heading', { name: journey.ageHeading, exact: true })).toBeVisible()
-    await expect(page.getByRole('button', { name: journey.adventureMission })).toBeVisible()
-    await expect(page.getByRole('button', { name: journey.hiddenAdventureMission })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: journey.adventureMission })).toBeVisible()
+    await expect(page.getByRole('link', { name: journey.hiddenAdventureMission })).toHaveCount(0)
+
+    // Verify the dedicated mission page, then open the special activities hub
+    // where the activity linked from this character-path station lives.
+    await page.getByRole('link', { name: journey.adventureMission }).click()
+    await expect(page.getByRole('heading', { name: journey.adventureMission })).toBeVisible()
+    await page.getByRole('link', { name: /Toate misiunile/ }).click()
+    await page.getByRole('link', { name: /Activități speciale și Micii Cetățeni/ }).click()
+    await expect(page.getByRole('heading', { name: 'Activități speciale' })).toBeVisible()
 
     // Complete the path mission activity itself.
     if (journey.activitySelector) {
@@ -544,8 +553,9 @@ for (const journey of guideJourneys) {
     // the explorer stars show the completed activity and the path station
     // is ticked.
     await page.reload()
-    await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Activități speciale' })).toBeVisible()
     await page.goto('./')
+    await page.locator('details.juno-home-more > summary').click()
     await expect(guidePicker.getByRole('button', { name: journey.guide, exact: true })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('.juno-stars-total')).toContainText('⭐ 3')
     await expect(page.locator('.juno-stars-counter')).toContainText('Ai strâns 3 stele de explorator!')
@@ -560,6 +570,7 @@ for (const journey of guideJourneys) {
 test('keeps the guide picker and character path usable on a narrow phone without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('./')
+  await page.locator('details.juno-home-more > summary').click()
   const guidePicker = page.getByRole('group', { name: 'Alege ghidul tău' })
   const path = page.locator('.character-path')
   for (const { guide, pathHeading } of guideJourneys) {
@@ -576,7 +587,8 @@ test('keeps the guide picker and character path usable on a narrow phone without
   const station = path.locator('.character-path-station').filter({ hasText: 'Constituția clasei' })
   await station.getByRole('link', { name: /Mergi la misiune/ }).click()
   await expect(page.getByRole('heading', { name: 'Harta micilor aventuri' })).toBeVisible()
-  await expect(page.getByRole('button', { name: /Călătoria unei picături/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Călătoria unei picături/ })).toBeVisible()
+  await page.getByRole('link', { name: /Activități speciale și Micii Cetățeni/ }).click()
   await page.getByRole('button', { name: /Constituția clasei/ }).click()
   await expect(page.getByRole('region', { name: 'Constituția clasei' })).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
