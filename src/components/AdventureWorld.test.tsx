@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import i18n from '../i18n'
 import { profileRepository } from '../data/profileRepository'
 import { progressRepository } from '../data/progressRepository'
@@ -28,7 +28,7 @@ function renderMap() {
   return render(<I18nextProvider i18n={i18n}><MemoryRouter initialEntries={['/aventuri']}><AdventureWorld /></MemoryRouter></I18nextProvider>)
 }
 function renderMission() {
-  return render(<I18nextProvider i18n={i18n}><MemoryRouter initialEntries={['/aventuri/misiuni/forest-colours']}><MissionDetailPage /></MemoryRouter></I18nextProvider>)
+  return render(<I18nextProvider i18n={i18n}><MemoryRouter initialEntries={['/aventuri/misiuni/forest-colours']}><Routes><Route path="/aventuri/misiuni/:missionId" element={<MissionDetailPage />} /></Routes></MemoryRouter></I18nextProvider>)
 }
 
 describe('age-adaptive adventure mission pages', () => {
@@ -42,7 +42,9 @@ describe('age-adaptive adventure mission pages', () => {
     renderMission()
     expect(await screen.findByRole('heading', { name: 'Culorile pădurii' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Ce culoare are de obicei iarba?' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Verde' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Verde' }))
+    expect(await screen.findByText('Așa este! Iarba sănătoasă este de obicei verde.')).toBeInTheDocument()
+    await waitFor(() => expect(progress.recordCompletion).toHaveBeenCalledWith('child-1', 'adventure-mission-forest-colours', 100))
   })
   it('restores saved progress on the individual mission page', async () => {
     progress.listForProfile.mockResolvedValue([{ id: 'child-1:adventure-mission-forest-colours', profileId: 'child-1', activityId: 'adventure-mission-forest-colours', completed: true, score: 100, updatedAt: '2026-01-01T00:00:00.000Z' }])
