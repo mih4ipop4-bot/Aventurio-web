@@ -28,13 +28,16 @@ export type ExplorerStars = {
 const islandPrefixes: Array<[IslandId, string[]]> = [
   ['adventure', ['adventure-', 'bridge-of-numbers', 'castle-enigma']],
   ['games', ['memory-match', 'pattern-sequence', 'logic-quiz', 'word-detective', 'classic-memory', 'odd-one-out', 'kids-sudoku', 'logic-scale']],
-  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system', 'animal-sounds', 'clap-syllables', 'abacus-math', 'telling-time', 'fraction-pizza']],
-  ['creative', ['creative-', 'finger-paint-rainbow', 'house-from-shapes']],
+  ['learning', ['reading-', 'math-', 'counting-', 'trace-', 'curriculum-', 'discovery-', 'practice-', 'color-hunt', 'magic-shapes', 'number-train', 'first-letter', 'times-table', 'romania-map', 'solar-system', 'animal-sounds', 'clap-syllables', 'abacus-math', 'telling-time', 'fraction-pizza', 'states-of-matter']],
+  ['creative', ['creative-', 'finger-paint-rainbow', 'house-from-shapes', 'spaceship-design']],
   ['stories', ['story-', 'hedgehog-leaf', 'maya-bee', 'cave-expedition']],
   ['faith', ['faith-', 'who-made-sun', 'kindness-shared', 'sower-parable']]
 ]
 
 export function islandForActivity(activityId: string): IslandId | null {
+  // The word-search grid lives in Learning; the older word-detective
+  // rounds stay on the games island via the prefix table below.
+  if (activityId.startsWith('word-detective-grid')) return 'learning'
   for (const [island, prefixes] of islandPrefixes) {
     if (prefixes.some((prefix) => activityId.startsWith(prefix))) return island
   }
